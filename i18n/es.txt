@@ -1171,3 +1171,26 @@
 1171|3 Juan
 1172|Judas
 1173|Apocalipsis
+1174|Ofrenda a Dios dada
+1175|Ahorrado este mes
+1176|Seguimiento
+1177|Seguimiento de presupuestos
+1178|Guardar el presupuesto
+1179|Presupuesto guardado.
+1180|Presupuesto:
+1181|Seguimiento de presupuestos y balance:
+1182|Ofrendas, ahorro, categorías y presupuestos
+1183|Objetivo # %: # F
+1184|Objetivo # %: # F · alcanzado ✓
+1185|Objetivo # %: # F · faltan # F
+1186|Objetivo: # % del salario
+1187|Objetivo: # % del salario + otros ingresos
+1188|Objetivo: # F
+1189|Objetivo: # F · alcanzado ✓
+1190|Objetivo: # F · faltan # F
+1191|Sin objetivo fijado (página Presupuesto)
+1192|Poner la ofrenda en # % (# F)
+1193|Ofrenda a Dios del mes
+1194|Ingresos, ofrenda a Dios y ahorro de {x} guardados.
+1195|introduce tu salario y tus otros ingresos del mes, luego, justo debajo, lo que diste a Dios (el objetivo de # % aparece al lado) y lo que ahorraste, luego «Guardar».
+1196|¿Ya llevas un archivo Excel de gastos? Impórtalo desde la página Presupuesto.

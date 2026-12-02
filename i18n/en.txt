@@ -1171,3 +1171,26 @@
 1171|3 John
 1172|Jude
 1173|Revelation
+1174|Given to God
+1175|Saved this month
+1176|Tracking
+1177|Budget tracking
+1178|Save the budget
+1179|Budget saved.
+1180|Budget:
+1181|Budget tracking and review:
+1182|Giving, savings, categories and budgets
+1183|Goal # %: # F
+1184|Goal # %: # F · reached ✓
+1185|Goal # %: # F · # F left
+1186|Goal: # % of salary
+1187|Goal: # % of salary + other income
+1188|Goal: # F
+1189|Goal: # F · reached ✓
+1190|Goal: # F · # F left
+1191|No goal set (Budget page)
+1192|Set the gift to # % (# F)
+1193|Gift to God this month
+1194|Income, gift to God and savings for {x} saved.
+1195|enter your salary and other income for the month, then, just below, what you gave to God (the # % goal is shown beside it) and what you saved, then “Save”.
+1196|Do you already keep an Excel file of expenses? Import it from the Budget page.

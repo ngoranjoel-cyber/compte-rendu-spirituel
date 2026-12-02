@@ -1171,3 +1171,26 @@ Jacques
 3 Jean
 Jude
 Apocalypse
+Don à Dieu donné
+Épargné ce mois
+Suivi
+Suivi des budgets
+Enregistrer le budget
+Budget enregistré.
+Budget :
+Suivi des budgets et bilan :
+Dons, épargne, catégories et budgets
+Objectif # % : # F
+Objectif # % : # F · atteint ✓
+Objectif # % : # F · reste # F
+Objectif # % du salaire
+Objectif # % du salaire + autres revenus
+Objectif : # F
+Objectif : # F · atteint ✓
+Objectif : # F · reste # F
+Aucun objectif fixé (page Budget)
+Mettre le don à # % (# F)
+Don à Dieu du mois
+Revenus, don à Dieu et épargne de {x} enregistrés.
+saisissez votre salaire et vos autres revenus du mois, puis, juste en dessous, ce que vous avez donné à Dieu (l'objectif de # % s'affiche à côté) et ce que vous avez épargné, puis « Enregistrer ».
+Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis la page Budget.

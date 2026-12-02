@@ -140,9 +140,9 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
     <nav class="nav-fin" aria-label="Finances">
       <button type="button" data-aller="finance"><span class="pic petit vert"><svg class="ic"><use href="#i-wallet"/></svg></span>Tableau de bord</button>
       <button type="button" data-aller="depenses"><span class="pic petit rose"><svg class="ic"><use href="#i-receipt"/></svg></span>Dépenses</button>
-      <button type="button" data-aller="budgets"><span class="pic petit orange"><svg class="ic"><use href="#i-target"/></svg></span>Budgets</button>
+      <button type="button" data-aller="budgets"><span class="pic petit orange"><svg class="ic"><use href="#i-target"/></svg></span>Suivi des budgets</button>
       <button type="button" data-aller="bilan"><span class="pic petit bleu"><svg class="ic"><use href="#i-chart"/></svg></span>Bilan de l'année</button>
-      <button type="button" data-aller="finreglages"><span class="pic petit violet"><svg class="ic"><use href="#i-settings"/></svg></span>Réglages</button>
+      <button type="button" data-aller="finreglages"><span class="pic petit violet"><svg class="ic"><use href="#i-coins"/></svg></span>Budget</button>
     </nav>
     <nav class="nav-dieu">
       <button type="button" data-aller="jour"><span class="pic petit vert"><svg class="ic"><use href="#i-sun"/></svg></span>Ma journée</button>
@@ -830,12 +830,12 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           <summary><span class="pic vert"><svg class="ic"><use href="#i-wallet"/></svg></span>7. L'espace Finances</summary>
           <ol>
             <li>Vos finances sont privées : vous seul les voyez, ni votre faiseur ni votre dirigeant.</li>
-            <li><b>Réglages :</b> fixez la part des dons au Seigneur (25 % par défaut), l'objectif d'épargne, vos catégories et leurs budgets.</li>
-            <li><b>Revenus :</b> saisissez votre salaire et vos autres revenus du mois, puis « Enregistrer ».</li>
+            <li><b>Budget :</b> fixez la part des dons au Seigneur (25 % par défaut), l'objectif d'épargne, vos catégories et leurs budgets.</li>
+            <li><b>Revenus :</b> saisissez votre salaire et vos autres revenus du mois, puis, juste en dessous, ce que vous avez donné à Dieu (l'objectif de 25 % s'affiche à côté) et ce que vous avez épargné, puis « Enregistrer ».</li>
             <li><b>Dépenses :</b> touchez « + Dépense », indiquez le montant, la description, la catégorie, le jour et le moyen de paiement, puis « Ajouter ».</li>
             <li><b>Tableau de bord :</b> le reste du mois, les dépenses, les dons à Dieu, l'épargne et la répartition par catégorie.</li>
-            <li><b>Budgets et bilan :</b> le statut de chaque catégorie (OK, Attention, Dépassé) et le bilan de l'année, mois par mois.</li>
-            <li>Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis les réglages des finances.</li>
+            <li><b>Suivi des budgets et bilan :</b> le statut de chaque catégorie (OK, Attention, Dépassé) et le bilan de l'année, mois par mois.</li>
+            <li>Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis la page Budget.</li>
           </ol>
         </details>
         <details class="guide-sec" id="g-faiseur">
@@ -958,6 +958,9 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <form id="formRevenus" class="fin-revenus" novalidate>
               <label class="champ">Salaire<input type="text" id="fr-salaire" inputmode="numeric" placeholder="0" autocomplete="off"></label>
               <label class="champ">Autres revenus<input type="text" id="fr-autres" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+              <label class="champ">Don à Dieu donné<input type="text" id="fr-dons" inputmode="numeric" placeholder="0" autocomplete="off"><small class="fin-aide-champ" id="fr-donsAide"></small></label>
+              <label class="champ">Épargné ce mois<input type="text" id="fr-epargne" inputmode="numeric" placeholder="0" autocomplete="off"><small class="fin-aide-champ" id="fr-epargneAide"></small></label>
+              <button type="button" class="lien fin-remplir" id="btnDonsPart"></button>
               <button type="submit" class="btn vert" id="btnRevenus"><svg class="ic"><use href="#i-check"/></svg>Enregistrer</button>
             </form>
             <p class="msg" id="msgRevenus" role="status"></p>
@@ -1022,7 +1025,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit orange"><svg class="ic"><use href="#i-heart"/></svg></span><h2>Dons à Dieu</h2><span class="aide" id="bDonsAide"></span></div><div class="fin-budgets" id="bDons"></div><p class="fin-note" id="bDonsNote"></p></div>
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit violet"><svg class="ic"><use href="#i-piggy"/></svg></span><h2>Épargne et projets</h2></div><div class="fin-budgets" id="bEpargne"></div><p class="fin-note" id="bEpargneNote"></p></div>
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit rose"><svg class="ic"><use href="#i-receipt"/></svg></span><h2>Dépenses courantes</h2><span class="aide" id="bCourAide"></span></div><div class="fin-budgets" id="bCourantes"></div></div>
-        <button type="button" class="btn clair fin-lien-reglages" data-aller="finreglages"><svg class="ic"><use href="#i-settings"/></svg>Modifier les budgets</button>
+        <button type="button" class="btn clair fin-lien-reglages" data-aller="finreglages"><svg class="ic"><use href="#i-coins"/></svg>Modifier les budgets</button>
       </main>
 
       <!-- ===== Finances : bilan de l'année ===== -->
@@ -1049,7 +1052,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         </div>
       </main>
 
-      <!-- ===== Finances : réglages ===== -->
+      <!-- ===== Finances : budget (anciennement « Réglages ») ===== -->
       <main class="vue fin" id="vueFinReglages" hidden>
         <p class="fin-prive"><svg class="ic"><use href="#i-shield"/></svg><span>Vos finances sont <b>privées</b> : ni votre faiseur de disciple ni votre dirigeant d'assemblée ne les voient.</span></p>
         <form class="carte" id="formFinReglages" novalidate>
@@ -1066,7 +1069,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           <div class="panneau-titre" style="padding:0"><span class="pic petit bleu"><svg class="ic"><use href="#i-coins"/></svg></span><h2>Moyens de paiement</h2></div>
           <div class="fin-puces" id="rPaiements"></div>
           <div class="fin-cat-ajout deux"><input type="text" id="r-paiement" maxlength="30" placeholder="Ex. : Wave, Orange Money" aria-label="Nouveau moyen de paiement"><button type="button" class="btn vert" id="btnPaiement"><svg class="ic"><use href="#i-plus"/></svg>Ajouter</button></div>
-          <button type="submit" class="btn vert large" id="btnFinReglages"><svg class="ic"><use href="#i-check"/></svg>Enregistrer les réglages</button>
+          <button type="submit" class="btn vert large" id="btnFinReglages"><svg class="ic"><use href="#i-check"/></svg>Enregistrer le budget</button>
           <p class="msg" id="msgFinReglages" role="status"></p>
         </form>
         <div class="carte fin-import">
@@ -1091,9 +1094,9 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
   <nav class="onglets-bas nav-fin" aria-label="Navigation des finances">
     <button type="button" data-aller="finance"><span class="rond-ic"><svg class="ic"><use href="#i-wallet"/></svg></span>Tableau</button>
     <button type="button" data-aller="depenses"><span class="rond-ic"><svg class="ic"><use href="#i-receipt"/></svg></span>Dépenses</button>
-    <button type="button" data-aller="budgets"><span class="rond-ic"><svg class="ic"><use href="#i-target"/></svg></span>Budgets</button>
+    <button type="button" data-aller="budgets"><span class="rond-ic"><svg class="ic"><use href="#i-target"/></svg></span>Suivi</button>
     <button type="button" data-aller="bilan"><span class="rond-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Bilan</button>
-    <button type="button" data-aller="finreglages"><span class="rond-ic"><svg class="ic"><use href="#i-settings"/></svg></span>Réglages</button>
+    <button type="button" data-aller="finreglages"><span class="rond-ic"><svg class="ic"><use href="#i-coins"/></svg></span>Budget</button>
   </nav>
   <nav class="onglets-bas nav-dieu" aria-label="Navigation">
     <button type="button" data-aller="jour"><span class="rond-ic"><svg class="ic"><use href="#i-sun"/></svg></span>Journée</button>

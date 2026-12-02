@@ -1654,7 +1654,11 @@ function afficherFinance(){
   $("fEpargne").textContent=argent(r.epargne,true,R);$("fEpargneSous").textContent=r.objectifEpargne?"objectif "+argent(r.objectifEpargne,true,R):"pas d'objectif";
   $("fProjets").textContent=argent(r.projets,true,R);
   var bp=(R.categories.filter(function(c){return c.type==="projets";})[0]||{}).budget;$("fProjetsSous").textContent=bp?"budget "+argent(bp,true,R):"";
-  if(document.activeElement!==$("fr-salaire")&&document.activeElement!==$("fr-autres")){$("fr-salaire").value=M.salaire?FIN.formater(M.salaire,""):"";$("fr-autres").value=M.autres?FIN.formater(M.autres,""):"";}
+  if(!$("formRevenus").contains(document.activeElement)){
+    $("fr-salaire").value=M.salaire?FIN.formater(M.salaire,""):"";$("fr-autres").value=M.autres?FIN.formater(M.autres,""):"";
+    var md=montantAuto(M,"dons"),me=montantAuto(M,"epargne");$("fr-dons").value=md?FIN.formater(md,""):"";$("fr-epargne").value=me?FIN.formater(me,""):"";
+  }
+  majAidesRevenus();
   var ob=$("fObjectifs");ob.textContent="";
   objectifFin(ob,"Dons au Seigneur ("+String(R.partDons).replace(".",",")+" %)",r.dons,r.objectifDons,"#FFC21A",r.objectifDons?(r.resteADonner?"reste "+argent(r.resteADonner,true,R):"atteint ✓"):"",R);
   objectifFin(ob,"Épargne du mois",r.epargne,r.objectifEpargne,"#5A4FCF",r.objectifEpargne?(r.resteAEpargner?"reste "+argent(r.resteAEpargner,true,R):"atteinte ✓"):"",R);
@@ -1681,11 +1685,36 @@ function afficherFinance(){
   if(!tri.length)dl.appendChild(el("p",{"class":"fin-vide"},"Aucune dépense notée. Touchez « + Dépense » pour commencer."));
   tri.forEach(function(dp){dl.appendChild(ligneDepense(dp,R,false));});
 }
+/* Don à Dieu et épargne saisis avec le salaire : une ligne « automatique » par mois dans la catégorie
+   « Dons au Seigneur » ou « Épargne », comptée partout comme une dépense ordinaire (tableau, budgets, bilan, Excel). */
+var LIBELLE_AUTO={dons:"Don à Dieu du mois",epargne:"Épargne du mois"};
+function montantAuto(M,type){return M.depenses.reduce(function(t,d){return t+(d.auto===type?n0(d.montant):0);},0);}
+function poserAuto(M,type,montant,R){
+  var cat=R.categories.filter(function(c){return c.type===type;})[0];if(!cat)return;
+  var ancien=M.depenses.filter(function(d){return d.auto===type;})[0];
+  M.depenses=M.depenses.filter(function(d){return d.auto!==type;});
+  if(!montant)return;
+  var J=FIN.joursDuMois(finM.a,finM.m),cour=finM.a===auj.getFullYear()&&finM.m===auj.getMonth()+1,passe=new Date(finM.a,finM.m,0)<auj;
+  M.depenses.push({id:ancien?ancien.id:"d"+Date.now().toString(36)+type,jour:ancien?ancien.jour:(cour?auj.getDate():passe?J:1),
+    desc:LIBELLE_AUTO[type],cat:cat.id,montant:montant,paiement:ancien?ancien.paiement||"":"",auto:type});
+}
+/* Objectif des dons (25 % par défaut) recalculé pendant la saisie du salaire. */
+function majAidesRevenus(){
+  var R=finReglages(),s=FIN.lireMontant($("fr-salaire").value),a=FIN.lireMontant($("fr-autres").value);
+  s=isNaN(s)?0:s||0;a=isNaN(a)?0:a||0;
+  var base=R.base==="salaire"?s:s+a,obj=Math.round(R.partDons/100*base),part=String(R.partDons).replace(".",",")+" %";
+  var d=FIN.lireMontant($("fr-dons").value);d=isNaN(d)?0:d||0;
+  $("fr-donsAide").textContent=base?"Objectif "+part+" : "+argent(obj,true,R)+(d?(d>=obj?" · atteint ✓":" · reste "+argent(obj-d,true,R)):""):"Objectif "+part+" du "+(R.base==="salaire"?"salaire":"salaire + autres revenus");
+  var e=FIN.lireMontant($("fr-epargne").value);e=isNaN(e)?0:e||0;
+  $("fr-epargneAide").textContent=R.epargne?"Objectif : "+argent(R.epargne,true,R)+(e?(e>=R.epargne?" · atteint ✓":" · reste "+argent(R.epargne-e,true,R)):""):"Aucun objectif fixé (page Budget)";
+  var b=$("btnDonsPart");b.hidden=!base||d===obj;b.textContent="Mettre le don à "+part+" ("+argent(obj,true,R)+")";b.setAttribute("data-montant",String(obj));
+}
 function enregistrerRevenus(){
-  var s=champMontant("fr-salaire"),a=champMontant("fr-autres");
-  if(isNaN(s)||isNaN(a)){dire("msgRevenus","Écrivez seulement des chiffres (sans signe moins).","err");return;}
-  var M=finMois(finM.a,finM.m);M.salaire=s||0;M.autres=a||0;ecrireFinMois(finM.a,finM.m,M);
-  dire("msgRevenus","Revenus de "+nomMoisFin()+" enregistrés.","ok");document.activeElement.blur&&document.activeElement.blur();afficherFinance();
+  var s=champMontant("fr-salaire"),a=champMontant("fr-autres"),dn=champMontant("fr-dons"),ep=champMontant("fr-epargne");
+  if(isNaN(s)||isNaN(a)||isNaN(dn)||isNaN(ep)){dire("msgRevenus","Écrivez seulement des chiffres (sans signe moins).","err");return;}
+  var R=finReglages(),M=finMois(finM.a,finM.m);M.salaire=s||0;M.autres=a||0;
+  poserAuto(M,"dons",dn||0,R);poserAuto(M,"epargne",ep||0,R);ecrireFinMois(finM.a,finM.m,M);
+  dire("msgRevenus","Revenus, don à Dieu et épargne de "+nomMoisFin()+" enregistrés.","ok");document.activeElement.blur&&document.activeElement.blur();afficherFinance();
 }
 
 /* ---------- Journal des dépenses ---------- */
@@ -1738,7 +1767,7 @@ function enregistrerDepense(){
   var v=champMontant("d-montant");
   if(!v){dire("msgDepense",isNaN(v)?"Le montant doit être un nombre positif.":"Indiquez le montant de la dépense.","err");$("d-montant").focus();return;}
   var M=finMois(finM.a,finM.m),o={jour:+$("d-jour").value,desc:$("d-desc").value.trim(),cat:$("d-cat").value,montant:v,paiement:$("d-paie").value};
-  if(depEnEdition){M.depenses.forEach(function(d,i){if(d.id===depEnEdition){o.id=d.id;M.depenses[i]=o;}});}
+  if(depEnEdition){M.depenses.forEach(function(d,i){if(d.id===depEnEdition){o.id=d.id;if(d.auto&&o.cat===d.cat)o.auto=d.auto;M.depenses[i]=o;}});}
   else{o.id="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);M.depenses.push(o);}
   ecrireFinMois(finM.a,finM.m,M);
   var R=finReglages();
@@ -1777,7 +1806,7 @@ function rangeeBudget(boite,l,R){
 }
 function afficherBudgets(){
   var R=finReglages(),r=resumeFin();
-  titres("Budgets et objectifs",nomMoisFin());
+  titres("Suivi des budgets",nomMoisFin());
   Array.prototype.forEach.call(document.querySelectorAll(".fin-mois-nom"),function(b){b.textContent=nomMoisFin();});
   var bd=$("bDons"),be=$("bEpargne"),bc=$("bCourantes");bd.textContent="";be.textContent="";bc.textContent="";
   r.lignes.filter(function(l){return l.type==="dons";}).concat(r.lignes.filter(function(l){return l.type==="offrandes";})).forEach(function(l){rangeeBudget(bd,l,R);});
@@ -1830,9 +1859,9 @@ function afficherBilan(){
     var j=el("div",{"class":"fin-jauge"}),i=el("i");i.style.width=(c.total/mc*100)+"%";i.style.background=c.id?FIN.couleurCategorie(R,c.id):"#B9C0D8";j.appendChild(i);r.appendChild(j);bc.appendChild(r);});
 }
 
-/* ---------- Réglages ---------- */
+/* ---------- Budget (réglages des finances) ---------- */
 function afficherFinReglages(){
-  titres("Réglages des finances","Dons, épargne, catégories");
+  titres("Budget","Dons, épargne, catégories et budgets");
   if(!reglagesEdition)reglagesEdition=JSON.parse(JSON.stringify(finReglages()));
   var R=reglagesEdition;
   if(!$("formFinReglages").contains(document.activeElement)){
@@ -1870,7 +1899,7 @@ function enregistrerFinReglages(){
   if(isNaN(ep)){dire("msgFinReglages","L'épargne doit être un montant positif.","err");$("r-epargne").focus();return;}
   R.partDons=part;R.base=$("r-base").value;R.epargne=ep||0;R.devise=$("r-devise").value.trim()||"FCFA";
   ecrire("finance/reglages",FIN.reglages(R));reglagesEdition=null;
-  dire("msgFinReglages","Réglages enregistrés.","ok");afficherFinReglages();
+  dire("msgFinReglages","Budget enregistré.","ok");afficherFinReglages();
 }
 function importerExcel(entree){
   var f=entree.files&&entree.files[0];entree.value="";if(!f)return;
@@ -1897,6 +1926,8 @@ function brancherFinances(){
     b=e.target.closest("[data-fin-an]");if(b){finAn+=+b.getAttribute("data-fin-an");afficherBilan();return;}
   });
   $("formRevenus").addEventListener("submit",function(e){e.preventDefault();enregistrerRevenus();});
+  ["fr-salaire","fr-autres","fr-dons","fr-epargne"].forEach(function(id){$(id).addEventListener("input",majAidesRevenus);});
+  $("btnDonsPart").addEventListener("click",function(){$("fr-dons").value=FIN.formater(+this.getAttribute("data-montant"),"");majAidesRevenus();$("fr-dons").focus();});
   $("fabDepense").onclick=function(){location.hash="#depenses";setTimeout(function(){$("d-montant").focus();},60);};
   $("formDepense").addEventListener("submit",function(e){e.preventDefault();enregistrerDepense();});
   $("annulerDepense").onclick=function(){annulerEditionDepense();dire("msgDepense","");};

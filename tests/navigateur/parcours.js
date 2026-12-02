@@ -137,6 +137,12 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   console.log('Finances, vide :', await texte(D.p,'#fReste'), '| barre Finances :', await D.p.isVisible('.onglets-bas.nav-fin'), '| barre Dieu :', await D.p.isVisible('.onglets-bas.nav-dieu'));
   await D.p.fill('#fr-salaire','500 000');await D.p.fill('#fr-autres','20000');await D.p.click('#btnRevenus');await D.p.waitForTimeout(400);
   console.log('revenus :', await texte(D.p,'#msgRevenus'), '|', await texte(D.p,'#fRevenus'), '| objectif dons :', await D.p.$$eval('#fObjectifs small',n=>n[0].textContent));
+  console.log('aide dons :', await texte(D.p,'#fr-donsAide'), '| bouton :', await texte(D.p,'#btnDonsPart'));
+  await D.p.click('#btnDonsPart');await D.p.fill('#fr-epargne','50 000');await D.p.click('#btnRevenus');await D.p.waitForTimeout(400);
+  console.log('don et épargne avec le salaire :', await texte(D.p,'#msgRevenus'), '| dons', await texte(D.p,'#fDons'), '| épargne', await texte(D.p,'#fEpargne'), '| champs', await D.p.inputValue('#fr-dons'), await D.p.inputValue('#fr-epargne'), '|', await texte(D.p,'#fr-donsAide'));
+  await D.p.fill('#fr-dons','100000');await D.p.click('#btnRevenus');await D.p.waitForTimeout(300);
+  console.log('don modifié (une seule ligne) :', await texte(D.p,'#fDons'), '|', await texte(D.p,'#fr-donsAide'));
+  await D.p.$eval('#formRevenus',e=>e.closest('.carte').scrollIntoView());await D.p.waitForTimeout(150);await D.p.screenshot({path:IMAGES+'/12b-revenus-dons.png'});
   await D.p.click('#fabDepense');await D.p.waitForTimeout(400);
   const depenses=[['130000','Dîme et offrande','Dons au Seigneur','1'],['11500','Poisson','Nourriture','1'],['1700','Taxi','Transport','2'],['500','Quête','Offrandes & quêtes','2'],['175000','Épargne du mois','Épargne','3'],['8500','Restaurant','Nourriture','3']];
   for(const [mt,ds,cat,j] of depenses){

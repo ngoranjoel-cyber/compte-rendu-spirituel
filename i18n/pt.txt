@@ -1171,3 +1171,26 @@
 1171|3 João
 1172|Judas
 1173|Apocalipse
+1174|Oferta a Deus dada
+1175|Poupado este mês
+1176|Acompanhamento
+1177|Acompanhamento dos orçamentos
+1178|Salvar o orçamento
+1179|Orçamento salvo.
+1180|Orçamento:
+1181|Acompanhamento dos orçamentos e balanço:
+1182|Ofertas, poupança, categorias e orçamentos
+1183|Meta # %: # F
+1184|Meta # %: # F · atingida ✓
+1185|Meta # %: # F · faltam # F
+1186|Meta: # % do salário
+1187|Meta: # % do salário + outras rendas
+1188|Meta: # F
+1189|Meta: # F · atingida ✓
+1190|Meta: # F · faltam # F
+1191|Nenhuma meta definida (página Orçamento)
+1192|Colocar a oferta em # % (# F)
+1193|Oferta a Deus do mês
+1194|Rendas, oferta a Deus e poupança de {x} salvas.
+1195|digite seu salário e suas outras rendas do mês, depois, logo abaixo, o que você deu a Deus (a meta de # % aparece ao lado) e o que poupou, depois «Salvar».
+1196|Você já mantém um arquivo Excel de despesas? Importe-o na página Orçamento.
