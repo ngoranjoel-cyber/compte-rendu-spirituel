@@ -100,7 +100,15 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   console.log('synthèse année :', await texte(D.p,'#syLabel'), '| barres', await D.p.$$eval('.sy-pile',n=>n.length));
   /* La Bible en un an : D a lu 4 chapitres aujourd'hui */
   console.log('Bible de D :', await texte(D.p,'#syBibleLus'), await texte(D.p,'#syBibleSur'), '|', await texte(D.p,'#syBiblePct'), '|', (await texte(D.p,'#syBibleTuiles')).replace(/\s+/g,' '), '|', await texte(D.p,'#syBibleMessage'));
-  await D.p.screenshot({path:IMAGES+'/05g-synthese-bible.png'});
+  console.log('position de D :', (await texte(D.p,'#syPosition')).replace(/\s+/g,' '), '| livres', await D.p.$$eval('#syPosition .ba-livre:not(.ba-cles .ba-livre)',n=>n.length));
+  await D.p.screenshot({path:IMAGES+'/05g-synthese-bible.png',fullPage:true});
+  await D.p.click('#syOrdre [data-ordre="nt"]');await D.p.waitForTimeout(300);
+  console.log('Nouveau Testament d\'abord :', await D.p.textContent('#syPosition .ba-ici span'), '|', await D.p.getAttribute('#syOrdre [data-ordre="nt"]','aria-checked'));
+  await D.p.click('#syPosition button:has-text("Lire maintenant")');await D.p.waitForTimeout(2500);
+  console.log('Lire maintenant :', D.p.url().split('#')[1], '|', await D.p.textContent('#vueBible').then(t=>t.replace(/\s+/g,' ').slice(0,80)).catch(e=>e.message));
+  await D.p.click('.onglets-bas [data-aller="synthese"]');await D.p.waitForTimeout(500);
+  await D.p.click('#syOrdre [data-ordre="at"]');await D.p.waitForTimeout(300);
+  console.log('retour Ancien Testament d\'abord :', await D.p.textContent('#syPosition .ba-ici span'));
   /* Périodes passées : ‹ recule d'une année, « Aujourd'hui » revient */
   console.log('synthèse, suivant désactivé :', await D.p.isDisabled('#sySuiv'), '| aujourd\'hui caché :', !(await D.p.isVisible('#syAuj')));
   await D.p.click('#syPrec');await D.p.waitForTimeout(300);
@@ -195,17 +203,19 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   console.log('aperçu mois de D :', await F.p.isVisible('#apercu'), (await texte(F.p,'#feuille .r-titre')));
   await F.p.click('#fermerApercu');await F.p.waitForTimeout(500);
   /* Bible de D vue par F, puis F fixe les objectifs de D */
-  console.log('Bible de D chez F :', (await texte(F.p,'.personne .ba-mini small')).replace(/\s+/g,' '));
+  console.log('Bible de D chez F :', await F.p.$$eval('.personne .ba-mini small',n=>n.map(x=>x.textContent).join(' | ')));
   const carteD=F.p.locator('.personne:has(.nom:text-is("KONAN Aya"))');
   await carteD.locator('summary:text-is("Objectifs")').click();await F.p.waitForTimeout(200);
   console.log('objectifs de D vus par F :', await carteD.locator('.objectifs-par').textContent(), '|', await carteD.locator('.form-obj-disciple .aide').first().textContent());
   await carteD.locator('button:has-text("Utiliser ce rythme")').click();
   const rythme=await carteD.locator('input[type=number]').first().inputValue();
   await carteD.locator('input[type=text]').first().fill('01:15');
+  await carteD.locator('select').selectOption('nt');
   await F.p.screenshot({path:IMAGES+'/06b-objectifs-disciple.png',fullPage:true});
   await carteD.locator('button:has-text("Enregistrer les objectifs")').click();await F.p.waitForTimeout(1500);
   console.log('F fixe les objectifs :', await texte(F.p,'#msgSuivi'), '| rythme Bible', rythme);
   await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) summary:text-is("Objectifs")').click();await F.p.waitForTimeout(200);
+  console.log('ordre après :', await F.p.$$eval('.personne .ba-mini small',n=>n.map(x=>x.textContent).join(' | ')));
   console.log('objectifs après :', await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) .form-obj-disciple .aide').first().textContent(), '|', await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) .objectifs-par').textContent());
   /* Vue Mois et mois passés */
   await F.p.click('#suPeriode [data-periode="mois"]');await F.p.waitForTimeout(1800);
