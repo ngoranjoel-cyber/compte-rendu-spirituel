@@ -24,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Fichier Excel, pages imprimables, connexion et synchronisation
-        run: node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js
+        run: node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js tests/bible.test.js
       - name: Horaires des rappels
         run: |
           mkdir -p "$RUNNER_TEMP/classes"
