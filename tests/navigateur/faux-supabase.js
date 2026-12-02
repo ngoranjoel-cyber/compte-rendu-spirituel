@@ -65,16 +65,20 @@ function condition(m) {
 function filtres(params) {
   const conds = [];
   for (const [k, v] of params) {
-    if (["select", "order", "limit", "on_conflict"].includes(k)) continue;
-    if (k === "or") conds.push(logique(v.replace(/^\(|\)$/g, ""), "or"));
+    if (["select", "order", "limit", "offset", "on_conflict"].includes(k)) continue;
+    if (k === "or" || k === "and") conds.push(logique(v.replace(/^\(|\)$/g, ""), k));
     else conds.push(condition(k + "." + v));
   }
   return conds.length ? " where " + conds.join(" and ") : "";
 }
 function colonnes(sel) {
   const l = (sel || "*").split(",");
-  l.forEach((c) => { if (!/^([a-z_]+|\*)$/.test(c)) throw new Error("select " + c); });
-  return l.join(",");
+  return l.map((c) => {
+    const j = /^([a-z_]+):([a-z_]+)->>([a-zA-Z_]+)$/.exec(c);   // alias:colonne->>clé (valeur JSON en texte)
+    if (j) return j[2] + "->>" + lit(j[3]) + " as " + j[1];
+    if (!/^([a-z_]+|\*)$/.test(c)) throw new Error("select " + c);
+    return c;
+  }).join(",");
 }
 function ordre(o) {
   if (!o) return "";
@@ -132,7 +136,7 @@ async function traiter(meth, url, corps, entetes) {
   let sql;
   const m = /^\/rest\/v1\/rpc\/([a-z_]+)$/.exec(chemin);
   if (m) {
-    const args = Object.entries(corps || {}).map(([k, v]) => k + " => " + (typeof v === "boolean" ? String(v) : lit(v))).join(", ");
+    const args = Object.entries(corps || {}).map(([k, v]) => k + " => " + (typeof v === "boolean" ? String(v) : v && typeof v === "object" ? lit(JSON.stringify(v)) + "::jsonb" : lit(v))).join(", ");
     if (SRF.includes(m[1])) sql = "select coalesce(json_agg(t), '[]') from " + m[1] + "(" + args + ") t";
     else if (VOID.includes(m[1])) sql = "select " + m[1] + "(" + args + ") \\g /dev/null\nselect ''";
     else sql = "select to_json(" + m[1] + "(" + args + "))";
@@ -141,7 +145,7 @@ async function traiter(meth, url, corps, entetes) {
     if (!["profils", "entrees", "assemblees", "finances"].includes(table)) return [404, { message: "table" }];
     const sel = colonnes(p.get("select"));
     if (meth === "GET") {
-      sql = "select coalesce(json_agg(t), '[]') from (select " + sel + " from " + table + filtres(p) + ordre(p.get("order")) + (p.get("limit") ? " limit " + Number(p.get("limit")) : "") + ") t";
+      sql = "select coalesce(json_agg(t), '[]') from (select " + sel + " from " + table + filtres(p) + ordre(p.get("order")) + (p.get("limit") ? " limit " + Number(p.get("limit")) : "") + (p.get("offset") ? " offset " + Number(p.get("offset")) : "") + ") t";
     } else if (meth === "PATCH") {
       const cles = Object.keys(corps);
       sql = "with u as (update " + table + " set (" + cles.join(",") + ") = (select " + cles.join(",") + " from jsonb_populate_record(null::" + table + ", " + lit(JSON.stringify(corps)) + "::jsonb))" + filtres(p) + " returning " + sel + ") select coalesce(json_agg(u), '[]') from u";

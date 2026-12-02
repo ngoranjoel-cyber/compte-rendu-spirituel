@@ -98,6 +98,19 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   await D.p.screenshot({path:IMAGES+'/05e-synthese.png',fullPage:true});
   for(const per of ['jour','mois','annee']){await D.p.click('[data-periode="'+per+'"]');await D.p.waitForTimeout(250);}
   console.log('synthèse année :', await texte(D.p,'#syLabel'), '| barres', await D.p.$$eval('.sy-pile',n=>n.length));
+  /* La Bible en un an : D a lu 4 chapitres aujourd'hui */
+  console.log('Bible de D :', await texte(D.p,'#syBibleLus'), await texte(D.p,'#syBibleSur'), '|', await texte(D.p,'#syBiblePct'), '|', (await texte(D.p,'#syBibleTuiles')).replace(/\s+/g,' '), '|', await texte(D.p,'#syBibleMessage'));
+  await D.p.screenshot({path:IMAGES+'/05g-synthese-bible.png'});
+  /* Périodes passées : ‹ recule d'une année, « Aujourd'hui » revient */
+  console.log('synthèse, suivant désactivé :', await D.p.isDisabled('#sySuiv'), '| aujourd\'hui caché :', !(await D.p.isVisible('#syAuj')));
+  await D.p.click('#syPrec');await D.p.waitForTimeout(300);
+  console.log('synthèse ‹ :', await texte(D.p,'#syLabel'), '|', await texte(D.p,'#syBibleTitre'), '|', await texte(D.p,'#syBibleMessage'), '| suivant actif :', !(await D.p.isDisabled('#sySuiv')), '| aujourd\'hui :', await D.p.isVisible('#syAuj'));
+  await D.p.click('#syPeriode [data-periode="mois"]');await D.p.waitForTimeout(250);
+  await D.p.click('#syPrec');await D.p.waitForTimeout(250);
+  console.log('synthèse mois précédent :', await texte(D.p,'#syLabel'));
+  await D.p.click('#syAuj');await D.p.waitForTimeout(250);
+  console.log('retour :', await texte(D.p,'#syLabel'), '| chapitres', await texte(D.p,'#syChap'));
+  await D.p.click('#syPeriode [data-periode="semaine"]');await D.p.waitForTimeout(250);
   await D.p.click('.onglets-bas [data-aller="profil"]');await D.p.waitForTimeout(600);
   await D.p.setInputFiles('#fichierPhoto2',require('path').join(__dirname,'photo-test.jpg'));await D.p.waitForTimeout(2500);
   console.log('photo de D :', await texte(D.p,'#msgPhoto'), '| en-tête avec photo :', await D.p.$eval('#avatarEntete',e=>e.classList.contains('photo')), '| taille :', await D.p.evaluate(()=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.endsWith('profil/photo'))return localStorage.getItem(k).length;}return 0;}));
@@ -181,6 +194,35 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   await F.p.click('.personne button:has-text("PDF ")>>nth=1');await F.p.waitForTimeout(1200);
   console.log('aperçu mois de D :', await F.p.isVisible('#apercu'), (await texte(F.p,'#feuille .r-titre')));
   await F.p.click('#fermerApercu');await F.p.waitForTimeout(500);
+  /* Bible de D vue par F, puis F fixe les objectifs de D */
+  console.log('Bible de D chez F :', (await texte(F.p,'.personne .ba-mini small')).replace(/\s+/g,' '));
+  const carteD=F.p.locator('.personne:has(.nom:text-is("KONAN Aya"))');
+  await carteD.locator('summary:text-is("Objectifs")').click();await F.p.waitForTimeout(200);
+  console.log('objectifs de D vus par F :', await carteD.locator('.objectifs-par').textContent(), '|', await carteD.locator('.form-obj-disciple .aide').first().textContent());
+  await carteD.locator('button:has-text("Utiliser ce rythme")').click();
+  const rythme=await carteD.locator('input[type=number]').first().inputValue();
+  await carteD.locator('input[type=text]').first().fill('01:15');
+  await F.p.screenshot({path:IMAGES+'/06b-objectifs-disciple.png',fullPage:true});
+  await carteD.locator('button:has-text("Enregistrer les objectifs")').click();await F.p.waitForTimeout(1500);
+  console.log('F fixe les objectifs :', await texte(F.p,'#msgSuivi'), '| rythme Bible', rythme);
+  await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) summary:text-is("Objectifs")').click();await F.p.waitForTimeout(200);
+  console.log('objectifs après :', await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) .form-obj-disciple .aide').first().textContent(), '|', await F.p.locator('.personne:has(.nom:text-is("KONAN Aya")) .objectifs-par').textContent());
+  /* Vue Mois et mois passés */
+  await F.p.click('#suPeriode [data-periode="mois"]');await F.p.waitForTimeout(1800);
+  console.log('suivi F, mois :', await texte(F.p,'#suLabel'), '|', (await texte(F.p,'#suTuiles')).replace(/\s+/g,' '), '|', await F.p.$$eval('.personne .sous',n=>n.map(x=>x.textContent).join(' / ')), '| boutons', await F.p.$$eval('.personne .actions button',n=>n.map(x=>x.textContent).join(',')));
+  await F.p.screenshot({path:IMAGES+'/06c-suivi-mois.png',fullPage:true});
+  await F.p.click('#suPrec');await F.p.waitForTimeout(1800);
+  console.log('suivi F, mois précédent :', await texte(F.p,'#suLabel'), '| score', await F.p.$$eval('.personne .score',n=>n.map(x=>x.textContent).join(', ')), '| aujourd\'hui :', await F.p.isVisible('#suAuj'), '| suivant actif :', !(await F.p.isDisabled('#suSuiv')));
+  await F.p.click('#suAuj');await F.p.waitForTimeout(1500);await F.p.click('#suPeriode [data-periode="semaine"]');await F.p.waitForTimeout(1500);
+  console.log('retour semaine :', await texte(F.p,'#suLabel'));
+  /* D retrouve les objectifs fixés par son faiseur */
+  await D.p.reload();await D.p.waitForTimeout(2500);
+  await D.p.click('.onglets-bas [data-aller="semaine"]');await D.p.waitForTimeout(800);
+  console.log('D voit :', await texte(D.p,'#objectifsPar'), '|', await D.p.$$eval('#sBilan .valeur',n=>n.slice(0,2).map(x=>x.textContent).join(' ; ')));
+  await D.p.click('#btnObjectifs');await D.p.waitForTimeout(200);
+  console.log('D, conseil Bible :', await texte(D.p,'#objBibleTexte'), '| champ chapitres', await D.p.inputValue('#o-chap'));
+  await D.p.screenshot({path:IMAGES+'/06d-objectifs-de-D.png'});
+  await D.p.click('#annulerObjectifs');
 
   // 5. R voit toute l'assemblée et nomme F responsable
   await R.p.goto(SITE+'#jour');await R.p.reload();await R.p.waitForTimeout(1800);
@@ -193,7 +235,7 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   console.log('tuiles R :', (await texte(R.p,'#suTuiles')).replace(/\s+/g,' '));
   await R.p.screenshot({path:IMAGES+'/08-suivi-assemblee.png',fullPage:true});
   const carteF=R.p.locator('.personne:has(.nom:text-is("YAO Fred"))');
-  await carteF.locator('summary').click();await carteF.locator('button:has-text("Nommer dirigeant")').click();await R.p.waitForTimeout(300);
+  await carteF.locator('summary:text-is("Gérer")').click();await carteF.locator('button:has-text("Nommer dirigeant")').click();await R.p.waitForTimeout(300);
   console.log('dialogue :', await texte(R.p,'#dialogueTexte'));
   await R.p.click('#dialogueOui');await R.p.waitForTimeout(1800);
   console.log('après nomination :', await R.p.$$eval('.personne .nom',n=>n.map(x=>x.textContent).join(', ')));
