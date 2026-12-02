@@ -572,7 +572,7 @@ hors épargne et projets
 jamais seul.
 jours de jeûne
 jours remplis
-l'onglet « Mes disciples » montre le score de chaque disciple, ses totaux et son compte rendu en PDF, semaine par semaine.
+l'onglet « Mes disciples » montre le score de chaque disciple, ses totaux, sa lecture de la Bible et son compte rendu en PDF, par semaine ou par mois (les flèches ‹ › remontent aux périodes passées). Dans « Objectifs », vous pouvez fixer ses objectifs avec lui.
 le reste du mois, les dépenses, les dons à Dieu, l'épargne et la répartition par catégorie.
 le statut de chaque catégorie (OK, Attention, Dépassé) et le bilan de l'année, mois par mois.
 membres
@@ -601,7 +601,7 @@ touchez « + Dépense », indiquez le montant, la description, la catégorie, le
 un calendrier coloré. Vert : journée complète. Orange : journée en partie remplie. Touchez un jour pour l'ouvrir.
 un compte rendu.
 un pas de plus
-votre progression par jour, semaine, mois ou année, avec la répartition du temps et la régularité.
+votre progression par jour, semaine, mois ou année, avec la répartition du temps et la régularité. Les flèches ‹ › montrent les périodes passées ; la carte « La Bible en un an » indique combien de chapitres lire chaque jour pour finir la Bible le 31 décembre.
 votre score et une jauge par objectif. Touchez « Modifier » pour fixer vos propres objectifs. Vous pouvez aussi noter les dons et les remarques de la semaine.
 « Approchez-vous de Dieu, et il s'approchera de vous. »
 « Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus. »
@@ -1030,3 +1030,45 @@ Style des pages d'accueil
 Choisissez l'apparence de l'accueil et des pages de connexion. Ce réglage est gardé sur cet appareil.
 Bois et cuivre
 Couleurs de « Relation avec Dieu »
+Période précédente
+Période suivante
+La Bible en un an
+La Bible en un an · #
+Objectif : lire les 1 189 chapitres de la Bible avant le 31 décembre.
+/ # chapitres
+Où il faudrait être aujourd'hui
+Chapitres lus (cumul)
+Rythme pour finir au 31 décembre
+chapitres par jour à lire
+chapitres restants
+jour jusqu'au 31 décembre
+jours jusqu'au 31 décembre
+chapitres par jour en moyenne
+chapitres lus en #
+Bible lue en entier en # ! Gloire à Dieu.
+Année terminée : il manquait # chapitres pour finir la Bible.
+Pour lire toute la Bible d'ici le 31 décembre : # chapitres par jour, à partir d'aujourd'hui.
+En retard sur le rythme d'un an : lis # chapitre par jour, aujourd'hui compris, pour finir le 31 décembre.
+En retard sur le rythme d'un an : lis # chapitres par jour, aujourd'hui compris, pour finir le 31 décembre.
+Dans les temps : lis # chapitre par jour, aujourd'hui compris, pour finir le 31 décembre.
+Dans les temps : lis # chapitres par jour, aujourd'hui compris, pour finir le 31 décembre.
+Au rythme actuel, tu finirais le # {x} #.
+À partir du 1er janvier #, # chapitres par jour suffiront pour lire toute la Bible dans l'année.
+Utiliser ce rythme
+Pour finir la Bible le 31 décembre : # chapitre par jour.
+Pour finir la Bible le 31 décembre : # chapitres par jour.
+Pour finir la Bible le 31 décembre : # chapitre par jour (# / # lus).
+Pour finir la Bible le 31 décembre : # chapitres par jour (# / # lus).
+Objectifs fixés par {x} le # {x} #. Vous pouvez les modifier.
+Objectifs fixés par {x}. Vous pouvez les modifier.
+Bible # : # / # chapitres (# %) · # chap. par jour pour finir le 31 décembre
+Bible # : # / # chapitres (# %) · terminée
+Bible # : # / # chapitres (# %) · il manquait #
+# de prière/jour · # chap./jour · # RDQD/sem. · # PG/sem. · # jeûne/sem.
+Fixés par {x} le # {x} #
+Fixés par {x}
+Objectifs par défaut (pas encore fixés)
+Enregistrer les objectifs
+Objectifs de {x} enregistrés.
+Cette fonction n'est pas encore installée : lancez le fichier supabase/maj-objectifs-faiseur.sql dans Supabase (SQL Editor).
+score moyen du mois

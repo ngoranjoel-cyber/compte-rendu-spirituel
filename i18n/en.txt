@@ -572,7 +572,7 @@
 572|alone.
 573|fasting days
 574|days filled
-575|the “My disciples” tab shows each disciple's score, totals and PDF report, week by week.
+575|the “My disciples” tab shows each disciple's score, totals, Bible reading and report as a PDF, by week or by month (the ‹ › arrows go back to past periods). In “Goals”, you can set their goals with them.
 576|what is left this month, expenses, gifts to God, savings and the breakdown by category.
 577|the status of each category (OK, Caution, Over) and the year in review, month by month.
 578|members
@@ -601,7 +601,7 @@
 601|a colored calendar. Green: complete day. Orange: partly filled day. Tap a day to open it.
 602|a report.
 603|one step further
-604|your progress by day, week, month or year, with the time breakdown and regularity.
+604|your progress by day, week, month or year, with how your time is spread and your regularity. The ‹ › arrows show past periods; the “The Bible in one year” card shows how many chapters to read each day to finish the Bible by 31 December.
 605|your score and a gauge for each goal. Tap “Edit” to set your own goals. You can also record the week's gifts and remarks.
 606|“Draw nigh to God, and he will draw nigh to you.”
 607|“Seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.”
@@ -1030,3 +1030,45 @@
 1030|Choose how the home page and the sign-in pages look. This setting is kept on this device.
 1031|Wood and copper
 1032|“Relationship with God” colours
+1033|Previous period
+1034|Next period
+1035|The Bible in one year
+1036|The Bible in one year · #
+1037|Goal: read all 1,189 chapters of the Bible by 31 December.
+1038|/ # chapters
+1039|Where you should be today
+1040|Chapters read (total)
+1041|Pace to finish by 31 December
+1042|chapters to read per day
+1043|chapters left
+1044|day until 31 December
+1045|days until 31 December
+1046|chapters per day on average
+1047|chapters read in #
+1048|The whole Bible read in #! Glory to God.
+1049|Year over: # chapters were missing to finish the Bible.
+1050|To read the whole Bible by 31 December: # chapters a day, starting today.
+1051|Behind the one-year pace: read # chapter a day, today included, to finish by 31 December.
+1052|Behind the one-year pace: read # chapters a day, today included, to finish by 31 December.
+1053|On track: read # chapter a day, today included, to finish by 31 December.
+1054|On track: read # chapters a day, today included, to finish by 31 December.
+1055|At your current pace, you would finish on {2} {1} {3}.
+1056|From 1 January {1}, {2} chapters a day will be enough to read the whole Bible in the year.
+1057|Use this pace
+1058|To finish the Bible by 31 December: # chapter a day.
+1059|To finish the Bible by 31 December: # chapters a day.
+1060|To finish the Bible by 31 December: # chapter a day (# / # read).
+1061|To finish the Bible by 31 December: # chapters a day (# / # read).
+1062|Goals set by {1} on {3} {2} {4}. You can change them.
+1063|Goals set by {x}. You can change them.
+1064|Bible #: # / # chapters (# %) · # chap. a day to finish by 31 December
+1065|Bible #: # / # chapters (# %) · finished
+1066|Bible #: # / # chapters (# %) · # were missing
+1067|# of prayer/day · # chap./day · # RDQD/wk · # PG/wk · # fast/wk
+1068|Set by {1} on {3} {2} {4}
+1069|Set by {x}
+1070|Default goals (not set yet)
+1071|Save goals
+1072|Goals saved for {x}.
+1073|This feature is not installed yet: run the file supabase/maj-objectifs-faiseur.sql in Supabase (SQL Editor).
+1074|average score for the month

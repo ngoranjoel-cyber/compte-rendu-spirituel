@@ -572,7 +572,7 @@
 572|sozinhos.
 573|dias de jejum
 574|dias preenchidos
-575|a aba «Meus discípulos» mostra a pontuação de cada discípulo, seus totais e seu relatório em PDF, semana a semana.
+575|a aba «Meus discípulos» mostra a pontuação de cada discípulo, seus totais, sua leitura da Bíblia e seu relatório em PDF, por semana ou por mês (as setas ‹ › voltam aos períodos passados). Em «Objetivos», você pode definir os objetivos dele junto com ele.
 576|o saldo do mês, as despesas, as ofertas a Deus, a poupança e a distribuição por categoria.
 577|o status de cada categoria (OK, Atenção, Ultrapassado) e o balanço do ano, mês a mês.
 578|membros
@@ -601,7 +601,7 @@
 601|um calendário colorido. Verde: dia completo. Laranja: dia preenchido em parte. Toque em um dia para abri-lo.
 602|um relatório.
 603|um passo a mais
-604|seu progresso por dia, semana, mês ou ano, com a distribuição do tempo e a regularidade.
+604|seu progresso por dia, semana, mês ou ano, com a distribuição do tempo e a regularidade. As setas ‹ › mostram os períodos passados; o cartão «A Bíblia em um ano» indica quantos capítulos ler por dia para terminar a Bíblia em 31 de dezembro.
 605|sua pontuação e um medidor por objetivo. Toque em «Editar» para definir seus próprios objetivos. Você também pode anotar as ofertas e as observações da semana.
 606|«Chegai-vos a Deus, e ele se chegará a vós.»
 607|«Buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.»
@@ -1030,3 +1030,45 @@
 1030|Escolha a aparência da página inicial e das páginas de ligação. Esta definição fica guardada neste aparelho.
 1031|Madeira e cobre
 1032|Cores de «Relação com Deus»
+1033|Período anterior
+1034|Próximo período
+1035|A Bíblia em um ano
+1036|A Bíblia em um ano · #
+1037|Objetivo: ler os 1 189 capítulos da Bíblia até 31 de dezembro.
+1038|/ # capítulos
+1039|Onde você deveria estar hoje
+1040|Capítulos lidos (acumulado)
+1041|Ritmo para terminar em 31 de dezembro
+1042|capítulos por dia a ler
+1043|capítulos restantes
+1044|dia até 31 de dezembro
+1045|dias até 31 de dezembro
+1046|capítulos por dia em média
+1047|capítulos lidos em #
+1048|Bíblia lida por inteiro em #! Glória a Deus.
+1049|Ano encerrado: faltavam # capítulos para terminar a Bíblia.
+1050|Para ler a Bíblia inteira até 31 de dezembro: # capítulos por dia, a partir de hoje.
+1051|Atrasado no ritmo de um ano: leia # capítulo por dia, hoje incluído, para terminar em 31 de dezembro.
+1052|Atrasado no ritmo de um ano: leia # capítulos por dia, hoje incluído, para terminar em 31 de dezembro.
+1053|No ritmo certo: leia # capítulo por dia, hoje incluído, para terminar em 31 de dezembro.
+1054|No ritmo certo: leia # capítulos por dia, hoje incluído, para terminar em 31 de dezembro.
+1055|No ritmo atual, você terminaria em {1} de {2} de {3}.
+1056|A partir de 1º de janeiro de {1}, {2} capítulos por dia bastarão para ler a Bíblia inteira no ano.
+1057|Usar este ritmo
+1058|Para terminar a Bíblia em 31 de dezembro: # capítulo por dia.
+1059|Para terminar a Bíblia em 31 de dezembro: # capítulos por dia.
+1060|Para terminar a Bíblia em 31 de dezembro: # capítulo por dia (# / # lidos).
+1061|Para terminar a Bíblia em 31 de dezembro: # capítulos por dia (# / # lidos).
+1062|Objetivos definidos por {1} em {2} de {3} de {4}. Você pode alterá-los.
+1063|Objetivos definidos por {x}. Você pode alterá-los.
+1064|Bíblia #: # / # capítulos (# %) · # cap. por dia para terminar em 31 de dezembro
+1065|Bíblia #: # / # capítulos (# %) · concluída
+1066|Bíblia #: # / # capítulos (# %) · faltavam #
+1067|# de oração/dia · # cap./dia · # RDQD/sem. · # PG/sem. · # jejum/sem.
+1068|Definidos por {1} em {2} de {3} de {4}
+1069|Definidos por {x}
+1070|Objetivos padrão (ainda não definidos)
+1071|Salvar os objetivos
+1072|Objetivos de {x} salvos.
+1073|Esta função ainda não está instalada: execute o arquivo supabase/maj-objectifs-faiseur.sql no Supabase (SQL Editor).
+1074|pontuação média do mês
