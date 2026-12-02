@@ -730,7 +730,7 @@ function afficherSemaine(){
   var s=semaineDe(jour),moisRef=jour.getMonth();
   $("sLabel").textContent=libelleSemaine(s);
   titres("Ma semaine",libelleSemaine(s));
-  var b=RP.bilanSemaine(s.jours.map(donneesJour),lire("reglages/objectifs"));
+  var b=RP.bilanSemaine(s.jours.map(donneesJour),lire("reglages/objectifs"));majObjectifsPar();
   $("sScore").textContent=Math.round(b.score*100)+" %";$("sMessage").textContent=b.message;anneau("sAnneau",b.score);
   remplirBilan($("sBilan"),b);
   var minutes=s.jours.map(function(dt){return etat(donneesJour(dt)).priere||0;}),somme=minutes.reduce(function(x,y){return x+y;},0);
@@ -780,6 +780,16 @@ function remplirObjectifs(){
   var o=RP.objectifs(lire("reglages/objectifs"));
   $("o-priere").value=enHhmm(o.priereParJour);$("o-chap").value=o.chapitresParJour;$("o-rdqd").value=o.rdqdParSemaine;
   $("o-groupe").value=enHhmm(o.groupeParSemaine);$("o-jeune").value=o.jeuneParSemaine;
+  var b=maBible();$("objBible").hidden=!(b.restants&&!b.termine);
+  if(b.restants&&!b.termine)$("objBibleTexte").textContent="Pour finir la Bible le 31 décembre : "+b.parJour+" chapitre"+(b.parJour>1?"s":"")+" par jour ("+nombreFr(b.lus)+" / "+nombreFr(b.total)+" lus).";
+}
+/* Mon avancement dans la lecture de la Bible de l'année en cours. */
+function maBible(){var an=auj.getFullYear();return RP.bibleAn(chapitresAn(function(k){return lire("jours/"+k);},an).reduce(function(x,y){return x+y;},0),an,auj);}
+/* Qui a fixé mes objectifs : mon faiseur de disciple (ou le dirigeant), ou moi. */
+function majObjectifsPar(){
+  var o=lire("reglages/objectifs"),e=$("objectifsPar");
+  e.hidden=!(o&&o.parNom);
+  if(o&&o.parNom)e.textContent="Objectifs fixés par "+o.parNom+(o.le?" le "+dateLongue(new Date(o.le)):"")+". Vous pouvez les modifier.";
 }
 function enregistrerObjectifs(){
   var p=versMinutes($("o-priere").value),g=versMinutes($("o-groupe").value),c=Number($("o-chap").value),r=Number($("o-rdqd").value),j=Number($("o-jeune").value);
@@ -901,19 +911,90 @@ function enregistrerInfos(){
 }
 
 /* ---------- Vue : synthèse (jour, semaine, mois, année) ---------- */
-var synth={periode:"semaine"};
+var synth={periode:"semaine",ref:new Date(auj)};
 var REPARTITION=[["faiseur","Pour mon faiseur","#5A4FCF"],["moi","Pour moi","#12A89A"],["autre","Pour les autres","#6FD3C9"],
   ["pg","Prière en groupe","#F2546A"],["rdqd","RDQD","#FFC21A"],["lecture","Lecture biblique","#2FB866"],["lc","Lecture chrétienne","#F29A2E"]];
 function joursEntre(d1,d2){var l=[],d=new Date(d1.getFullYear(),d1.getMonth(),d1.getDate(),12);while(cleJour(d)<=cleJour(d2)){l.push(new Date(d));d.setDate(d.getDate()+1);}return l;}
+/* La période affichée contient la date de référence synth.ref (aujourd'hui au départ ; ‹ › la déplacent). */
 function periodeSynthese(){
-  var p=synth.periode,a=auj.getFullYear(),m=auj.getMonth(),s=semaineDe(auj);
-  var jourU=function(d){return {lib:JOURS[d.getDay()],jours:[d],actif:cleJour(d)===cleJour(auj)};};
-  if(p==="jour")return {jours:[auj],unites:s.jours.map(jourU),titre:JOURS_L[auj.getDay()]+" "+auj.getDate()+" "+MOIS[m]+" "+a};
-  if(p==="semaine")return {jours:s.jours,unites:s.jours.map(jourU),titre:libelleSemaine(s)};
+  var p=synth.periode,r=synth.ref,a=r.getFullYear(),m=r.getMonth(),s=semaineDe(r);
+  var jourU=function(d){return {lib:JOURS[d.getDay()],jours:[d],actif:cleJour(d)===cleJour(r)};};
+  if(p==="jour")return {jours:[r],unites:s.jours.map(jourU),titre:JOURS_L[r.getDay()]+" "+r.getDate()+" "+MOIS[m]+" "+a,debut:r};
+  if(p==="semaine")return {jours:s.jours,unites:s.jours.map(jourU),titre:libelleSemaine(s),debut:s.jours[0]};
   if(p==="mois"){var jm=joursEntre(new Date(a,m,1),new Date(a,m+1,0));
-    return {jours:jm,unites:jm.map(function(d){return {lib:String(d.getDate()),jours:[d],actif:cleJour(d)===cleJour(auj)};}),titre:maj(MOIS[m])+" "+a};}
+    return {jours:jm,unites:jm.map(function(d){return {lib:String(d.getDate()),jours:[d],actif:cleJour(d)===cleJour(r)};}),titre:maj(MOIS[m])+" "+a,debut:jm[0]};}
   var ja=joursEntre(new Date(a,0,1),new Date(a,11,31));
-  return {jours:ja,unites:MOIS_C.map(function(lib,i){return {lib:maj(lib).replace(".",""),jours:ja.filter(function(d){return d.getMonth()===i;}),actif:i===m};}),titre:"Année "+a};
+  return {jours:ja,unites:MOIS_C.map(function(lib,i){return {lib:maj(lib).replace(".",""),jours:ja.filter(function(d){return d.getMonth()===i;}),actif:i===m};}),titre:"Année "+a,debut:ja[0]};
+}
+/* Déplace la période affichée d'un cran (jour, semaine, mois ou année) ; jamais après la période en cours. */
+function decalerSynthese(n){
+  var r=new Date(synth.ref),p=synth.periode;
+  if(p==="jour")r.setDate(r.getDate()+n);
+  else if(p==="semaine")r.setDate(r.getDate()+7*n);
+  else if(p==="mois"){r.setDate(1);r.setMonth(r.getMonth()+n);}
+  else{r.setDate(1);r.setFullYear(r.getFullYear()+n);}
+  synth.ref=r>auj?new Date(auj):r;
+  afficherSynthese();
+}
+function synthesePresente(){var a=synth.ref,b=auj,p=synth.periode;
+  return p==="jour"?cleJour(a)===cleJour(b):p==="semaine"?cleJour(semaineDe(a).lundi)===cleJour(semaineDe(b).lundi):p==="mois"?a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth():a.getFullYear()===b.getFullYear();}
+
+/* ---------- Lecture de la Bible en un an ---------- */
+/* Chapitres lus chaque jour de l'année, d'après les journées enregistrées (lireJour(clé du jour) → saisie). */
+function chapitresAn(lireJour,annee){
+  return joursEntre(new Date(annee,0,1),new Date(annee,11,31)).map(function(d){var x=lireJour(cleJour(d));return x?Math.max(0,n0(x.chapitres)):0;});
+}
+function nombreFr(v,dec){return (Math.round(v*Math.pow(10,dec||0))/Math.pow(10,dec||0)).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ");}
+function dateLongue(d){return d.getDate()+" "+MOIS[d.getMonth()]+" "+d.getFullYear();}
+/* Message et chiffres clés pour l'avancement b (RP.bibleAn). */
+function messageBible(b,annee){
+  if(b.termine)return "Bible lue en entier en "+annee+" ! Gloire à Dieu.";
+  if(!b.restants)return "Année terminée : il manquait "+nombreFr(b.reste)+" chapitres pour finir la Bible.";
+  if(!b.lus)return "Pour lire toute la Bible d'ici le 31 décembre : "+b.parJour+" chapitres par jour, à partir d'aujourd'hui.";
+  return (b.enRetard?"En retard sur le rythme d'un an : ":"Dans les temps : ")+"lis "+b.parJour+" chapitre"+(b.parJour>1?"s":"")+" par jour, aujourd'hui compris, pour finir le 31 décembre.";
+}
+function courbeBible(boite,jours,b,annee){
+  var W=640,H=200,gx=34,haut=18,bas=30,n=jours.length,max=Math.max(b.total,b.lus);
+  var X=function(i){return gx+i*(W-2*gx)/(n-1);},Y=function(v){return haut+(H-haut-bas)*(1-v/max);};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chapitres lus depuis le 1er janvier">';
+  [0,.25,.5,.75,1].forEach(function(f){var y=Y(max*f);s+='<line x1="'+gx+'" y1="'+y+'" x2="'+(W-gx)+'" y2="'+y+'" class="repere"/>';});
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(n-1)+'" y2="'+Y(b.total)+'" stroke="#B8C2E0" stroke-width="3" stroke-dasharray="7 6"/>';
+  var fin=b.restants?n-b.restants:n-1,c=0,pts=[];
+  for(var i=0;i<=fin;i++){c+=jours[i];pts.push(X(i).toFixed(1)+","+Y(c).toFixed(1));}
+  if(pts.length>1)s+='<polygon points="'+X(0)+","+Y(0)+" "+pts.join(" ")+" "+X(fin).toFixed(1)+","+Y(0)+'" fill="#7C3AED" opacity=".12"/>';
+  s+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(b.restants&&!b.termine)s+='<line x1="'+X(fin)+'" y1="'+Y(c)+'" x2="'+X(n-1)+'" y2="'+Y(b.total)+'" stroke="#F2546A" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/>';
+  s+='<circle cx="'+X(fin)+'" cy="'+Y(c)+'" r="6" fill="#7C3AED" stroke="#fff" stroke-width="2.5"/>';
+  s+='<text x="'+X(n-1)+'" y="'+(Y(b.total)-6)+'" class="val" style="text-anchor:end">'+nombreFr(b.total)+'</text>';
+  MOIS_C.forEach(function(lib,m){var i=Math.round((new Date(annee,m,1,12)-new Date(annee,0,1,12))/864e5);if(m%2===0)s+='<text x="'+X(i)+'" y="'+(H-8)+'" class="jour">'+maj(lib).replace(".","")+'</text>';});
+  boite.innerHTML=s+"</svg>";
+}
+function afficherBibleAn(){
+  var annee=synth.ref.getFullYear(),jours=chapitresAn(function(k){return lire("jours/"+k);},annee),lus=jours.reduce(function(x,y){return x+y;},0);
+  var b=RP.bibleAn(lus,annee,auj);
+  $("syBibleTitre").textContent="La Bible en un an · "+annee;
+  $("syBibleLus").textContent=nombreFr(b.lus);$("syBibleSur").textContent="/ "+nombreFr(b.total)+" chapitres";
+  $("syBiblePct").textContent=nombreFr(b.pct*100,b.pct<.1?1:0)+" %";
+  $("syBibleBarre").style.width=(b.pct*100).toFixed(1)+"%";$("syBibleBarre").className=b.termine?"ok":b.enRetard?"retard":"";
+  var id=$("syBibleIdeal");id.hidden=!b.restants;id.style.left=Math.min(100,b.ideal/b.total*100).toFixed(1)+"%";
+  var tu=$("syBibleTuiles");tu.textContent="";
+  if(b.restants&&!b.termine){
+    tuile(tu,"target","rose",String(b.parJour),"chapitres par jour à lire");
+    tuile(tu,"book","violet",nombreFr(b.reste),"chapitres restants");
+    tuile(tu,"calendar","bleu",String(b.restants),"jour"+(b.restants>1?"s":"")+" jusqu'au 31 décembre");
+    tuile(tu,"trend","vert",nombreFr(b.rythme,1),"chapitres par jour en moyenne");
+  }else{
+    tuile(tu,"book","violet",nombreFr(b.lus),"chapitres lus en "+annee);
+    tuile(tu,"trend","vert",nombreFr(b.rythme,1),"chapitres par jour en moyenne");
+  }
+  $("syBibleMessage").textContent=messageBible(b,annee);
+  /* Fin prévue au rythme actuel : seulement si elle reste proche (avant la fin de l'année suivante). */
+  var fp=$("syBibleFin");fp.hidden=!(b.restants&&!b.termine&&b.finPrevue&&b.finPrevue.getFullYear()<=annee+1);
+  if(!fp.hidden)fp.textContent="Au rythme actuel, tu finirais le "+dateLongue(b.finPrevue)+".";
+  /* Fin d'année : le rythme pour l'an prochain, beaucoup plus doux. */
+  var su=$("syBibleSuite");su.hidden=!(annee===auj.getFullYear()&&auj.getMonth()>=10&&!b.termine);
+  if(!su.hidden)su.textContent="À partir du 1er janvier "+(annee+1)+", "+b.parJourAn+" chapitres par jour suffiront pour lire toute la Bible dans l'année.";
+  courbeBible($("syBibleCourbe"),jours,b,annee);
 }
 function donut(boite,parts,total){
   var R=74,C=2*Math.PI*R,somme=parts.reduce(function(x,p){return x+p.v;},0),vis=parts.filter(function(p){return p.v>0;}),off=0;
@@ -958,6 +1039,8 @@ function afficherSynthese(){
   var P=periodeSynthese(),donnees=P.jours.map(donneesJour),T=RP.totaux(donnees);
   var ecoules=P.jours.filter(function(d){return cleJour(d)<=cleJour(auj);}),nb=Math.max(1,ecoules.length);
   $("syLabel").textContent=P.titre;titres("Synthèse",P.titre);
+  var present=synthesePresente();$("sySuiv").disabled=present;$("syAuj").hidden=present;
+  afficherBibleAn();
   Array.prototype.forEach.call($("syPeriode").querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-periode")===synth.periode));});
   var parts=REPARTITION.map(function(r){return {v:n0(T[r[0]]),lib:r[1],c:r[2]};});
   var ajPriere=donnees.reduce(function(x,d){return x+minutesAjoutees(d,"prier");},0),ajAutres=donnees.reduce(function(x,d){return x+minutesAjoutees(d,"mediter")+minutesAjoutees(d,"autres");},0);
@@ -990,7 +1073,7 @@ function afficherSynthese(){
 }
 
 /* ---------- Vue : suivi des disciples et de l'assemblée ---------- */
-var suivi={jour:new Date(auj),filtre:null,personnes:[],saisies:{},charge:null};
+var suivi={jour:new Date(auj),filtre:null,periode:"semaine",personnes:[],saisies:{},chapitres:{},charge:null};
 function personnesSuivies(){
   var moi=profil.id;
   return suivi.personnes.filter(function(p){
@@ -1005,38 +1088,76 @@ function profilPdf(p){
     assemblee:l.assemblee||(p.assemblee_id&&p.assemblee_id===mienne?profil.assemblee:(p.assemblee_nom||"")),
     faiseur:f?nomComplet(f):(l.faiseur||p.faiseur_nom||"")};
 }
+/* Période affichée dans le suivi : la semaine ou le mois qui contient suivi.jour. */
+function periodeSuivi(){
+  var d=suivi.jour;
+  if(suivi.periode==="mois"){var jm=joursEntre(new Date(d.getFullYear(),d.getMonth(),1),new Date(d.getFullYear(),d.getMonth()+1,0));
+    return {mois:true,jours:jm,titre:maj(MOIS[d.getMonth()])+" "+d.getFullYear(),present:d.getFullYear()===auj.getFullYear()&&d.getMonth()===auj.getMonth()};}
+  var s=semaineDe(d);
+  return {mois:false,semaine:s,jours:s.jours,titre:libelleSemaine(s),present:cleJour(s.lundi)===cleJour(semaineDe(auj).lundi)};
+}
+function decalerSuivi(n){
+  var d=new Date(suivi.jour);
+  if(suivi.periode==="mois"){d.setDate(1);d.setMonth(d.getMonth()+n);}else d.setDate(d.getDate()+7*n);
+  suivi.jour=d>auj?new Date(auj):d;
+  afficherSuivi();
+}
 function afficherSuivi(){
   var r=profil.role==="responsable";
   if(!r||!suivi.filtre)suivi.filtre=r?"assemblee":"disciples";
   $("titreSuivi").textContent=r?"Mon assemblée":"Mes disciples";
   $("filtreSuivi").hidden=!r;
   Array.prototype.forEach.call($("filtreSuivi").querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-filtre")===suivi.filtre));});
+  Array.prototype.forEach.call($("suPeriode").querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-periode")===suivi.periode));});
   $("carteCodeSuivi").hidden=!(r&&profil.code);$("codeSuivi").textContent=profil.code||"";
-  var s=semaineDe(suivi.jour),deb=s.jours[0],fin=s.jours[6];
-  $("suLabel").textContent=libelleSemaine(s);
-  titres(r?"Mon assemblée":"Mes disciples",libelleSemaine(s));
+  var P=periodeSuivi(),deb=P.jours[0],fin=P.jours[P.jours.length-1],an=suivi.jour.getFullYear();
+  $("suLabel").textContent=P.titre;$("suSuiv").disabled=P.present;$("suAuj").hidden=P.present;
+  titres(r?"Mon assemblée":"Mes disciples",P.titre);
   dire("msgSuivi","Chargement…");
-  var cle=cleJour(s.lundi)+suivi.filtre;suivi.charge=cle;
+  var cle=cleJour(deb)+suivi.periode+suivi.filtre;suivi.charge=cle;
+  var autres=[CLE_PHOTO,"reglages/objectifs"];
+  if(P.mois)autres.push("mois/"+cleMois(deb.getFullYear(),deb.getMonth()+1));else autres.push("semaines/"+cleJour(P.semaine.lundi));
+  var ids=[];
   Promise.all([C.profilsVisibles(),C.liensVisibles().catch(function(){return [];})]).then(function(r){
     var l=r[0];suivi.liens={};r[1].forEach(function(x){suivi.liens[x.personne]=x;});
     suivi.personnes=l;
-    var ids=personnesSuivies().map(function(p){return p.id;});
-    return C.saisiesDe(ids,cleJour(deb),cleJour(fin),["semaines/"+cleJour(s.lundi),CLE_PHOTO,"reglages/objectifs"]);
-  }).then(function(lignes){
+    ids=personnesSuivies().map(function(p){return p.id;});
+    return Promise.all([C.saisiesDe(ids,cleJour(deb),cleJour(fin),autres),
+      C.chapitresDe(ids,an+"-01-01",an+"-12-31").catch(function(){return null;})]);
+  }).then(function(res){
     if(suivi.charge!==cle)return;
-    suivi.saisies={};
-    lignes.forEach(function(l){(suivi.saisies[l.user_id]=suivi.saisies[l.user_id]||{})[l.cle]=l.donnees;});
-    dessinerSuivi(s);
+    suivi.saisies={};suivi.chapitres={};suivi.anChapitres=an;
+    res[0].forEach(function(l){(suivi.saisies[l.user_id]=suivi.saisies[l.user_id]||{})[l.cle]=l.donnees;});
+    if(res[1])res[1].forEach(function(l){var c=suivi.chapitres[l.user_id]=suivi.chapitres[l.user_id]||{};c[l.cle.slice(6)]={chapitres:l.ch};});
+    else suivi.chapitres=null;
+    dessinerSuivi(P);
   },function(e){dire("msgSuivi",e.message,"err");});
 }
-function dessinerSuivi(s){
+/* Avancement d'une personne dans la lecture de la Bible de l'année affichée. */
+function bibleDe(id){
+  if(!suivi.chapitres)return null;
+  var c=suivi.chapitres[id]||{},an=suivi.anChapitres;
+  var lus=chapitresAn(function(k){return c[k]||null;},an).reduce(function(x,y){return x+y;},0);
+  return RP.bibleAn(lus,an,auj);
+}
+function miniBible(b,an){
+  var d=el("div",{"class":"ba-mini"}),barre=el("div",{"class":"ba-barre"}),i=el("i",{"class":b.termine?"ok":b.enRetard?"retard":""});
+  i.style.width=(b.pct*100).toFixed(1)+"%";barre.appendChild(i);
+  if(b.restants){var m=el("span",{title:"Où il faudrait être aujourd'hui"});m.style.left=Math.min(100,b.ideal/b.total*100).toFixed(1)+"%";barre.appendChild(m);}
+  d.appendChild(barre);
+  d.appendChild(el("small",{},"Bible "+an+" : "+nombreFr(b.lus)+" / "+nombreFr(b.total)+" chapitres ("+Math.round(b.pct*100)+" %)"+
+    (b.termine?" · terminée":b.restants?" · "+b.parJour+" chap. par jour pour finir le 31 décembre":" · il manquait "+nombreFr(b.reste))));
+  return d;
+}
+function dessinerSuivi(P){
   var liste=$("listeSuivi"),gens=personnesSuivies(),somme=0,aJour=0,r=profil.role==="responsable";
+  var nbJours=P.mois?P.jours.filter(function(d){return cleJour(d)<=cleJour(auj);}).length||1:7;
   liste.textContent="";
   dire("msgSuivi",gens.length?"":(suivi.filtre==="assemblee"?"Aucun membre pour le moment : donnez-leur le code d'invitation.":"Aucun disciple ne vous a encore choisi comme faiseur de disciple."));
   gens.forEach(function(p){
-    var sa=suivi.saisies[p.id]||{},jours=s.jours.map(function(d){return sa["jours/"+cleJour(d)]||null;});
-    var b=RP.bilanSemaine(jours,sa["reglages/objectifs"]),t=b.totaux,pct=Math.round(b.score*100),cl=b.score>=0.75?"ok":b.score>=0.5?"moyen":"bas";somme+=b.score;
-    if(sa["jours/"+cleJour(auj)])aJour++;
+    var sa=suivi.saisies[p.id]||{},jours=P.jours.map(function(d){return sa["jours/"+cleJour(d)]||null;});
+    var b=RP.bilanSemaine(jours,sa["reglages/objectifs"],P.mois?nbJours:undefined),t=b.totaux,pct=Math.round(b.score*100),cl=b.score>=0.75?"ok":b.score>=0.5?"moyen":"bas";somme+=b.score;
+    if(sa["jours/"+cleJour(auj)]||(suivi.chapitres&&(suivi.chapitres[p.id]||{})[cleJour(auj)]))aJour++;
     var carte=el("article",{"class":"personne"});
     var tete=el("div",{"class":"tete"});
     var av=el("span",{"class":"avatar "+couleurDe(nomComplet(p))});poserAvatar(av,p,(sa[CLE_PHOTO]||{}).img||"");tete.appendChild(av);
@@ -1049,28 +1170,69 @@ function dessinerSuivi(s){
     id.appendChild(el("div",{"class":"sous"},sous.join(" · ")));
     tete.appendChild(id);
     var droite=el("div",{style:"text-align:right"});droite.appendChild(el("div",{"class":"score "+cl},pct+" %"));
-    droite.appendChild(el("div",{"class":"sous"},t.remplis+" / 7 jours"));tete.appendChild(droite);
+    droite.appendChild(el("div",{"class":"sous"},t.remplis+" / "+(P.mois?P.jours.length:7)+" jours"));tete.appendChild(droite);
     carte.appendChild(tete);
     var j=el("div",{"class":"jauge"}),i=el("i",{"class":cl==="ok"?"ok":cl==="bas"?"bas":""});i.style.width=pct+"%";j.appendChild(i);carte.appendChild(j);
     var ch=el("div",{"class":"chiffres"});
     [["user",hm(t.seul,1)+" seul"],["group",hm(t.pg,1)+" PG"],["sun",t.nRdqd+" RDQD"],["megaphone",t.ev+" EV"],["book",t.chapitres+" chap."]].concat(t.jc+t.jp?[["flame",(t.jc+t.jp)+" jeûne"]]:[]).forEach(function(x){
       var pu=el("span",{"class":"puce"});pu.appendChild(icone(x[0]));pu.appendChild(document.createTextNode(x[1]));ch.appendChild(pu);});
     carte.appendChild(ch);
+    var bi=bibleDe(p.id);if(bi)carte.appendChild(miniBible(bi,suivi.anChapitres));
     var act=el("div",{"class":"actions"});
-    var bs=el("button",{"class":"btn",type:"button"}),bm=el("button",{"class":"btn",type:"button"});
-    bs.appendChild(icone("printer"));bs.appendChild(document.createTextNode("PDF semaine"));
+    var bm=el("button",{"class":"btn",type:"button"});
+    if(!P.mois){var bs=el("button",{"class":"btn",type:"button"});
+      bs.appendChild(icone("printer"));bs.appendChild(document.createTextNode("PDF semaine"));
+      bs.onclick=function(){apercuSemaineDe(p,P.semaine);};act.appendChild(bs);}
     bm.appendChild(icone("printer"));bm.appendChild(document.createTextNode("PDF "+MOIS[suivi.jour.getMonth()]));
-    bs.onclick=function(){apercuSemaineDe(p,s);};bm.onclick=function(){occuper(bm,apercuMoisDe(p)).catch(function(e){dire("msgSuivi",e.message,"err");});};
-    act.appendChild(bs);act.appendChild(bm);carte.appendChild(act);
+    bm.onclick=function(){occuper(bm,apercuMoisDe(p)).catch(function(e){dire("msgSuivi",e.message,"err");});};
+    act.appendChild(bm);carte.appendChild(act);
+    carte.appendChild(objectifsDisciple(p,sa,bi));
     if(r&&p.assemblee_id===(serveur.profil&&serveur.profil.assemblee_id))carte.appendChild(gestionMembre(p));
     liste.appendChild(carte);
   });
   var tu=$("suTuiles");tu.textContent="";
   if(gens.length){
     tuile(tu,"users","violet",String(gens.length),suivi.filtre==="assemblee"?"membres":"disciple"+(gens.length>1?"s":""));
-    tuile(tu,"target","vert",Math.round(somme/gens.length*100)+" %","score moyen de la semaine");
+    tuile(tu,"target","vert",Math.round(somme/gens.length*100)+" %",P.mois?"score moyen du mois":"score moyen de la semaine");
     tuile(tu,"check","bleu",aJour+" / "+gens.length,"ont rempli aujourd'hui");
   }
+}
+/* Objectifs d'un disciple : affichés, et modifiables par son faiseur ou le dirigeant (fonction fixer_objectifs). */
+function resumeObjectifs(o){return hm(o.priereParJour,1)+" de prière/jour · "+o.chapitresParJour+" chap./jour · "+o.rdqdParSemaine+" RDQD/sem. · "+hm(o.groupeParSemaine,1)+" PG/sem. · "+o.jeuneParSemaine+" jeûne/sem.";}
+function objectifsDisciple(p,sa,bi){
+  var perso=sa["reglages/objectifs"],o=RP.objectifs(perso),d=el("details",{"class":"obj-disciple"});
+  var sm=el("summary",{},"Objectifs");d.appendChild(sm);
+  var corps=el("div",{"class":"form-obj-disciple"});
+  corps.appendChild(el("p",{"class":"aide"},resumeObjectifs(o)));
+  corps.appendChild(el("p",{"class":"objectifs-par"},perso&&perso.parNom?"Fixés par "+perso.parNom+(perso.le?" le "+dateLongue(new Date(perso.le)):""):perso?"Fixés par "+nomComplet(p):"Objectifs par défaut (pas encore fixés)"));
+  var f=el("form",{autocomplete:"off"}),champs=el("div",{"class":"champs"}),E={};
+  [["priere","Prière seul, par jour (h:mm)","text",enHhmm(o.priereParJour)],["chap","Chapitres lus, par jour","number",o.chapitresParJour],
+   ["rdqd","Jours de RDQD, par semaine","number",o.rdqdParSemaine],["groupe","Prière en groupe, par semaine (h:mm)","text",enHhmm(o.groupeParSemaine)],
+   ["jeune","Jours de jeûne, par semaine","number",o.jeuneParSemaine]].forEach(function(x){
+    var l=el("label",{"class":"champ"},x[1]),inp=el("input",x[2]==="text"?{type:"text",inputmode:"numeric",maxlength:"5",placeholder:"01:00"}:{type:"number",min:"0",max:x[0]==="chap"?"1189":"7",step:"1",inputmode:"numeric"});
+    inp.value=x[3];E[x[0]]=inp;l.appendChild(inp);champs.appendChild(l);});
+  f.appendChild(champs);
+  if(bi&&bi.restants&&!bi.termine){
+    var cs=el("div",{"class":"ba-conseil"});cs.appendChild(el("span",{},"Pour finir la Bible le 31 décembre : "+bi.parJour+" chapitre"+(bi.parJour>1?"s":"")+" par jour."));
+    var bu=el("button",{"class":"lien",type:"button"},"Utiliser ce rythme");bu.onclick=function(){E.chap.value=bi.parJour;};cs.appendChild(bu);f.appendChild(cs);
+  }
+  var msg=el("span",{"class":"msg",role:"status"}),act=el("div",{"class":"actions"}),ok=el("button",{"class":"btn vert",type:"submit"});
+  ok.appendChild(icone("check"));ok.appendChild(document.createTextNode("Enregistrer les objectifs"));act.appendChild(ok);f.appendChild(act);f.appendChild(msg);
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var pr=versMinutes(E.priere.value),g=versMinutes(E.groupe.value),c=Number(E.chap.value),rd=Number(E.rdqd.value),je=Number(E.jeune.value);
+    function dire2(t,genre){msg.textContent=t;msg.className="msg"+(genre==="err"?" err":genre==="ok"?" ok":"");}
+    if(pr===null||!isFinite(pr)||g===null||!isFinite(g)){dire2("Écrivez les temps en heures:minutes, par exemple 01:00.","err");return;}
+    if(!(c>=0&&c<=1189)||!(rd>=0&&rd<=7)||!(je>=0&&je<=7)){dire2("Vérifiez les nombres (RDQD et jeûne : de 0 à 7 jours).","err");return;}
+    occuper(ok,C.fixerObjectifs(p.id,{priereParJour:pr,chapitresParJour:Math.round(c),rdqdParSemaine:Math.round(rd),groupeParSemaine:g,jeuneParSemaine:Math.round(je)})).then(function(res){
+      (suivi.saisies[p.id]=suivi.saisies[p.id]||{})["reglages/objectifs"]=res;
+      dessinerSuivi(periodeSuivi());dire("msgSuivi","Objectifs de "+nomComplet(p)+" enregistrés.","ok");
+    },function(err){
+      dire2(err&&(err.code==="PGRST202"||err.statut===404)?"Cette fonction n'est pas encore installée : lancez le fichier supabase/maj-objectifs-faiseur.sql dans Supabase (SQL Editor).":err.message,"err");
+    });
+  };
+  corps.appendChild(f);d.appendChild(corps);
+  return d;
 }
 function gestionMembre(p){
   var d=el("details"),sm=el("summary",{},"Gérer"),act=el("div",{"class":"actions"});d.appendChild(sm);
@@ -1831,9 +1993,12 @@ brancherFinances();
 $("btnObjectifs").onclick=function(){remplirObjectifs();$("formObjectifs").hidden=false;$("btnObjectifs").hidden=true;dire("msgObjectifs","");$("o-priere").focus();};
 $("annulerObjectifs").onclick=function(){$("formObjectifs").hidden=true;$("btnObjectifs").hidden=false;dire("msgObjectifs","");};
 $("objectifsDefaut").onclick=function(){var o=RP.OBJECTIFS;$("o-priere").value=enHhmm(o.priereParJour);$("o-chap").value=o.chapitresParJour;$("o-rdqd").value=o.rdqdParSemaine;$("o-groupe").value=enHhmm(o.groupeParSemaine);$("o-jeune").value=o.jeuneParSemaine;};
+$("objBibleUtiliser").onclick=function(){var b=maBible();if(b.parJour)$("o-chap").value=b.parJour;};
 $("formObjectifs").addEventListener("submit",function(e){e.preventDefault();enregistrerObjectifs();});
 ["partager"].forEach(function(c){$({partager:"pdfPartager"}[c]).addEventListener("click",function(){partagerPdf(c);});});
 $("syPeriode").addEventListener("click",function(e){var b=e.target.closest("[data-periode]");if(!b)return;synth.periode=b.getAttribute("data-periode");afficherSynthese();});
+$("syPrec").onclick=function(){decalerSynthese(-1);};$("sySuiv").onclick=function(){decalerSynthese(1);};
+$("syAuj").onclick=function(){synth.ref=new Date(auj);afficherSynthese();};
 ["fichierPhoto","fichierPhoto2"].forEach(function(id){$(id).addEventListener("change",function(){changerPhoto(this);});});
 $("retirerPhoto").onclick=retirerPhoto;
 $("btnModifierInfos").onclick=function(){editionInfos=true;afficherProfil();$("formProfil").scrollIntoView({behavior:"smooth",block:"start"});$("p-nom").focus({preventScroll:true});};
@@ -1992,8 +2157,10 @@ $("sPrec").onclick=function(){var d=new Date(jour);d.setDate(d.getDate()-7);alle
 $("sSuiv").onclick=function(){var d=new Date(jour);d.setDate(d.getDate()+7);allerAuJour(d);afficherSemaine();};
 $("mPrec").onclick=function(){vueM.m--;if(vueM.m<1){vueM.m=12;vueM.a--;}afficherMois();};
 $("mSuiv").onclick=function(){vueM.m++;if(vueM.m>12){vueM.m=1;vueM.a++;}afficherMois();};
-$("suPrec").onclick=function(){suivi.jour.setDate(suivi.jour.getDate()-7);afficherSuivi();};
-$("suSuiv").onclick=function(){suivi.jour.setDate(suivi.jour.getDate()+7);afficherSuivi();};
+$("suPrec").onclick=function(){decalerSuivi(-1);};
+$("suSuiv").onclick=function(){decalerSuivi(1);};
+$("suAuj").onclick=function(){suivi.jour=new Date(auj);afficherSuivi();};
+Array.prototype.forEach.call($("suPeriode").querySelectorAll("button"),function(b){b.onclick=function(){suivi.periode=b.getAttribute("data-periode");afficherSuivi();};});
 Array.prototype.forEach.call($("filtreSuivi").querySelectorAll("button"),function(b){b.onclick=function(){suivi.filtre=b.getAttribute("data-filtre");afficherSuivi();};});
 $("m-revenu").addEventListener("input",function(){majDons(-1);});
 $("ajouterDon").onclick=function(){if(donsCourants.length<XL.NB_DONS){donsCourants.push({nom:"",pct:null,montant:null});dessinerDons();$("d-nom"+(donsCourants.length-1)).focus();}};
@@ -2023,6 +2190,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-aller]"),function(
     var v=b.getAttribute("data-aller");
     if(v==="mois")vueM={a:jour.getFullYear(),m:jour.getMonth()+1};
     if(v==="suivi")suivi.jour=new Date(jour);
+    if(v==="synthese")synth.ref=new Date(auj);
     if(location.hash==="#"+v)route();else location.hash="#"+v;
   });
 });

@@ -482,6 +482,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <div class="panneau-titre"><span class="pic petit vert"><svg class="ic"><use href="#i-target"/></svg></span><h2>Objectifs</h2><button class="lien gerer" type="button" id="btnObjectifs" aria-controls="formObjectifs">Modifier</button></div>
             <form id="formObjectifs" class="carte-objectifs" hidden>
               <p class="aide">Vos objectifs personnels : ils servent au score de la semaine et au compte rendu PDF.</p>
+              <div class="ba-conseil" id="objBible" hidden><span id="objBibleTexte"></span><button class="lien" type="button" id="objBibleUtiliser">Utiliser ce rythme</button></div>
               <div class="champs">
                 <label class="champ">Prière seul, par jour (h:mm)<input type="text" id="o-priere" inputmode="numeric" maxlength="5" placeholder="01:00"></label>
                 <label class="champ">Chapitres lus, par jour<input type="number" id="o-chap" min="0" step="1" inputmode="numeric"></label>
@@ -491,6 +492,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
               </div>
               <div class="actions"><button class="btn vert" type="submit"><svg class="ic"><use href="#i-check"/></svg>Enregistrer</button><button class="btn" type="button" id="objectifsDefaut">Valeurs d'origine</button><button class="lien" type="button" id="annulerObjectifs">Annuler</button></div>
             </form>
+            <p class="objectifs-par" id="objectifsPar" hidden></p>
             <span class="msg" id="msgObjectifs" role="status"></span>
             <div class="vue" style="gap:8px" id="sBilan"></div>
           </div>
@@ -574,12 +576,33 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
 
       <!-- ========== Synthèse : jour, semaine, mois, année ========== -->
       <main class="vue" id="vueSynthese" hidden>
-        <div class="tete-vue"><div><h1>Synthèse</h1><p class="sous" id="syLabel">…</p></div></div>
+        <div class="tete-vue tete-nav">
+          <div><h1>Synthèse</h1><p class="sous" id="syLabel">…</p></div>
+          <div class="nav-date">
+            <button class="btn-rond" id="syPrec" aria-label="Période précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+            <button class="lien" type="button" id="syAuj" hidden>Aujourd'hui</button>
+            <button class="btn-rond" id="sySuiv" aria-label="Période suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
         <div class="segments" id="syPeriode" role="tablist" aria-label="Période">
           <button type="button" role="tab" data-periode="jour" aria-selected="false">Jour</button>
           <button type="button" role="tab" data-periode="semaine" aria-selected="true">Semaine</button>
           <button type="button" role="tab" data-periode="mois" aria-selected="false">Mois</button>
           <button type="button" role="tab" data-periode="annee" aria-selected="false">Année</button>
+        </div>
+        <div class="carte bible-an" id="syBible">
+          <div class="panneau-titre" style="padding:0"><span class="pic petit violet"><svg class="ic"><use href="#i-bible"/></svg></span><div><h2 id="syBibleTitre">La Bible en un an</h2><p class="aide">Objectif : lire les 1 189 chapitres de la Bible avant le 31 décembre.</p></div></div>
+          <div class="ba-haut">
+            <div class="ba-chiffre"><b id="syBibleLus">0</b><span id="syBibleSur">/ 1 189 chapitres</span></div>
+            <div class="ba-pct" id="syBiblePct">0 %</div>
+          </div>
+          <div class="ba-barre"><i id="syBibleBarre"></i><span id="syBibleIdeal" title="Où il faudrait être aujourd'hui"></span></div>
+          <div class="ba-tuiles" id="syBibleTuiles"></div>
+          <p class="ba-message" id="syBibleMessage"></p>
+          <p class="aide" id="syBibleFin" hidden></p>
+          <p class="aide" id="syBibleSuite" hidden></p>
+          <div class="courbe" id="syBibleCourbe"></div>
+          <div class="sy-cles"><span><i style="background:#7C3AED"></i>Chapitres lus (cumul)</span><span><i style="background:#B8C2E0"></i>Rythme pour finir au 31 décembre</span></div>
         </div>
         <div class="grille-2">
           <div class="carte">
@@ -623,9 +646,14 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         <div class="tete-vue tete-nav">
           <div><h1 id="titreSuivi">Mes disciples</h1><p class="sous" id="suLabel">…</p></div>
           <div class="nav-date">
-            <button class="btn-rond" id="suPrec" aria-label="Semaine précédente"><svg class="ic"><use href="#i-left"/></svg></button>
-            <button class="btn-rond" id="suSuiv" aria-label="Semaine suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+            <button class="btn-rond" id="suPrec" aria-label="Période précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+            <button class="lien" type="button" id="suAuj" hidden>Aujourd'hui</button>
+            <button class="btn-rond" id="suSuiv" aria-label="Période suivante"><svg class="ic"><use href="#i-right"/></svg></button>
           </div>
+        </div>
+        <div class="segments" id="suPeriode" role="tablist" aria-label="Période">
+          <button type="button" role="tab" data-periode="semaine" aria-selected="true">Semaine</button>
+          <button type="button" role="tab" data-periode="mois" aria-selected="false">Mois</button>
         </div>
         <div class="segments" id="filtreSuivi" role="tablist" hidden>
           <button type="button" role="tab" data-filtre="assemblee" aria-selected="true">Toute l'assemblée</button>
@@ -786,7 +814,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           <ol>
             <li><b>Ma semaine :</b> votre score et une jauge par objectif. Touchez « Modifier » pour fixer vos propres objectifs. Vous pouvez aussi noter les dons et les remarques de la semaine.</li>
             <li><b>Mon mois :</b> un calendrier coloré. Vert : journée complète. Orange : journée en partie remplie. Touchez un jour pour l'ouvrir.</li>
-            <li><b>Synthèse :</b> votre progression par jour, semaine, mois ou année, avec la répartition du temps et la régularité.</li>
+            <li><b>Synthèse :</b> votre progression par jour, semaine, mois ou année, avec la répartition du temps et la régularité. Les flèches ‹ › montrent les périodes passées ; la carte « La Bible en un an » indique combien de chapitres lire chaque jour pour finir la Bible le 31 décembre.</li>
           </ol>
         </details>
         <details class="guide-sec" id="g-rapport">
@@ -813,7 +841,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         <details class="guide-sec" id="g-faiseur">
           <summary><span class="pic orange"><svg class="ic"><use href="#i-users"/></svg></span>8. Pour les faiseurs de disciples et les dirigeants</summary>
           <ol>
-            <li><b>Faiseur de disciple :</b> l'onglet « Mes disciples » montre le score de chaque disciple, ses totaux et son compte rendu en PDF, semaine par semaine.</li>
+            <li><b>Faiseur de disciple :</b> l'onglet « Mes disciples » montre le score de chaque disciple, ses totaux, sa lecture de la Bible et son compte rendu en PDF, par semaine ou par mois (les flèches ‹ › remontent aux périodes passées). Dans « Objectifs », vous pouvez fixer ses objectifs avec lui.</li>
             <li>Dans « Mon profil », donnez votre code de faiseur aux personnes que vous accompagnez, même si elles sont dans une autre assemblée.</li>
             <li><b>Dirigeant d'assemblée :</b> créez l'assemblée à l'inscription, puis partagez son code d'invitation. Vous voyez toute l'assemblée et qui a rempli aujourd'hui.</li>
             <li>Vous pouvez remplacer un code à tout moment : l'ancien ne fonctionne plus.</li>

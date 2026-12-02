@@ -48,23 +48,46 @@
     Object.keys(OBJECTIFS).forEach(function (k) { var v = perso && Number(perso[k]); o[k] = perso && isFinite(v) && v >= 0 && perso[k] !== "" && perso[k] !== null ? v : OBJECTIFS[k]; });
     return o;
   }
-  function bilanSemaine(jours, perso) {
-    var t = totaux(jours), o = objectifs(perso);
+  /* nbJours (facultatif) : bilan sur une autre durée qu'une semaine (un mois, ou les jours écoulés du mois en cours) ;
+     les objectifs par semaine sont alors ramenés à cette durée. */
+  function bilanSemaine(jours, perso, nbJours) {
+    var t = totaux(jours), o = objectifs(perso), n = nbJours || 7, k = n / 7, r = function (v) { return Math.round(v * k); };
     var lignes = [
-      ["Prière seul (h:mm)", t.seul, o.priereParJour * 7, hm],
-      ["Lecture biblique (chapitres)", t.chapitres, o.chapitresParJour * 7, String],
-      ["RDQD (nombre de jours)", t.nRdqd, o.rdqdParSemaine, String],
-      ["Prière en groupe (h:mm)", t.pg, o.groupeParSemaine, hm],
-      ["Jeûne (jours JC + JP)", t.jc + t.jp, o.jeuneParSemaine, String]
+      ["Prière seul (h:mm)", t.seul, o.priereParJour * n, hm],
+      ["Lecture biblique (chapitres)", t.chapitres, o.chapitresParJour * n, String],
+      ["RDQD (nombre de jours)", t.nRdqd, n === 7 ? o.rdqdParSemaine : r(o.rdqdParSemaine), String],
+      ["Prière en groupe (h:mm)", t.pg, n === 7 ? o.groupeParSemaine : r(o.groupeParSemaine), hm],
+      ["Jeûne (jours JC + JP)", t.jc + t.jp, n === 7 ? o.jeuneParSemaine : r(o.jeuneParSemaine), String]
     ].map(function (l) {
       var p = l[2] > 0 ? l[1] / l[2] : 0;
       return { nom: l[0], realise: l[3](l[1], true), objectif: l[3](l[2], true), pct: p,
         statut: p >= 1 ? "ATTEINT" : (l[1] > 0 ? "en cours" : "à commencer") };
     });
     var score = lignes.reduce(function (s, l) { return s + Math.min(1, l.pct); }, 0) / lignes.length;
-    var message = score >= 1 ? "Tous les objectifs sont atteints !" : score >= 0.75 ? "Très bonne semaine, continue !" :
-      score >= 0.5 ? "Bon effort, persévère." : score > 0 ? "Courage, chaque jour compte." : "Semaine à remplir.";
+    var message = score >= 1 ? "Tous les objectifs sont atteints !" : score >= 0.75 ? (n === 7 ? "Très bonne semaine, continue !" : "Très bon mois, continue !") :
+      score >= 0.5 ? "Bon effort, persévère." : score > 0 ? "Courage, chaque jour compte." : (n === 7 ? "Semaine à remplir." : "Mois à remplir.");
     return { lignes: lignes, score: score, message: message, totaux: t };
+  }
+
+  /* Lecture de toute la Bible en un an : 1 189 chapitres (66 livres) à lire du 1er janvier au 31 décembre.
+     lus = chapitres lus depuis le 1er janvier de « annee » ; auj = aujourd'hui.
+     Renvoie l'avancement et le nombre de chapitres à lire par jour, aujourd'hui compris, pour finir le 31 décembre. */
+  var CHAPITRES_BIBLE = 1189;
+  function bibleAn(lus, annee, auj) {
+    lus = Math.max(0, Math.round(n0(lus)));
+    var debut = new Date(annee, 0, 1, 12), fin = new Date(annee, 11, 31, 12), j = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate(), 12);
+    var jour = 864e5, duree = Math.round((fin - debut) / jour) + 1;
+    var restants = j < debut ? duree : j > fin ? 0 : Math.round((fin - j) / jour) + 1;   // aujourd'hui compris
+    var ecoules = duree - restants + (restants > 0 ? 1 : 0);                             // jours écoulés, aujourd'hui compris
+    var reste = Math.max(0, CHAPITRES_BIBLE - lus), rythme = ecoules > 0 ? lus / ecoules : 0;
+    var parJour = reste === 0 ? 0 : restants > 0 ? Math.ceil(reste / restants) : null;
+    /* Date de fin au rythme actuel (si on continue à la même moyenne). */
+    var finPrevue = null;
+    if (reste > 0 && rythme > 0 && restants > 0) { finPrevue = new Date(j); finPrevue.setDate(finPrevue.getDate() + Math.ceil(reste / rythme) - 1); }
+    return { total: CHAPITRES_BIBLE, lus: lus, reste: reste, pct: Math.min(1, lus / CHAPITRES_BIBLE), jours: duree, restants: restants,
+      ecoules: ecoules, parJour: parJour, exact: restants > 0 ? reste / restants : null, rythme: rythme,
+      ideal: CHAPITRES_BIBLE * ecoules / duree, finPrevue: finPrevue, termine: reste === 0, enRetard: lus < Math.floor(CHAPITRES_BIBLE * Math.max(0, ecoules - (restants > 0 ? 1 : 0)) / duree),   // en retard sur le rythme idéal à la veille
+      parJourAn: Math.ceil(CHAPITRES_BIBLE / duree) };
   }
 
   var COLONNES = '<colgroup><col style="width:6%"><col style="width:6%">' + new Array(14).join("<col>") + "</colgroup>";
@@ -164,7 +187,7 @@
     return h;
   }
 
-  var api = { semaine: semaine, mois: mois, totaux: totaux, bilanSemaine: bilanSemaine, objectifs: objectifs, hm: hm, OBJECTIFS: OBJECTIFS, MOIS: MOIS };
+  var api = { semaine: semaine, mois: mois, totaux: totaux, bilanSemaine: bilanSemaine, objectifs: objectifs, bibleAn: bibleAn, CHAPITRES_BIBLE: CHAPITRES_BIBLE, hm: hm, OBJECTIFS: OBJECTIFS, MOIS: MOIS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CompteRenduRapport = api;
 })(typeof self !== "undefined" ? self : this);

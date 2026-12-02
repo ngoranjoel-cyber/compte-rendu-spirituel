@@ -307,6 +307,21 @@
         .then(function (l) { return l || []; });
     }
 
+    /* Chapitres de la Bible lus par jour (seulement ce nombre, pas toute la saisie), pour une ou plusieurs personnes.
+       Le serveur renvoie au plus 1 000 lignes par demande : on demande la suite tant qu'il en reste. */
+    function chapitresDe(ids, du, au) {
+      if (!ids.length) return Promise.resolve([]);
+      var tout = [], PAGE = 1000;
+      function page(debut) {
+        return api("/rest/v1/entrees?" + q({ select: "user_id,cle,ch:donnees->>chapitres", user_id: "in.(" + ids.join(",") + ")",
+          and: "(cle.gte.jours/" + du + ",cle.lte.jours/" + au + ")", order: "user_id.asc,cle.asc", limit: String(PAGE), offset: String(debut) }))
+          .then(function (l) { l = l || []; tout = tout.concat(l); return l.length === PAGE ? page(debut + PAGE) : tout; });
+      }
+      return page(0);
+    }
+    /* Le faiseur de disciple (ou le dirigeant) fixe les objectifs d'un disciple (fonction fixer_objectifs du serveur). */
+    function fixerObjectifs(id, objectifs) { return rpc("fixer_objectifs", { disciple: id, objectifs: objectifs }); }
+
     /* ---------- synchronisation de mes saisies ---------- */
     function cleUtilisateur(k) { var u = utilisateur(); return u ? PREFIXE + u.id + ":" + k : null; }
     function enAttente() { return lireJson(cleUtilisateur("_attente")) || {}; }
@@ -407,7 +422,7 @@
       adresseGoogle: adresseGoogle, infosFournisseur: infosFournisseur, changerMotDePasse: changerMotDePasse,
       lireLienEmail: lireLienEmail, supprimerCompte: supprimerCompte,
       monProfil: monProfil, majProfil: majProfil, assemblee: assemblee,
-      profilsVisibles: profilsVisibles, saisiesDe: saisiesDe, faiseur: faiseur, liensVisibles: liensVisibles, envoyerEntree: envoyerEntree,
+      profilsVisibles: profilsVisibles, saisiesDe: saisiesDe, chapitresDe: chapitresDe, fixerObjectifs: fixerObjectifs, faiseur: faiseur, liensVisibles: liensVisibles, envoyerEntree: envoyerEntree,
       noter: noter, synchroniser: synchroniser, enAttente: function () { return Object.keys(enAttente()).length; },
       derniereSynchro: derniereSynchro, oublierCurseur: oublierCurseur, financesEnLigne: function () { return !financesAbsentes; },
       _rafraichir: rafraichir

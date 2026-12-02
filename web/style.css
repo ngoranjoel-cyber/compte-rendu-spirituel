@@ -1956,3 +1956,26 @@ html.accueil-dieu body.auth .auth2-guide{color:#5A4FCF}
 .sp-style [data-accueil="dieu"] i{background:conic-gradient(#5A4FCF 0 33%,#12A89A 0 66%,#FFC21A 0)}
 .sp-style button[aria-checked="true"]{border-color:#FBE6A8}
 html.accueil-dieu .sp-style button[aria-checked="true"]{border-color:#FFE38A}
+
+/* ---------- La Bible en un an (Synthèse, Mes disciples, Objectifs) ---------- */
+.bible-an{display:flex;flex-direction:column;gap:12px}
+.ba-haut{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ba-chiffre b{font-size:2rem;font-weight:800;color:var(--encre);line-height:1}
+.ba-chiffre span{margin-left:6px;color:var(--gris);font-size:.9rem}
+.ba-pct{font-size:1.2rem;font-weight:800;color:#6d28d9}
+.ba-barre{position:relative;height:14px;border-radius:8px;background:var(--panneau);box-shadow:var(--creux)}
+.ba-barre i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#5A4FCF,#7C3AED);min-width:4px;transition:width .4s}
+.ba-barre i.retard{background:linear-gradient(90deg,#F29A2E,#F2546A)}
+.ba-barre i.ok{background:linear-gradient(90deg,#2FB866,#12A89A)}
+.ba-barre span{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--encre);opacity:.55}
+.ba-tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ba-message{margin:0;font-weight:600;color:var(--encre);line-height:1.45}
+.ba-mini{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ba-mini .ba-barre{height:9px}
+.ba-mini .ba-barre span{top:-4px;bottom:-4px}
+.ba-mini small{color:var(--gris);font-size:.78rem;line-height:1.35}
+.ba-mini small b{color:var(--encre)}
+.ba-conseil{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--violet-pale);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--encre)}
+.objectifs-par{font-size:.8rem;color:var(--gris);margin:0}
+.form-obj-disciple{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.form-obj-disciple .champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
