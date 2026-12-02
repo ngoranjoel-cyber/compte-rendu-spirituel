@@ -597,6 +597,13 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <div class="ba-pct" id="syBiblePct">0 %</div>
           </div>
           <div class="ba-barre"><i id="syBibleBarre"></i><span id="syBibleIdeal" title="Où il faudrait être aujourd'hui"></span></div>
+          <div class="ba-ordre"><span>Ordre de lecture</span>
+            <div class="segments" id="syOrdre" role="radiogroup" aria-label="Ordre de lecture">
+              <button type="button" role="radio" data-ordre="at" aria-checked="true">Ancien Testament d'abord</button>
+              <button type="button" role="radio" data-ordre="nt" aria-checked="false">Nouveau Testament d'abord</button>
+            </div>
+          </div>
+          <div class="ba-position" id="syPosition"></div>
           <div class="ba-tuiles" id="syBibleTuiles"></div>
           <p class="ba-message" id="syBibleMessage"></p>
           <p class="aide" id="syBibleFin" hidden></p>

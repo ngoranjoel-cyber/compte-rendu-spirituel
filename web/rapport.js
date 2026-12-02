@@ -90,6 +90,53 @@
       parJourAn: Math.ceil(CHAPITRES_BIBLE / duree) };
   }
 
+  /* Les 66 livres (ordre et nombre de chapitres de la Bible Louis Segond), dans l'ordre des fichiers de la Bible de l'application. */
+  var LIVRES = [["Genèse",50],["Exode",40],["Lévitique",27],["Nombres",36],["Deutéronome",34],["Josué",24],["Juges",21],["Ruth",4],
+    ["1 Samuel",31],["2 Samuel",24],["1 Rois",22],["2 Rois",25],["1 Chroniques",29],["2 Chroniques",36],["Esdras",10],["Néhémie",13],
+    ["Esther",10],["Job",42],["Psaumes",150],["Proverbes",31],["Ecclésiaste",12],["Cantique des cantiques",8],["Ésaïe",66],["Jérémie",52],
+    ["Lamentations",5],["Ézéchiel",48],["Daniel",12],["Osée",14],["Joël",3],["Amos",9],["Abdias",1],["Jonas",4],["Michée",7],["Nahum",3],
+    ["Habacuc",3],["Sophonie",3],["Aggée",2],["Zacharie",14],["Malachie",4],
+    ["Matthieu",28],["Marc",16],["Luc",24],["Jean",21],["Actes",28],["Romains",16],["1 Corinthiens",16],["2 Corinthiens",13],["Galates",6],
+    ["Éphésiens",6],["Philippiens",4],["Colossiens",4],["1 Thessaloniciens",5],["2 Thessaloniciens",3],["1 Timothée",6],["2 Timothée",4],
+    ["Tite",3],["Philémon",1],["Hébreux",13],["Jacques",5],["1 Pierre",5],["2 Pierre",3],["1 Jean",5],["2 Jean",1],["3 Jean",1],["Jude",1],["Apocalypse",22]];
+  var NB_AT = 39, CHAP_AT = 929, CHAP_NT = 260;
+  /* Ordre de lecture : « at » = de la Genèse à l'Apocalypse ; « nt » = de Matthieu à l'Apocalypse, puis de la Genèse à Malachie. */
+  function suiteLivres(ordre) {
+    var l = [];
+    for (var i = 0; i < LIVRES.length; i++) l.push(i);
+    return ordre === "nt" ? l.slice(NB_AT).concat(l.slice(0, NB_AT)) : l;
+  }
+  /* Le n-ième chapitre (0 = le premier) de la lecture suivie, selon l'ordre : { livre (0-65), nom, chapitre (1-…) }. */
+  function chapitreNumero(n, ordre) {
+    var s = suiteLivres(ordre);
+    n = Math.max(0, Math.min(CHAPITRES_BIBLE - 1, Math.round(n)));
+    for (var k = 0; k < s.length; k++) {
+      var c = LIVRES[s[k]][1];
+      if (n < c) return { livre: s[k], nom: LIVRES[s[k]][0], chapitre: n + 1, nt: s[k] >= NB_AT };
+      n -= c;
+    }
+    return null;
+  }
+  /* Où en est la lecture suivie après « lus » chapitres : prochain chapitre, lecture du jour, avancement par testament et par livre. */
+  function positionBible(lus, ordre, parJour) {
+    lus = Math.max(0, Math.round(n0(lus)));
+    ordre = ordre === "nt" ? "nt" : "at";
+    var fini = lus >= CHAPITRES_BIBLE, s = suiteLivres(ordre), reste = lus, livres = [];
+    s.forEach(function (i) {
+      var c = LIVRES[i][1], l = Math.min(c, reste);
+      reste -= l;
+      livres.push({ livre: i, nom: LIVRES[i][0], chapitres: c, lus: l, etat: l >= c ? "lu" : l > 0 ? "encours" : "alire" });
+    });
+    var premierNT = ordre === "nt";
+    var lusNT = premierNT ? Math.min(lus, CHAP_NT) : Math.max(0, Math.min(CHAP_NT, lus - CHAP_AT));
+    var lusAT = premierNT ? Math.max(0, Math.min(CHAP_AT, lus - CHAP_NT)) : Math.min(lus, CHAP_AT);
+    var p = { ordre: ordre, lus: Math.min(lus, CHAPITRES_BIBLE), fini: fini, prochain: fini ? null : chapitreNumero(lus, ordre),
+      lusAT: lusAT, lusNT: lusNT, chapAT: CHAP_AT, chapNT: CHAP_NT, livres: livres,
+      livresFinis: livres.filter(function (x) { return x.etat === "lu"; }).length };
+    if (!fini && parJour > 0) p.jusqua = chapitreNumero(Math.min(CHAPITRES_BIBLE, lus + parJour) - 1, ordre);
+    return p;
+  }
+
   var COLONNES = '<colgroup><col style="width:6%"><col style="width:6%">' + new Array(14).join("<col>") + "</colgroup>";
   function ENTETE() { return (
     '<th class="r-rouge" colspan="3">PRIÈRE SEUL</th><th class="r-vif" rowspan="2">EV</th><th rowspan="2">RDQD</th><th rowspan="2">PG</th><th rowspan="2">RS</th>' +
@@ -187,7 +234,7 @@
     return h;
   }
 
-  var api = { semaine: semaine, mois: mois, totaux: totaux, bilanSemaine: bilanSemaine, objectifs: objectifs, bibleAn: bibleAn, CHAPITRES_BIBLE: CHAPITRES_BIBLE, hm: hm, OBJECTIFS: OBJECTIFS, MOIS: MOIS };
+  var api = { semaine: semaine, mois: mois, totaux: totaux, bilanSemaine: bilanSemaine, objectifs: objectifs, bibleAn: bibleAn, CHAPITRES_BIBLE: CHAPITRES_BIBLE, LIVRES: LIVRES, positionBible: positionBible, chapitreNumero: chapitreNumero, hm: hm, OBJECTIFS: OBJECTIFS, MOIS: MOIS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CompteRenduRapport = api;
 })(typeof self !== "undefined" ? self : this);
