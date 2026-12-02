@@ -492,6 +492,9 @@ begin
     'rdqdParSemaine',   least(greatest(round(coalesce((objectifs->>'rdqdParSemaine')::numeric, 7)), 0), 7),
     'groupeParSemaine', least(greatest(round(coalesce((objectifs->>'groupeParSemaine')::numeric, 60)), 0), 10080),
     'jeuneParSemaine',  least(greatest(round(coalesce((objectifs->>'jeuneParSemaine')::numeric, 1)), 0), 7),
+    -- Ordre de lecture de la Bible : « at » (Ancien Testament d'abord) ou « nt » ; sinon on garde celui du disciple.
+    'ordreBible', case when objectifs->>'ordreBible' in ('at', 'nt') then objectifs->>'ordreBible'
+                       else coalesce((select e.donnees->>'ordreBible' from entrees e where e.user_id = disciple and e.cle = 'reglages/objectifs'), 'at') end,
     'par',    auth.uid(),
     'parNom', btrim(coalesce(moi.prenoms, '') || ' ' || coalesce(moi.nom, '')),
     'le',     to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'));
