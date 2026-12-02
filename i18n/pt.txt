@@ -1072,84 +1072,102 @@
 1072|Objetivos de {x} salvos.
 1073|Esta função ainda não está instalada: execute o arquivo supabase/maj-objectifs-faiseur.sql no Supabase (SQL Editor).
 1074|pontuação média do mês
-1075|Ordem de leitura
-1076|Ordem de leitura da Bíblia
-1077|Antigo Testamento primeiro
-1078|Novo Testamento primeiro
-1079|A Bíblia inteira foi lida!
-1080|Você está em: {x} #
-1081|Ler agora
-1082|Leitura do dia: {x} #
-1083|Leitura do dia: de {x} # a {x} #
-1084|# / # cap.
-1085|Livros lidos: # de #
-1086|{x}: # / # capítulos
-1087|Lido
-1088|A ler
-1089|Agora: {x} # · {x}
-1090|Gênesis
-1091|Êxodo
-1092|Levítico
-1093|Números
-1094|Deuteronômio
-1095|Josué
-1096|Juízes
-1097|Rute
-1098|1 Samuel
-1099|2 Samuel
-1100|1 Reis
-1101|2 Reis
-1102|1 Crônicas
-1103|2 Crônicas
-1104|Esdras
-1105|Neemias
-1106|Ester
-1107|Jó
-1108|Salmos
-1109|Provérbios
-1110|Eclesiastes
-1111|Cânticos
-1112|Isaías
-1113|Jeremias
-1114|Lamentações
-1115|Ezequiel
-1116|Daniel
-1117|Oseias
-1118|Joel
-1119|Amós
-1120|Obadias
-1121|Jonas
-1122|Miqueias
-1123|Naum
-1124|Habacuque
-1125|Sofonias
-1126|Ageu
-1127|Zacarias
-1128|Malaquias
-1129|Mateus
-1130|Marcos
-1131|Lucas
-1132|João
-1133|Atos
-1134|Romanos
-1135|1 Coríntios
-1136|2 Coríntios
-1137|Gálatas
-1138|Efésios
-1139|Filipenses
-1140|Colossenses
-1141|1 Tessalonicenses
-1142|2 Tessalonicenses
-1143|1 Timóteo
-1144|2 Timóteo
-1145|Tito
-1146|Filemom
-1147|Hebreus
-1148|Tiago
-1149|1 Pedro
-1150|2 Pedro
-1151|1 João
-1152|2 João
-1153|3 João
-1154|Judas
-1155|Apocalipse
+1075|Ler
+1076|Plano de leitura
+1077|Plano de leitura da Bíblia
+1078|Escolha em quanto tempo ler a Bíblia inteira (1 189 capítulos). O aplicativo distribui os capítulos dia a dia e indica a leitura de cada dia.
+1079|Duração
+1080|Duração do plano
+1081|# meses
+1082|cerca de # capítulos por dia
+1083|# dias
+1084|Ordem de leitura
+1085|Antigo Testamento primeiro
+1086|Novo Testamento primeiro
+1087|Data de início
+1088|Começar este plano
+1089|A Bíblia em # meses
+1090|De {1} de {2} de {3} a {4} de {5} de {6}
+1091|dias lidos
+1092|da Bíblia
+1093|Plano concluído: a Bíblia inteira foi lida! Glória a Deus.
+1094|O plano começa em {1} de {2}.
+1095|Atrasado # dia: recupere as leituras em vermelho.
+1096|Atrasado # dias: recupere as leituras em vermelho.
+1097|O prazo do plano passou: termine os dias que faltam.
+1098|Você está em dia. Continue!
+1099|Leitura de hoje
+1100|A recuperar
+1101|Ver o plano inteiro (# dias)
+1102|Dia #
+1103|# cap.
+1104|Lido
+1105|Marcar como lido
+1106|Mudar de plano
+1107|Parar este plano e escolher outro? Os capítulos já contados nos seus dias continuam contados.
+1108|Gênesis
+1109|Êxodo
+1110|Levítico
+1111|Números
+1112|Deuteronômio
+1113|Josué
+1114|Juízes
+1115|Rute
+1116|1 Samuel
+1117|2 Samuel
+1118|1 Reis
+1119|2 Reis
+1120|1 Crônicas
+1121|2 Crônicas
+1122|Esdras
+1123|Neemias
+1124|Ester
+1125|Jó
+1126|Salmos
+1127|Provérbios
+1128|Eclesiastes
+1129|Cânticos
+1130|Isaías
+1131|Jeremias
+1132|Lamentações
+1133|Ezequiel
+1134|Daniel
+1135|Oseias
+1136|Joel
+1137|Amós
+1138|Obadias
+1139|Jonas
+1140|Miqueias
+1141|Naum
+1142|Habacuque
+1143|Sofonias
+1144|Ageu
+1145|Zacarias
+1146|Malaquias
+1147|Mateus
+1148|Marcos
+1149|Lucas
+1150|João
+1151|Atos
+1152|Romanos
+1153|1 Coríntios
+1154|2 Coríntios
+1155|Gálatas
+1156|Efésios
+1157|Filipenses
+1158|Colossenses
+1159|1 Tessalonicenses
+1160|2 Tessalonicenses
+1161|1 Timóteo
+1162|2 Timóteo
+1163|Tito
+1164|Filemom
+1165|Hebreus
+1166|Tiago
+1167|1 Pedro
+1168|2 Pedro
+1169|1 João
+1170|2 João
+1171|3 João
+1172|Judas
+1173|Apocalipse

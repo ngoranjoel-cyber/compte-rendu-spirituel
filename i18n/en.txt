@@ -1072,84 +1072,102 @@
 1072|Goals saved for {x}.
 1073|This feature is not installed yet: run the file supabase/maj-objectifs-faiseur.sql in Supabase (SQL Editor).
 1074|average score for the month
-1075|Reading order
-1076|Bible reading order
-1077|Old Testament first
-1078|New Testament first
-1079|The whole Bible has been read!
-1080|You are at: {x} #
-1081|Read now
-1082|Today's reading: {x} #
-1083|Today's reading: from {x} # to {x} #
-1084|# / # ch.
-1085|Books read: # of #
-1086|{x}: # / # chapters
-1087|Read
-1088|To read
-1089|Currently: {x} # · {x}
-1090|Genesis
-1091|Exodus
-1092|Leviticus
-1093|Numbers
-1094|Deuteronomy
-1095|Joshua
-1096|Judges
-1097|Ruth
-1098|1 Samuel
-1099|2 Samuel
-1100|1 Kings
-1101|2 Kings
-1102|1 Chronicles
-1103|2 Chronicles
-1104|Ezra
-1105|Nehemiah
-1106|Esther
-1107|Job
-1108|Psalms
-1109|Proverbs
-1110|Ecclesiastes
-1111|Song of Solomon
-1112|Isaiah
-1113|Jeremiah
-1114|Lamentations
-1115|Ezekiel
-1116|Daniel
-1117|Hosea
-1118|Joel
-1119|Amos
-1120|Obadiah
-1121|Jonah
-1122|Micah
-1123|Nahum
-1124|Habakkuk
-1125|Zephaniah
-1126|Haggai
-1127|Zechariah
-1128|Malachi
-1129|Matthew
-1130|Mark
-1131|Luke
-1132|John
-1133|Acts
-1134|Romans
-1135|1 Corinthians
-1136|2 Corinthians
-1137|Galatians
-1138|Ephesians
-1139|Philippians
-1140|Colossians
-1141|1 Thessalonians
-1142|2 Thessalonians
-1143|1 Timothy
-1144|2 Timothy
-1145|Titus
-1146|Philemon
-1147|Hebrews
-1148|James
-1149|1 Peter
-1150|2 Peter
-1151|1 John
-1152|2 John
-1153|3 John
-1154|Jude
-1155|Revelation
+1075|Read
+1076|Reading plan
+1077|Bible reading plan
+1078|Choose how long to take to read the whole Bible (1,189 chapters). The app spreads the chapters day by day and shows you each day's reading.
+1079|Duration
+1080|Plan duration
+1081|# months
+1082|about # chapters a day
+1083|# days
+1084|Reading order
+1085|Old Testament first
+1086|New Testament first
+1087|Start date
+1088|Start this plan
+1089|The Bible in # months
+1090|From {2} {1} {3} to {5} {4} {6}
+1091|days read
+1092|of the Bible
+1093|Plan complete: the whole Bible has been read! Glory to God.
+1094|The plan starts on {2} {1}.
+1095|# day behind: catch up on the readings marked in red.
+1096|# days behind: catch up on the readings marked in red.
+1097|The plan's time is up: finish the remaining days.
+1098|You are up to date. Keep going!
+1099|Today's reading
+1100|To catch up
+1101|See the whole plan (# days)
+1102|Day #
+1103|# ch.
+1104|Read
+1105|Mark as read
+1106|Change plan
+1107|Stop this plan and choose another one? Chapters already counted in your days stay counted.
+1108|Genesis
+1109|Exodus
+1110|Leviticus
+1111|Numbers
+1112|Deuteronomy
+1113|Joshua
+1114|Judges
+1115|Ruth
+1116|1 Samuel
+1117|2 Samuel
+1118|1 Kings
+1119|2 Kings
+1120|1 Chronicles
+1121|2 Chronicles
+1122|Ezra
+1123|Nehemiah
+1124|Esther
+1125|Job
+1126|Psalms
+1127|Proverbs
+1128|Ecclesiastes
+1129|Song of Solomon
+1130|Isaiah
+1131|Jeremiah
+1132|Lamentations
+1133|Ezekiel
+1134|Daniel
+1135|Hosea
+1136|Joel
+1137|Amos
+1138|Obadiah
+1139|Jonah
+1140|Micah
+1141|Nahum
+1142|Habakkuk
+1143|Zephaniah
+1144|Haggai
+1145|Zechariah
+1146|Malachi
+1147|Matthew
+1148|Mark
+1149|Luke
+1150|John
+1151|Acts
+1152|Romans
+1153|1 Corinthians
+1154|2 Corinthians
+1155|Galatians
+1156|Ephesians
+1157|Philippians
+1158|Colossians
+1159|1 Thessalonians
+1160|2 Thessalonians
+1161|1 Timothy
+1162|2 Timothy
+1163|Titus
+1164|Philemon
+1165|Hebrews
+1166|James
+1167|1 Peter
+1168|2 Peter
+1169|1 John
+1170|2 John
+1171|3 John
+1172|Jude
+1173|Revelation

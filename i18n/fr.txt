@@ -1072,21 +1072,39 @@ Enregistrer les objectifs
 Objectifs de {x} enregistrés.
 Cette fonction n'est pas encore installée : lancez le fichier supabase/maj-objectifs-faiseur.sql dans Supabase (SQL Editor).
 score moyen du mois
+Lire
+Plan de lecture
+Plan de lecture de la Bible
+Choisissez en combien de temps lire toute la Bible (1 189 chapitres). L'application répartit les chapitres jour par jour et vous indique la lecture de chaque jour.
+Durée
+Durée du plan
+# mois
+environ # chapitres par jour
+# jours
 Ordre de lecture
-Ordre de lecture de la Bible
 Ancien Testament d'abord
 Nouveau Testament d'abord
-Toute la Bible est lue !
-Tu en es à : {x} #
-Lire maintenant
-Lecture du jour : {x} #
-Lecture du jour : de {x} # à {x} #
-# / # chap.
-Livres lus : # sur #
-{x} : # / # chapitres
+Date de début
+Commencer ce plan
+La Bible en # mois
+Du # {x} # au # {x} #
+jours lus
+de la Bible
+Plan terminé : toute la Bible est lue ! Gloire à Dieu.
+Le plan commence le # {x}.
+En retard de # jour : rattrapez les lectures en rouge.
+En retard de # jours : rattrapez les lectures en rouge.
+La durée du plan est passée : terminez les jours qui restent.
+Vous êtes à jour. Continuez !
+Lecture d'aujourd'hui
+À rattraper
+Voir tout le plan (# jours)
+Jour #
+# chap.
 Lu
-À lire
-En ce moment : {x} # · {x}
+Marquer comme lu
+Changer de plan
+Arrêter ce plan et en choisir un autre ? Les chapitres déjà comptés dans vos journées restent comptés.
 Genèse
 Exode
 Lévitique

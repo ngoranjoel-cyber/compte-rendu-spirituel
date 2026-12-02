@@ -40,3 +40,22 @@ test("bilan d'un mois : objectifs ramenés au nombre de jours", () => {
   assert.deepStrictEqual(b.lignes.map((l) => l.objectif), ["30:00", "90", "30", "4:17", "4"]);
   assert.deepStrictEqual(RP.bilanSemaine([{ moi: 60 }], {}).lignes.map((l) => l.objectif), ["7:00", "21", "7", "1:00", "1"]);
 });
+
+test("plan de lecture : 1, 2, 3, 4 ou 6 mois, toute la Bible sans trou ni doublon", () => {
+  for (const m of [1, 2, 3, 4, 6]) {
+    const p = RP.planBible(m, new Date(2026, 11, 2), "at");
+    const nb = p.jours.map((j) => j.nb);
+    assert.strictEqual(nb.reduce((a, b) => a + b, 0), 1189);
+    assert.ok(Math.max(...nb) - Math.min(...nb) <= 1);          // répartition égale à un chapitre près
+    p.jours.forEach((j, i) => { if (i) assert.strictEqual(j.de, p.jours[i - 1].a); });
+  }
+  assert.strictEqual(RP.planBible(3, new Date(2026, 11, 2), "at").jours.length, 90);   // 2 déc. → 1er mars
+});
+
+test("plan de lecture : ordre Ancien ou Nouveau Testament d'abord", () => {
+  const at = RP.planBible(1, new Date(2026, 0, 1), "at"), nt = RP.planBible(1, new Date(2026, 0, 1), "nt");
+  assert.deepStrictEqual(at.jours[0].parties[0], { livre: 0, nom: "Genèse", de: 1, a: 38 });
+  assert.strictEqual(nt.jours[0].parties[0].nom, "Matthieu");
+  assert.strictEqual(nt.jours[nt.jours.length - 1].parties.slice(-1)[0].nom, "Malachie");
+  assert.strictEqual(at.jours[at.jours.length - 1].parties.slice(-1)[0].a, 22);       // Apocalypse 22
+});

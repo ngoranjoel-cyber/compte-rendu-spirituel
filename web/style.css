@@ -1979,23 +1979,40 @@ html.accueil-dieu .sp-style button[aria-checked="true"]{border-color:#FFE38A}
 .objectifs-par{font-size:.8rem;color:var(--gris);margin:0}
 .form-obj-disciple{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .form-obj-disciple .champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-/* Où j'en suis dans la Bible : ordre de lecture, prochain chapitre, testaments, carte des 66 livres */
-.ba-ordre{display:flex;flex-direction:column;gap:6px}
-.ba-ordre > span{font-size:.8rem;font-weight:700;color:var(--gris)}
-.ba-ordre .segments button{font-size:.82rem}
-.ba-position{display:flex;flex-direction:column;gap:10px}
-.ba-ici{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0;font-weight:800;font-size:1.05rem;color:var(--encre)}
-.ba-position > .aide{margin:0}
-.ba-testaments{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ba-test{display:flex;flex-direction:column;gap:5px}
-.ba-test-t{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;color:var(--gris)}
-.ba-test-t b{color:var(--encre);white-space:nowrap}
-.ba-test .ba-barre{height:9px}
-.ba-livres{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
-.ba-livre{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--panneau);box-shadow:inset 0 0 0 1px var(--trait-fort)}
-.ba-livre.lu{background:#2FB866;box-shadow:none}
-.ba-livre.encours{background:linear-gradient(90deg,#7C3AED var(--part,50%),#ddd3fb var(--part,50%));box-shadow:none}
-.ba-coupure{display:inline-block;width:2px;height:15px;margin:0 3px;background:var(--trait-fort);border-radius:1px}
-.ba-cles .ba-livre{width:11px;height:11px}
-.ba-mini small + small{margin-top:-2px}
-@media (max-width:420px){.ba-testaments{grid-template-columns:1fr}}
+
+/* ---------- Bible : onglets Lire / Plan de lecture ---------- */
+.bible-onglets{margin:6px 0 10px}
+.segments button[aria-checked="true"]{background:var(--m-jaune)!important;color:#5A3A00!important;box-shadow:none!important}
+.bible-plan{display:flex;flex-direction:column;gap:14px}
+.bible-plan .carte{display:flex;flex-direction:column;gap:12px}
+.bible-plan h2{margin:0;font-size:1.05rem}
+.bible-plan .aide{margin:2px 0 0}
+.pl-etiquette{margin:4px 0 0;font-size:.82rem;color:var(--gris);font-weight:700}
+.pl-durees{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pl-duree{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:2px solid transparent;background:var(--panneau);border-radius:14px;padding:12px;cursor:pointer;color:var(--encre)}
+.pl-duree b{font-size:1.15rem}
+.pl-duree span{font-size:.82rem;color:var(--encre)}
+.pl-duree small{font-size:.75rem;color:var(--gris)}
+.pl-duree[aria-checked="true"]{border-color:#7C3AED;background:#F1EBFF}
+.pl-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pl-chiffres div{display:flex;flex-direction:column;gap:2px;background:var(--panneau);border-radius:12px;padding:10px}
+.pl-chiffres b{font-size:1.1rem;color:var(--encre)}
+.pl-chiffres span{font-size:.75rem;color:var(--gris)}
+.pl-jour{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--panneau)}
+.pl-jour + .pl-jour{margin-top:6px}
+.pl-jour.auj{background:#F1EBFF;box-shadow:inset 0 0 0 2px #7C3AED}
+.pl-jour.retard{box-shadow:inset 3px 0 0 #F2546A}
+.pl-jour.lu{opacity:.75}
+.pl-jour.lu .pl-lectures{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
+.pl-coche{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--trait-fort);background:var(--surface);display:grid;place-items:center;color:transparent;cursor:pointer}
+.pl-coche .ic{width:18px;height:18px}
+.pl-jour.lu .pl-coche{background:#2FB866;border-color:#2FB866;color:#fff}
+.pl-texte{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pl-tete{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:.75rem;color:var(--gris)}
+.pl-num{font-weight:800;color:#6d28d9}
+.pl-nb{margin-left:auto}
+.pl-lectures{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.95rem;color:var(--encre)}
+.pl-lire{flex:none}
+.pl-mois{margin:12px 0 6px;font-size:.85rem;color:var(--gris)}
+.pl-tout summary{cursor:pointer;font-weight:700;color:var(--encre)}
+.pl-actions{justify-content:flex-start}

@@ -795,7 +795,7 @@ function enregistrerObjectifs(){
   var p=versMinutes($("o-priere").value),g=versMinutes($("o-groupe").value),c=Number($("o-chap").value),r=Number($("o-rdqd").value),j=Number($("o-jeune").value);
   if(!isFinite(p)||p===null||!isFinite(g)||g===null){dire("msgObjectifs","Écrivez les temps en heures:minutes, par exemple 01:00.","err");return;}
   if(!(c>=0)||!(r>=0&&r<=7)||!(j>=0&&j<=7)){dire("msgObjectifs","Vérifiez les nombres (RDQD et jeûne : de 0 à 7 jours).","err");return;}
-  if(essayer("msgObjectifs",function(){ecrire("reglages/objectifs",{priereParJour:p,chapitresParJour:c,rdqdParSemaine:r,groupeParSemaine:g,jeuneParSemaine:j,ordreBible:ordreBible(lire("reglages/objectifs"))});},"Objectifs enregistrés")){
+  if(essayer("msgObjectifs",function(){ecrire("reglages/objectifs",{priereParJour:p,chapitresParJour:c,rdqdParSemaine:r,groupeParSemaine:g,jeuneParSemaine:j});},"Objectifs enregistrés")){
     $("formObjectifs").hidden=true;$("btnObjectifs").hidden=false;afficherSemaine();dire("msgObjectifs","Objectifs enregistrés","ok");}
 }
 function enregistrerSemaine(){
@@ -944,37 +944,6 @@ function synthesePresente(){var a=synth.ref,b=auj,p=synth.periode;
 function chapitresAn(lireJour,annee){
   return joursEntre(new Date(annee,0,1),new Date(annee,11,31)).map(function(d){var x=lireJour(cleJour(d));return x?Math.max(0,n0(x.chapitres)):0;});
 }
-/* Ordre de lecture suivie de la Bible : « at » (Genèse → Apocalypse) ou « nt » (Matthieu → Apocalypse, puis Genèse → Malachie).
-   Gardé avec les objectifs (« reglages/objectifs ») : synchronisé, et visible par le faiseur de disciple. */
-function ordreBible(perso){return perso&&perso.ordreBible==="nt"?"nt":"at";}
-function choisirOrdreBible(o){var x=JSON.parse(JSON.stringify(lire("reglages/objectifs")||{}));x.ordreBible=o==="nt"?"nt":"at";ecrire("reglages/objectifs",x);}
-function refBible(c){return c?c.nom+" "+c.chapitre:"";}
-/* Bloc « où j'en suis » : prochain chapitre, lecture du jour, testaments, carte des 66 livres. */
-function blocPosition(boite,P,b,avecLire){
-  boite.textContent="";
-  if(P.fini){boite.appendChild(el("p",{"class":"ba-ici"},"Toute la Bible est lue !"));}
-  else{
-    var ici=el("div",{"class":"ba-ici"});ici.appendChild(el("span",{},"Tu en es à : "+refBible(P.prochain)));
-    if(avecLire&&self.BIBLE){var bl=el("button",{"class":"btn vert",type:"button"});bl.appendChild(icone("book-open"));bl.appendChild(document.createTextNode("Lire maintenant"));
-      bl.onclick=function(){BIBLE.ouvrirA(P.prochain.livre,P.prochain.chapitre-1);location.hash="#bible";};ici.appendChild(bl);}
-    boite.appendChild(ici);
-    if(P.jusqua)boite.appendChild(el("p",{"class":"aide"},P.jusqua.livre===P.prochain.livre&&P.jusqua.chapitre===P.prochain.chapitre?"Lecture du jour : "+refBible(P.prochain):"Lecture du jour : de "+refBible(P.prochain)+" à "+refBible(P.jusqua)));
-  }
-  var t=el("div",{"class":"ba-testaments"});
-  (P.ordre==="nt"?[["Nouveau Testament",P.lusNT,P.chapNT],["Ancien Testament",P.lusAT,P.chapAT]]:[["Ancien Testament",P.lusAT,P.chapAT],["Nouveau Testament",P.lusNT,P.chapNT]]).forEach(function(x){
-    var d=el("div",{"class":"ba-test"}),h=el("div",{"class":"ba-test-t"});h.appendChild(el("span",{},x[0]));h.appendChild(el("b",{},nombreFr(x[1])+" / "+nombreFr(x[2])+" chap."));d.appendChild(h);
-    var br=el("div",{"class":"ba-barre"}),i=el("i",{"class":x[1]>=x[2]?"ok":""});i.style.width=(x[1]/x[2]*100).toFixed(1)+"%";br.appendChild(i);d.appendChild(br);t.appendChild(d);});
-  boite.appendChild(t);
-  var g=el("div",{"class":"ba-livres","aria-label":"Livres lus : "+P.livresFinis+" sur 66"});
-  P.livres.forEach(function(l,k){if(k&&(l.livre===39||l.livre===0))g.appendChild(el("i",{"class":"ba-coupure"}));
-    var c=el("span",{"class":"ba-livre "+l.etat,title:l.nom+" : "+l.lus+" / "+l.chapitres+" chapitres"});
-    if(l.etat==="encours")c.style.setProperty("--part",Math.round(l.lus/l.chapitres*100)+"%");g.appendChild(c);});
-  boite.appendChild(g);
-  var lg=el("div",{"class":"sy-cles ba-cles"});
-  [["lu","Lu"],["encours","En cours"],["alire","À lire"]].forEach(function(x){var s=el("span");s.appendChild(el("i",{"class":"ba-livre "+x[0]}));s.appendChild(document.createTextNode(x[1]));lg.appendChild(s);});
-  lg.appendChild(el("span",{},"Livres lus : "+P.livresFinis+" sur 66"));
-  boite.appendChild(lg);
-}
 function nombreFr(v,dec){return (Math.round(v*Math.pow(10,dec||0))/Math.pow(10,dec||0)).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ");}
 function dateLongue(d){return d.getDate()+" "+MOIS[d.getMonth()]+" "+d.getFullYear();}
 /* Message et chiffres clés pour l'avancement b (RP.bibleAn). */
@@ -1008,9 +977,6 @@ function afficherBibleAn(){
   $("syBiblePct").textContent=nombreFr(b.pct*100,b.pct<.1?1:0)+" %";
   $("syBibleBarre").style.width=(b.pct*100).toFixed(1)+"%";$("syBibleBarre").className=b.termine?"ok":b.enRetard?"retard":"";
   var id=$("syBibleIdeal");id.hidden=!b.restants;id.style.left=Math.min(100,b.ideal/b.total*100).toFixed(1)+"%";
-  var ordre=ordreBible(lire("reglages/objectifs"));
-  Array.prototype.forEach.call($("syOrdre").querySelectorAll("button"),function(x){x.setAttribute("aria-checked",String(x.getAttribute("data-ordre")===ordre));});
-  blocPosition($("syPosition"),RP.positionBible(b.lus,ordre,b.restants&&!b.termine?b.parJour:0),b,annee===auj.getFullYear());
   var tu=$("syBibleTuiles");tu.textContent="";
   if(b.restants&&!b.termine){
     tuile(tu,"target","rose",String(b.parJour),"chapitres par jour à lire");
@@ -1174,15 +1140,13 @@ function bibleDe(id){
   var lus=chapitresAn(function(k){return c[k]||null;},an).reduce(function(x,y){return x+y;},0);
   return RP.bibleAn(lus,an,auj);
 }
-function miniBible(b,an,ordre){
+function miniBible(b,an){
   var d=el("div",{"class":"ba-mini"}),barre=el("div",{"class":"ba-barre"}),i=el("i",{"class":b.termine?"ok":b.enRetard?"retard":""});
   i.style.width=(b.pct*100).toFixed(1)+"%";barre.appendChild(i);
   if(b.restants){var m=el("span",{title:"Où il faudrait être aujourd'hui"});m.style.left=Math.min(100,b.ideal/b.total*100).toFixed(1)+"%";barre.appendChild(m);}
   d.appendChild(barre);
   d.appendChild(el("small",{},"Bible "+an+" : "+nombreFr(b.lus)+" / "+nombreFr(b.total)+" chapitres ("+Math.round(b.pct*100)+" %)"+
     (b.termine?" · terminée":b.restants?" · "+b.parJour+" chap. par jour pour finir le 31 décembre":" · il manquait "+nombreFr(b.reste))));
-  if(!b.termine){var P=RP.positionBible(b.lus,ordre);
-    d.appendChild(el("small",{},"En ce moment : "+refBible(P.prochain)+" · "+(ordre==="nt"?"Nouveau Testament d'abord":"Ancien Testament d'abord")));}
   return d;
 }
 function dessinerSuivi(P){
@@ -1213,7 +1177,7 @@ function dessinerSuivi(P){
     [["user",hm(t.seul,1)+" seul"],["group",hm(t.pg,1)+" PG"],["sun",t.nRdqd+" RDQD"],["megaphone",t.ev+" EV"],["book",t.chapitres+" chap."]].concat(t.jc+t.jp?[["flame",(t.jc+t.jp)+" jeûne"]]:[]).forEach(function(x){
       var pu=el("span",{"class":"puce"});pu.appendChild(icone(x[0]));pu.appendChild(document.createTextNode(x[1]));ch.appendChild(pu);});
     carte.appendChild(ch);
-    var bi=bibleDe(p.id);if(bi)carte.appendChild(miniBible(bi,suivi.anChapitres,ordreBible(sa["reglages/objectifs"])));
+    var bi=bibleDe(p.id);if(bi)carte.appendChild(miniBible(bi,suivi.anChapitres));
     var act=el("div",{"class":"actions"});
     var bm=el("button",{"class":"btn",type:"button"});
     if(!P.mois){var bs=el("button",{"class":"btn",type:"button"});
@@ -1247,9 +1211,6 @@ function objectifsDisciple(p,sa,bi){
    ["jeune","Jours de jeûne, par semaine","number",o.jeuneParSemaine]].forEach(function(x){
     var l=el("label",{"class":"champ"},x[1]),inp=el("input",x[2]==="text"?{type:"text",inputmode:"numeric",maxlength:"5",placeholder:"01:00"}:{type:"number",min:"0",max:x[0]==="chap"?"1189":"7",step:"1",inputmode:"numeric"});
     inp.value=x[3];E[x[0]]=inp;l.appendChild(inp);champs.appendChild(l);});
-  var lo=el("label",{"class":"champ"},"Ordre de lecture de la Bible"),so=el("select");
-  [["at","Ancien Testament d'abord"],["nt","Nouveau Testament d'abord"]].forEach(function(x){var op=el("option",{value:x[0]},x[1]);so.appendChild(op);});
-  so.value=ordreBible(perso);lo.appendChild(so);champs.appendChild(lo);
   f.appendChild(champs);
   if(bi&&bi.restants&&!bi.termine){
     var cs=el("div",{"class":"ba-conseil"});cs.appendChild(el("span",{},"Pour finir la Bible le 31 décembre : "+bi.parJour+" chapitre"+(bi.parJour>1?"s":"")+" par jour."));
@@ -1263,7 +1224,7 @@ function objectifsDisciple(p,sa,bi){
     function dire2(t,genre){msg.textContent=t;msg.className="msg"+(genre==="err"?" err":genre==="ok"?" ok":"");}
     if(pr===null||!isFinite(pr)||g===null||!isFinite(g)){dire2("Écrivez les temps en heures:minutes, par exemple 01:00.","err");return;}
     if(!(c>=0&&c<=1189)||!(rd>=0&&rd<=7)||!(je>=0&&je<=7)){dire2("Vérifiez les nombres (RDQD et jeûne : de 0 à 7 jours).","err");return;}
-    occuper(ok,C.fixerObjectifs(p.id,{priereParJour:pr,chapitresParJour:Math.round(c),rdqdParSemaine:Math.round(rd),groupeParSemaine:g,jeuneParSemaine:Math.round(je),ordreBible:so.value})).then(function(res){
+    occuper(ok,C.fixerObjectifs(p.id,{priereParJour:pr,chapitresParJour:Math.round(c),rdqdParSemaine:Math.round(rd),groupeParSemaine:g,jeuneParSemaine:Math.round(je)})).then(function(res){
       (suivi.saisies[p.id]=suivi.saisies[p.id]||{})["reglages/objectifs"]=res;
       dessinerSuivi(periodeSuivi());dire("msgSuivi","Objectifs de "+nomComplet(p)+" enregistrés.","ok");
     },function(err){
@@ -2014,7 +1975,7 @@ function rafraichirVue(){
   else if(h==="bienvenue")titres("Bienvenue","");
   else if(h==="chargement"||h==="mdp")titres("Mon compte","");
   else if(h==="jour")afficherJour();
-  else if(h==="bible"&&self.BIBLE)BIBLE.afficher();
+  else if(h==="bible"&&self.BIBLE){montrerOngletBible();if(ongletBible==="lire")BIBLE.afficher();else titres("Plan de lecture","");}
   else if(h==="synthese")afficherSynthese();
   else if(h==="choix")afficherChoix();
   else if(h==="finance")afficherFinance();
@@ -2036,7 +1997,6 @@ $("objBibleUtiliser").onclick=function(){var b=maBible();if(b.parJour)$("o-chap"
 $("formObjectifs").addEventListener("submit",function(e){e.preventDefault();enregistrerObjectifs();});
 ["partager"].forEach(function(c){$({partager:"pdfPartager"}[c]).addEventListener("click",function(){partagerPdf(c);});});
 $("syPeriode").addEventListener("click",function(e){var b=e.target.closest("[data-periode]");if(!b)return;synth.periode=b.getAttribute("data-periode");afficherSynthese();});
-$("syOrdre").addEventListener("click",function(e){var b=e.target.closest("[data-ordre]");if(!b)return;choisirOrdreBible(b.getAttribute("data-ordre"));afficherBibleAn();});
 $("syPrec").onclick=function(){decalerSynthese(-1);};$("sySuiv").onclick=function(){decalerSynthese(1);};
 $("syAuj").onclick=function(){synth.ref=new Date(auj);afficherSynthese();};
 ["fichierPhoto","fichierPhoto2"].forEach(function(id){$(id).addEventListener("change",function(){changerPhoto(this);});});
@@ -2086,10 +2046,126 @@ if(self.BIBLE)BIBLE.brancher({titres:titres,ajouterChapitre:function(){
   var k=cleJour(new Date()),d=lire("jours/"+k)||{};d.chapitres=n0(d.chapitres)+1;d.maj=new Date().toISOString();
   if(!essayer("msgJour",function(){ecrire("jours/"+k,d);}))return false;
   try{signalerNatif(k,d);}catch(e){}return true;}});
+/* ---------- Bible : plan de lecture (toute la Bible en 1, 2, 3, 4 ou 6 mois) ----------
+   Le plan est gardé sur l'appareil (« bible/plan ») : { mois, ordre, debut: "AAAA-MM-JJ", lus: { n° du jour: "AAAA-MM-JJ" } }.
+   Cocher un jour ajoute ses chapitres aux « Chapitres lus » du jour où on le coche (et les retire si on décoche). */
+var ongletBible="lire",planChoix={mois:3,ordre:"at"};
+function montrerOngletBible(){
+  Array.prototype.forEach.call($("bibleOnglets").querySelectorAll("button"),function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-onglet")===ongletBible));});
+  $("bibleLecture").hidden=ongletBible!=="lire";$("biblePlan").hidden=ongletBible!=="plan";
+  if(ongletBible==="plan")dessinerPlan();
+}
+function lirePlan(){var p=lire("bible/plan");return p&&p.mois&&p.debut?p:null;}
+function dateDeCle(k){var t=k.split("-");return new Date(+t[0],+t[1]-1,+t[2],12);}
+function calculPlan(p){return RP.planBible(p.mois,dateDeCle(p.debut),p.ordre);}
+function dateCourtePlan(d){return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()];}
+/* Les chapitres d'un jour : « Genèse 1–13 », un morceau par livre. */
+function lecturesJour(j){
+  var b=el("span",{"class":"pl-lectures"});
+  j.parties.forEach(function(x){var s=el("span",{"class":"pl-partie"});s.appendChild(el("b",{},x.nom));s.appendChild(document.createTextNode(" "+(x.de===x.a?x.de:x.de+"–"+x.a)));b.appendChild(s);});
+  return b;
+}
+function ouvrirLecture(j){var x=j.parties[0];ongletBible="lire";montrerOngletBible();BIBLE.ouvrirA(x.livre,x.de-1);if(location.hash==="#bible")BIBLE.afficher();else location.hash="#bible";}
+/* Ajoute (ou retire) des chapitres aux « Chapitres lus » d'une journée. */
+function compterChapitres(k,n){
+  var d=lire("jours/"+k)||{};d.chapitres=Math.max(0,n0(d.chapitres)+n);d.maj=new Date().toISOString();
+  ecrire("jours/"+k,d);try{signalerNatif(k,d);}catch(e){}
+}
+function cocherJour(i,j){
+  var p=lirePlan();if(!p)return;p.lus=p.lus||{};
+  if(p.lus[i]){compterChapitres(p.lus[i],-j.nb);delete p.lus[i];}
+  else{var k=cleJour(new Date());p.lus[i]=k;compterChapitres(k,j.nb);}
+  ecrireLocal("bible/plan",p);dessinerPlan();
+}
+function ligneJour(P,p,j,i,iAuj){
+  var lu=!!(p.lus||{})[i],l=el("div",{"class":"pl-jour"+(lu?" lu":"")+(i===iAuj?" auj":"")+(!lu&&i<iAuj?" retard":"")});
+  var c=el("button",{"class":"pl-coche",type:"button","aria-pressed":String(lu),"aria-label":lu?"Lu":"Marquer comme lu"});c.appendChild(icone("check"));c.onclick=function(){cocherJour(i,j);};l.appendChild(c);
+  var t=el("div",{"class":"pl-texte"}),h=el("div",{"class":"pl-tete"});
+  h.appendChild(el("span",{"class":"pl-num"},"Jour "+(i+1)));h.appendChild(el("span",{"class":"pl-date"},dateCourtePlan(j.date)));
+  h.appendChild(el("span",{"class":"pl-nb"},j.nb+" chap."));t.appendChild(h);t.appendChild(lecturesJour(j));l.appendChild(t);
+  var o=el("button",{"class":"btn-rond pl-lire",type:"button","aria-label":"Lire",title:"Lire"});o.appendChild(icone("book-open"));o.onclick=function(){ouvrirLecture(j);};l.appendChild(o);
+  return l;
+}
+function dessinerPlan(){
+  var boite=$("biblePlan"),p=lirePlan();boite.textContent="";
+  if(!p){dessinerChoixPlan(boite);return;}
+  var P=calculPlan(p),n=P.jours.length,lus=p.lus||{},nLus=0,chLus=0;
+  P.jours.forEach(function(j,i){if(lus[i]){nLus++;chLus+=j.nb;}});
+  var iAuj=Math.round((dateDeCle(cleJour(auj))-P.debut)/864e5),fini=nLus===n;
+  var enRetard=P.jours.filter(function(j,i){return i<Math.min(iAuj,n)&&!lus[i];}).length;
+  /* Résumé */
+  var r=el("div",{"class":"carte pl-resume"}),tt=el("div",{"class":"panneau-titre",style:"padding:0"}),pic=el("span",{"class":"pic petit violet"});pic.appendChild(icone("calendar"));tt.appendChild(pic);
+  var tx=el("div");tx.appendChild(el("h2",{},"La Bible en "+p.mois+" mois"));
+  tx.appendChild(el("p",{"class":"aide"},"Du "+P.debut.getDate()+" "+MOIS[P.debut.getMonth()]+" "+P.debut.getFullYear()+" au "+P.fin.getDate()+" "+MOIS[P.fin.getMonth()]+" "+P.fin.getFullYear()));
+  tx.appendChild(el("p",{"class":"aide"},p.ordre==="nt"?"Nouveau Testament d'abord":"Ancien Testament d'abord"));
+  tt.appendChild(tx);r.appendChild(tt);
+  var hb=el("div",{"class":"pl-chiffres"});
+  [[nLus+" / "+n,"jours lus"],[chLus+" / "+P.total,"chapitres lus"],[Math.round(chLus/P.total*100)+" %","de la Bible"]].forEach(function(x){var d=el("div");d.appendChild(el("b",{},x[0]));d.appendChild(el("span",{},x[1]));hb.appendChild(d);});
+  r.appendChild(hb);
+  var br=el("div",{"class":"ba-barre"}),bi=el("i",{"class":fini?"ok":enRetard?"retard":""});bi.style.width=(chLus/P.total*100).toFixed(1)+"%";br.appendChild(bi);
+  if(iAuj>=0&&iAuj<n){var m=el("span",{title:"Où il faudrait être aujourd'hui"});m.style.left=(P.jours[iAuj].de/P.total*100).toFixed(1)+"%";br.appendChild(m);}
+  r.appendChild(br);
+  r.appendChild(el("p",{"class":"ba-message"},fini?"Plan terminé : toute la Bible est lue ! Gloire à Dieu.":
+    iAuj<0?"Le plan commence le "+P.debut.getDate()+" "+MOIS[P.debut.getMonth()]+".":
+    enRetard?"En retard de "+enRetard+" jour"+(enRetard>1?"s":"")+" : rattrapez les lectures en rouge.":
+    iAuj>=n?"La durée du plan est passée : terminez les jours qui restent.":"Vous êtes à jour. Continuez !"));
+  boite.appendChild(r);
+  /* Aujourd'hui */
+  if(!fini&&iAuj>=0&&iAuj<n){
+    var a=el("div",{"class":"carte pl-aujourdhui"}),j=P.jours[iAuj];
+    a.appendChild(el("h2",{},"Lecture d'aujourd'hui"));
+    a.appendChild(ligneJour(P,p,j,iAuj,iAuj));
+    boite.appendChild(a);
+  }
+  /* À rattraper */
+  var retard=[];P.jours.forEach(function(j,i){if(i<Math.min(iAuj,n)&&!lus[i])retard.push(i);});
+  if(retard.length){var rr=el("div",{"class":"carte"});rr.appendChild(el("h2",{},"À rattraper"));retard.forEach(function(i){rr.appendChild(ligneJour(P,p,P.jours[i],i,iAuj));});boite.appendChild(rr);}
+  /* Tout le plan, par mois */
+  var tout=el("details",{"class":"carte pl-tout"}),sm=el("summary",{},"Voir tout le plan ("+n+" jours)");tout.appendChild(sm);
+  var moisCourant=-1;
+  P.jours.forEach(function(j,i){
+    var mm=j.date.getFullYear()*12+j.date.getMonth();
+    if(mm!==moisCourant){moisCourant=mm;tout.appendChild(el("h3",{"class":"pl-mois"},maj(MOIS[j.date.getMonth()])+" "+j.date.getFullYear()));}
+    tout.appendChild(ligneJour(P,p,j,i,iAuj));
+  });
+  boite.appendChild(tout);
+  /* Changer de plan */
+  var ch=el("div",{"class":"actions pl-actions"}),bc=el("button",{"class":"btn",type:"button"});bc.appendChild(icone("settings"));bc.appendChild(document.createTextNode("Changer de plan"));
+  bc.onclick=function(){if(confirm((self.I18N?I18N.t:String)("Arrêter ce plan et en choisir un autre ? Les chapitres déjà comptés dans vos journées restent comptés.")))
+    {localStorage.removeItem(racine()+"bible/plan");dessinerPlan();}};
+  ch.appendChild(bc);boite.appendChild(ch);
+}
+function dessinerChoixPlan(boite){
+  var c=el("div",{"class":"carte pl-choix"}),tt=el("div",{"class":"panneau-titre",style:"padding:0"}),pic=el("span",{"class":"pic petit violet"});pic.appendChild(icone("calendar"));tt.appendChild(pic);
+  var tx=el("div");tx.appendChild(el("h2",{},"Plan de lecture de la Bible"));
+  tx.appendChild(el("p",{"class":"aide"},"Choisissez en combien de temps lire toute la Bible (1 189 chapitres). L'application répartit les chapitres jour par jour et vous indique la lecture de chaque jour."));
+  tt.appendChild(tx);c.appendChild(tt);
+  var debut=el("input",{type:"date",value:cleJour(auj)}),g=el("div",{"class":"pl-durees",role:"radiogroup","aria-label":"Durée du plan"});
+  function majDurees(){
+    g.textContent="";var d=debut.value?dateDeCle(debut.value):auj;
+    [1,2,3,4,6].forEach(function(m){
+      var P=RP.planBible(m,d,"at"),moy=Math.round(P.total/P.jours.length),b=el("button",{type:"button",role:"radio","aria-checked":String(planChoix.mois===m),"class":"pl-duree"});
+      b.appendChild(el("b",{},m+" mois"));b.appendChild(el("span",{},"environ "+moy+" chapitres par jour"));b.appendChild(el("small",{},P.jours.length+" jours"));
+      b.onclick=function(){planChoix.mois=m;majDurees();};g.appendChild(b);});
+  }
+  majDurees();debut.onchange=majDurees;
+  c.appendChild(el("h3",{"class":"pl-etiquette"},"Durée"));c.appendChild(g);
+  c.appendChild(el("h3",{"class":"pl-etiquette"},"Ordre de lecture"));
+  var o=el("div",{"class":"segments",role:"radiogroup"});
+  [["at","Ancien Testament d'abord"],["nt","Nouveau Testament d'abord"]].forEach(function(x){var b=el("button",{type:"button",role:"radio","aria-checked":String(planChoix.ordre===x[0])},x[1]);
+    b.onclick=function(){planChoix.ordre=x[0];Array.prototype.forEach.call(o.children,function(y){y.setAttribute("aria-checked",String(y===b));});};o.appendChild(b);});
+  c.appendChild(o);
+  var ld=el("label",{"class":"champ"},"Date de début");ld.appendChild(debut);c.appendChild(ld);
+  var act=el("div",{"class":"actions"}),go=el("button",{"class":"btn vert",type:"button"});go.appendChild(icone("check"));go.appendChild(document.createTextNode("Commencer ce plan"));
+  go.onclick=function(){ecrireLocal("bible/plan",{mois:planChoix.mois,ordre:planChoix.ordre,debut:debut.value||cleJour(auj),lus:{}});dessinerPlan();};
+  act.appendChild(go);c.appendChild(act);boite.appendChild(c);
+}
+$("bibleOnglets").addEventListener("click",function(e){var b=e.target.closest("[data-onglet]");if(!b)return;ongletBible=b.getAttribute("data-onglet");montrerOngletBible();
+  if(ongletBible==="lire")BIBLE.afficher();else titres("Plan de lecture","");});
 /* Le verset de l'accueil s'ouvre dans la Bible. */
 (function(){var REFS=[[39,5,33],[51,4,17],[58,3,8],[18,118,105],[19,2,9]],v=document.querySelector(".choix-verset");if(!v||!self.BIBLE)return;
   v.style.cursor="pointer";v.setAttribute("role","link");
-  v.addEventListener("click",function(){var r=REFS[numVerset]||REFS[0];BIBLE.ouvrirA(r[0],r[1],r[2]);location.hash="#bible";});})();
+  v.addEventListener("click",function(){var r=REFS[numVerset]||REFS[0];ongletBible="lire";BIBLE.ouvrirA(r[0],r[1],r[2]);location.hash="#bible";});})();
 Array.prototype.forEach.call(document.querySelectorAll(".entete-langue"),function(l){l.setAttribute("data-l",(document.documentElement.lang||"fr").slice(0,2).toUpperCase());});
 /* Style des pages d'accueil (choisi sur l'accueil) : « bois » (par défaut) ou « dieu », gardé sur l'appareil. */
 (function(){

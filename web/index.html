@@ -597,13 +597,6 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <div class="ba-pct" id="syBiblePct">0 %</div>
           </div>
           <div class="ba-barre"><i id="syBibleBarre"></i><span id="syBibleIdeal" title="Où il faudrait être aujourd'hui"></span></div>
-          <div class="ba-ordre"><span>Ordre de lecture</span>
-            <div class="segments" id="syOrdre" role="radiogroup" aria-label="Ordre de lecture">
-              <button type="button" role="radio" data-ordre="at" aria-checked="true">Ancien Testament d'abord</button>
-              <button type="button" role="radio" data-ordre="nt" aria-checked="false">Nouveau Testament d'abord</button>
-            </div>
-          </div>
-          <div class="ba-position" id="syPosition"></div>
           <div class="ba-tuiles" id="syBibleTuiles"></div>
           <p class="ba-message" id="syBibleMessage"></p>
           <p class="aide" id="syBibleFin" hidden></p>
@@ -915,6 +908,12 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
 
       <!-- ===== Finances : tableau de bord ===== -->
       <main class="vue bible" id="vueBible" hidden>
+        <div class="segments bible-onglets" id="bibleOnglets" role="tablist" aria-label="Bible">
+          <button type="button" role="tab" data-onglet="lire" aria-selected="true">Lire</button>
+          <button type="button" role="tab" data-onglet="plan" aria-selected="false">Plan de lecture</button>
+        </div>
+        <section class="bible-plan" id="biblePlan" hidden></section>
+        <div id="bibleLecture">
         <div class="bible-barre">
           <button type="button" class="bible-ref" id="bibleRef" aria-label="Choisir un livre">…</button>
           <span class="bible-version" id="bibleVersion" translate="no"></span>
@@ -931,6 +930,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           <b id="bibleSelRef" translate="no"></b>
           <div class="bible-sel-couleurs"><span>Surligner</span><button type="button" data-couleur="jaune" style="background:#FFE58A" aria-label="Surligner"></button><button type="button" data-couleur="vert" style="background:#BDEFC9" aria-label="Surligner"></button><button type="button" data-couleur="bleu" style="background:#C4E1FF" aria-label="Surligner"></button><button type="button" data-couleur="rose" style="background:#FFCFE0" aria-label="Surligner"></button><button type="button" data-couleur="" class="sans" aria-label="Effacer"><svg class="ic"><use href="#i-x"/></svg></button></div>
           <div class="bible-sel-actions"><button type="button" id="bibleCopier"><svg class="ic"><use href="#i-copy"/></svg>Copier</button><button type="button" id="biblePartager"><svg class="ic"><use href="#i-share"/></svg>Partager</button><button type="button" id="bibleAnnuler">Annuler</button></div>
+        </div>
         </div>
       </main>
 
