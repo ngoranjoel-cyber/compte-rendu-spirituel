@@ -161,6 +161,19 @@ select pg_temp.ok(pg_temp.erreur(:D1, $q$select choisir_faiseur((select code fro
 -- Réglages personnels synchronisés
 select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into entrees (cle, donnees) values ('reglages/rubriques', '{"ajoutees":{}}'), ('reglages/objectifs', '{"priereParJour":90}'), ('profil/photo', '{"img":""}')$q$) is null, 'rubriques, objectifs et photo enregistrables');
 select pg_temp.ok(pg_temp.voit(:X, $q$select * from entrees where user_id = '00000000-0000-0000-0000-0000000000d1' and cle = 'reglages/objectifs'$q$) = 1, 'le faiseur lit les objectifs de son disciple');
+-- Objectifs fixés par le faiseur de disciple ou le dirigeant
+select pg_temp.ok(pg_temp.erreur(:X, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{"priereParJour":45,"chapitresParJour":30,"rdqdParSemaine":9,"intrus":"x"}')$q$) is null, 'le faiseur fixe les objectifs de son disciple');
+select pg_temp.ok((select (donnees->>'priereParJour')::int = 45 and (donnees->>'chapitresParJour')::int = 30 and (donnees->>'rdqdParSemaine')::int = 7
+  and donnees->>'par' = '00000000-0000-0000-0000-0000000000b1' and donnees->>'parNom' = 'Xavier AUTRE' and not donnees ? 'intrus'
+  from entrees where user_id = :D1 and cle = 'reglages/objectifs'), 'valeurs bornées, auteur noté, champs inconnus ignorés');
+select pg_temp.ok(pg_temp.voit(:D1, $q$select * from entrees where cle = 'reglages/objectifs' and donnees->>'parNom' = 'Xavier AUTRE'$q$) = 1, 'le disciple lit les objectifs fixés par son faiseur');
+select pg_temp.ok(pg_temp.erreur(:R, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{"chapitresParJour":4}')$q$) is null, 'le dirigeant de l''assemblée peut aussi les fixer');
+select pg_temp.ok(pg_temp.erreur(:F, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{"chapitresParJour":4}')$q$) like '%ni le faiseur%', 'un autre membre ne peut pas');
+select pg_temp.ok(pg_temp.erreur(:X, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d2', '{"chapitresParJour":4}')$q$) like '%ni le faiseur%', 'le faiseur ne touche pas aux autres personnes');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{"chapitresParJour":4}')$q$) like '%Ma semaine%', 'ses propres objectifs se changent dans Ma semaine');
+select pg_temp.ok(pg_temp.erreur(:X, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{"chapitresParJour":"beaucoup"}')$q$) like '%nombres%', 'texte refusé');
+select pg_temp.ok(pg_temp.erreur(null, $q$select fixer_objectifs('00000000-0000-0000-0000-0000000000d1', '{}')$q$) like '%permission denied%', 'un visiteur sans compte ne peut pas');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$update entrees set donnees = '{"chapitresParJour":2}' where cle = 'reglages/objectifs'$q$) is null and pg_temp.voit(:D1, $q$select * from entrees where cle = 'reglages/objectifs' and donnees->>'chapitresParJour' = '2'$q$) = 1, 'le disciple peut ensuite les modifier lui-même');
 -- Finances : strictement privées (ni le faiseur ni le dirigeant n'y ont accès)
 select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into finances (cle, donnees) values ('finance/reglages', '{"partDons":25}'), ('finance/mois/2026-11', '{"salaire":500000,"depenses":[]}')$q$) is null, 'D1 enregistre ses finances');
 select pg_temp.ok(pg_temp.voit(:D1, 'select * from finances') = 2, 'D1 lit ses finances');
