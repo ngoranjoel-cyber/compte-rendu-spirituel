@@ -96,6 +96,8 @@ Les noms des menus de Supabase peuvent légèrement changer ; les réglages rest
 
 **Mise à jour Finances** : lancez ensuite une fois `supabase/maj-finances.sql` (table privée des finances). Tant qu'il n'est pas lancé, les finances restent enregistrées sur l'appareil et partent dès que la table existe.
 
+**Mise à jour Objectifs (décembre 2026)** : lancez une fois `supabase/maj-objectifs-faiseur.sql`. Il permet au faiseur de disciple (ou au dirigeant de l'assemblée) de fixer les objectifs d'un disciple depuis « Mes disciples ». Le reste (périodes passées, vue Mois, lecture de la Bible en un an) marche sans ce fichier.
+
 **Police Congenial** (facultatif, police payante d'Adobe Fonts) :
 1. Sur [fonts.adobe.com/fonts/congenial](https://fonts.adobe.com/fonts/congenial), connecté avec un compte Adobe Creative Cloud, cliquez sur *Add to Web Project* (icône </>), créez un projet, cochez les graisses Regular, Medium, Bold et Heavy.
 2. Dans les réglages du projet web, autorisez les domaines `ngoranjoel-cyber.github.io` et `appassets.androidplatform.net`.
@@ -218,7 +220,7 @@ Pour voir toutes les pages dans une langue avec des captures : `LANGUE=ar node t
 
 ```bash
 # Fichier Excel, pages imprimables, connexion, synchronisation et calculs des finances
-node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js
+node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js tests/bible.test.js
 
 # Horaires des rappels
 javac -encoding UTF-8 -d /tmp/classes android/app/src/main/java/ci/compterendu/spirituel/Horaires.java tests/HorairesTest.java && java -cp /tmp/classes HorairesTest
