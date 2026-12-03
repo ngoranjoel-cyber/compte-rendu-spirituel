@@ -544,7 +544,7 @@
 544|Your disciple-maker and the assembly leader see this information.
 545|Your disciple-maker and the leader of your assembly see your reports, open your weekly and monthly PDFs, and can pray for you at the right time.
 546|Your disciple-maker and your assembly leader also see your reports in the app.
-547|You arrive at home, with two spaces: “Relationship with God” and “Finances”. The logo at the top left always brings you back to this home page.
+547|You arrive on the home page with your spaces: “Relationship with God”, “Finances” and five others (prayer, evangelism, fasting, church, training). The logo at the top left always brings you back to this home page.
 548|You can replace a code at any time: the old one no longer works.
 549|You will receive the code to give to members and you will see their reports.
 550|Do you already keep an Excel file of expenses? Import it from the finance settings.
@@ -1207,3 +1207,179 @@
 1207|# F · no budget
 1208|# F of # F · exceeded
 1209|Nothing recorded for #.
+1210|Prayer journal
+1211|Requests · answers · intercession
+1212|Current requests
+1213|Answered this year
+1214|People prayed for
+1215|New prayer request
+1216|Request
+1217|E.g.: mum's health
+1218|Verse (optional)
+1219|E.g.: Philippians #
+1220|Write the prayer request.
+1221|Since today
+1222|For 1 day
+1223|For # days
+1224|prayed once
+1225|prayed # times
+1226|Prayed today
+1227|I prayed
+1228|Answered
+1229|Mark this request as answered?
+1230|Delete this prayer request?
+1231|No current request. Add one above.
+1232|Answered prayers
+1233|Answered on {x}
+1234|after 1 day
+1235|after # days
+1236|Move back to current
+1237|Answered requests will appear here. Give thanks!
+1238|People I carry in intercession
+1239|No one yet.
+1240|Add a person
+1241|What to pray for (optional)
+1242|Write the person's name.
+1243|Remove this person from the list?
+1244|Souls met · follow-ups
+1245|To follow up this week
+1246|Souls converted
+1247|Souls followed
+1248|Souls met
+1249|this month
+1250|Monthly goal
+1251|New soul met
+1252|Phone (optional)
+1253|Place (optional)
+1254|Met on
+1255|Follow up on
+1256|Overdue
+1257|Tomorrow
+1258|Call
+1259|Followed up
+1260|No one to follow up in the next # days.
+1261|The souls' journey
+1262|Met
+1263|Revisited
+1264|Came to church
+1265|Converted
+1266|Met on {x}
+1267|Step
+1268|Next follow-up
+1269|Delete this person from the list?
+1270|Note the people you meet here to follow their journey.
+1271|Fasting and consecration
+1272|Current fast · programmes
+1273|Dry fast
+1274|Water fast
+1275|remaining
+1276|Started at #
+1277|Ends at #
+1278|Ends on {x} at #
+1279|Already # of fasting
+1280|End now
+1281|End the fast now?
+1282|Start a fast now
+1283|# h
+1284|Type of fast
+1285|Start
+1286|Fasts this month
+1287|Fasting hours this month
+1288|Fasts recorded
+1289|Consecration
+1290|Since {x}
+1291|# / # days completed
+1292|Stop and delete this programme?
+1293|Delete the programme
+1294|Start a consecration programme
+1295|Title
+1296|E.g.: # days of consecration
+1297|Number of days
+1298|First day
+1299|Recent fasts
+1300|Delete this fast?
+1301|Your completed fasts will appear here.
+1302|Church life
+1303|Meetings · attendance · announcements
+1304|Next meeting
+1305|Add the weekly programme
+1306|Attendance this month
+1307|Meetings per week
+1308|Announcements
+1309|Weekly programme
+1310|I was there
+1311|Present?
+1312|Remove this meeting from the programme?
+1313|Add your church's meetings (service, prayer, study…).
+1314|Add a meeting
+1315|Meeting
+1316|E.g.: Sunday service
+1317|Time
+1318|Write the meeting's name.
+1319|My attendance this month
+1320|Delete this announcement?
+1321|No announcement recorded.
+1322|Add an announcement
+1323|Announcement
+1324|Date (optional)
+1325|Write the announcement.
+1326|Reading and training
+1327|Books · teachings · notes
+1328|Current book
+1329|Page # of #
+1330|Page #
+1331|Teachings followed
+1332|Study notes
+1333|My books
+1334|Page reached
+1335|of #
+1336|Finished
+1337|Remove this book?
+1338|No book in progress.
+1339|Add a book
+1340|Author (optional)
+1341|Number of pages
+1342|Write the book's title.
+1343|1 book read
+1344|# books read
+1345|Resume reading
+1346|Teachings to listen to
+1347|Audio
+1348|Video
+1349|Written
+1350|Open the link
+1351|Remove this teaching?
+1352|Note the teachings to listen to or read.
+1353|Add a teaching
+1354|Speaker (optional)
+1355|Kind
+1356|Link (optional)
+1357|Write the teaching's title.
+1358|The link must start with https://
+1359|Bible study notes
+1360|New note
+1361|Passage
+1362|E.g.: John #-#
+1363|What I learned
+1364|Write your note.
+1365|Note
+1366|Delete this note?
+1367|Your study notes will appear here.
+1368|1 request
+1369|# requests
+1370|Training
+1371|Evangelise
+1372|Other spaces
+1373|#. The other spaces
+1374|On the home page, below “Relationship with God” and “Finances”, five other spaces await you. They are private, like your finances.
+1375|Prayer journal:
+1376|write down your prayer requests, tap “I prayed” each time you pray for one, then “Answered” when God answers. Also add the people you carry in intercession.
+1377|Evangelism:
+1378|note each soul you meet with a follow-up date. Move their journey forward: met, revisited, came to church, converted.
+1379|Fasting and consecration:
+1380|choose the length and start the fasting timer, or follow a programme of several days by ticking each completed day.
+1381|Church life:
+1382|add the week's meetings, tick “I was there” after each meeting and note the announcements. Monthly attendance is calculated automatically.
+1383|Reading and training:
+1384|follow your books page by page, the teachings to listen to and your Bible study notes.
+1385|the same day

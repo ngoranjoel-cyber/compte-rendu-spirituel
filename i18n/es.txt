@@ -544,7 +544,7 @@
 544|Tu hacedor de discípulos y el dirigente de la asamblea ven estos datos.
 545|Tu hacedor de discípulos y el dirigente de tu asamblea ven tus informes, abren tus PDF de la semana y del mes, y pueden orar por ti en el momento oportuno.
 546|Tu hacedor de discípulos y tu dirigente de asamblea también ven tus informes en la aplicación.
-547|Llegas al inicio, con dos espacios: «Relación con Dios» y «Finanzas». El logo arriba a la izquierda siempre te devuelve a este inicio.
+547|Llega a la página de inicio con sus espacios: «Relación con Dios», «Finanzas» y otros cinco (oración, evangelización, ayuno, asamblea, formación). El logotipo arriba a la izquierda siempre lo devuelve a esta página.
 548|Puedes reemplazar un código en cualquier momento: el anterior deja de funcionar.
 549|Recibirás el código para dar a los miembros y verás sus informes.
 550|¿Ya llevas un archivo Excel de gastos? Impórtalo desde los ajustes de finanzas.
@@ -1207,3 +1207,179 @@
 1207|# F · sin presupuesto
 1208|# F de # F · superado
 1209|Nada anotado para #.
+1210|Diario de oración
+1211|Peticiones · respuestas · intercesión
+1212|Peticiones en curso
+1213|Respondidas este año
+1214|Personas por las que oro
+1215|Nueva petición de oración
+1216|Petición
+1217|Ej.: la salud de mamá
+1218|Versículo (opcional)
+1219|Ej.: Filipenses #
+1220|Escriba la petición de oración.
+1221|Desde hoy
+1222|Desde hace 1 día
+1223|Desde hace # días
+1224|orado 1 vez
+1225|orado # veces
+1226|Orado hoy
+1227|He orado
+1228|Respondida
+1229|¿Marcar esta petición como respondida?
+1230|¿Eliminar esta petición de oración?
+1231|Ninguna petición en curso. Agregue una arriba.
+1232|Oraciones respondidas
+1233|Respondida el {x}
+1234|después de 1 día
+1235|después de # días
+1236|Volver a en curso
+1237|Las peticiones respondidas aparecerán aquí. ¡Dé gracias!
+1238|Personas por las que intercedo
+1239|Nadie por ahora.
+1240|Agregar una persona
+1241|Por qué orar (opcional)
+1242|Escriba el nombre de la persona.
+1243|¿Quitar a esta persona de la lista?
+1244|Almas encontradas · seguimientos
+1245|Para seguir esta semana
+1246|Almas convertidas
+1247|Almas acompañadas
+1248|Almas encontradas
+1249|este mes
+1250|Objetivo del mes
+1251|Nueva alma encontrada
+1252|Teléfono (opcional)
+1253|Lugar (opcional)
+1254|Encontrada el
+1255|Seguir el
+1256|Atrasado
+1257|Mañana
+1258|Llamar
+1259|Seguimiento hecho
+1260|Nadie que seguir en los próximos # días.
+1261|El camino de las almas
+1262|Encontrada
+1263|Revisitada
+1264|Vino al culto
+1265|Convertida
+1266|Encontrada el {x}
+1267|Etapa
+1268|Próximo seguimiento
+1269|¿Eliminar a esta persona de la lista?
+1270|Anote aquí las personas encontradas para seguir su camino.
+1271|Ayuno y consagración
+1272|Ayuno en curso · programas
+1273|Ayuno seco
+1274|Ayuno con agua
+1275|restante
+1276|Comenzado a las #
+1277|Termina a las #
+1278|Termina el {x} a las #
+1279|Ya # de ayuno
+1280|Terminar ahora
+1281|¿Terminar el ayuno ahora?
+1282|Comenzar un ayuno ahora
+1283|# h
+1284|Tipo de ayuno
+1285|Comenzar
+1286|Ayunos este mes
+1287|Horas de ayuno este mes
+1288|Ayunos anotados
+1289|Consagración
+1290|Desde el {x}
+1291|# / # días cumplidos
+1292|¿Detener y borrar este programa?
+1293|Borrar el programa
+1294|Comenzar un programa de consagración
+1295|Título
+1296|Ej.: # días de consagración
+1297|Número de días
+1298|Primer día
+1299|Últimos ayunos
+1300|¿Borrar este ayuno?
+1301|Sus ayunos terminados aparecerán aquí.
+1302|Vida de la asamblea
+1303|Reuniones · asistencia · anuncios
+1304|Próxima reunión
+1305|Agregue el programa de la semana
+1306|Asistencia este mes
+1307|Reuniones por semana
+1308|Anuncios
+1309|Programa de la semana
+1310|Asistí
+1311|¿Presente?
+1312|¿Quitar esta reunión del programa?
+1313|Agregue las reuniones de su asamblea (culto, oración, estudio…).
+1314|Agregar una reunión
+1315|Reunión
+1316|Ej.: Culto del domingo
+1317|Hora
+1318|Escriba el nombre de la reunión.
+1319|Mi asistencia este mes
+1320|¿Borrar este anuncio?
+1321|Ningún anuncio anotado.
+1322|Anotar un anuncio
+1323|Anuncio
+1324|Fecha (opcional)
+1325|Escriba el anuncio.
+1326|Lectura y formación
+1327|Libros · enseñanzas · notas
+1328|Libro en curso
+1329|Página # de #
+1330|Página #
+1331|Enseñanzas seguidas
+1332|Notas de estudio
+1333|Mis libros
+1334|Página alcanzada
+1335|de #
+1336|Terminado
+1337|¿Quitar este libro?
+1338|Ningún libro en curso.
+1339|Agregar un libro
+1340|Autor (opcional)
+1341|Número de páginas
+1342|Escriba el título del libro.
+1343|1 libro leído
+1344|# libros leídos
+1345|Retomar la lectura
+1346|Enseñanzas por escuchar
+1347|Audio
+1348|Vídeo
+1349|Escrito
+1350|Abrir el enlace
+1351|¿Quitar esta enseñanza?
+1352|Anote las enseñanzas por escuchar o leer.
+1353|Agregar una enseñanza
+1354|Orador (opcional)
+1355|Tipo
+1356|Enlace (opcional)
+1357|Escriba el título de la enseñanza.
+1358|El enlace debe empezar por https://
+1359|Notas de estudio bíblico
+1360|Nueva nota
+1361|Pasaje
+1362|Ej.: Juan #-#
+1363|Lo que aprendí
+1364|Escriba su nota.
+1365|Nota
+1366|¿Borrar esta nota?
+1367|Sus notas de estudio aparecerán aquí.
+1368|1 petición
+1369|# peticiones
+1370|Formación
+1371|Evangelizar
+1372|Otros espacios
+1373|#. Los otros espacios
+1374|En la página de inicio, debajo de «Relación con Dios» y «Finanzas», le esperan otros cinco espacios. Son privados, como las finanzas.
+1375|Diario de oración:
+1376|anote sus peticiones, toque «He orado» cada vez que ore por una de ellas, y luego «Respondida» cuando Dios responda. Agregue también las personas por las que intercede.
+1377|Evangelización:
+1378|anote cada alma encontrada con una fecha de seguimiento. Haga avanzar su camino: encontrada, revisitada, vino al culto, convertida.
+1379|Ayuno y consagración:
+1380|elija la duración e inicie el temporizador del ayuno, o siga un programa de varios días marcando cada día cumplido.
+1381|Vida de la asamblea:
+1382|agregue las reuniones de la semana, marque «Asistí» después de cada reunión y anote los anuncios. La asistencia del mes se calcula sola.
+1383|Lectura y formación:
+1384|siga sus libros página por página, las enseñanzas por escuchar y sus notas de estudio bíblico.
+1385|el mismo día

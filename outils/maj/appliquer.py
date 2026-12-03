@@ -30,4 +30,10 @@ for f, b in nouveaux.items():
     os.makedirs(os.path.dirname(f) or ".", exist_ok=True)
     open(f, "w", encoding="utf8", newline="").write(b)
     print("mis à jour :", f)
+# Les dictionnaires de langue (web/langue-*.js) sont reconstruits à partir de i18n/*.txt :
+# une mise à jour n'a donc pas besoin de les contenir.
+if os.path.exists("outils/construire-langues.js"):
+    import subprocess
+    if subprocess.run(["node", "outils/construire-langues.js"]).returncode:
+        sys.exit("Les traductions (i18n/*.txt) ont un problème : rien n'est enregistré.")
 os.remove("outils/maj/patch.b64")

@@ -544,7 +544,7 @@
 544|Seu fazedor de discípulos e o dirigente da assembleia veem estas informações.
 545|Seu fazedor de discípulos e o dirigente da sua assembleia veem seus relatórios, abrem seus PDF da semana e do mês, e podem orar por você no momento certo.
 546|Seu fazedor de discípulos e seu dirigente de assembleia também veem seus relatórios no aplicativo.
-547|Você chega ao início, com dois espaços: «Relacionamento com Deus» e «Finanças». O logo no canto superior esquerdo sempre leva de volta a este início.
+547|Você chega à página inicial com seus espaços: «Relação com Deus», «Finanças» e outros cinco (oração, evangelização, jejum, assembleia, formação). O logotipo no canto superior esquerdo sempre leva de volta a esta página.
 548|Você pode substituir um código a qualquer momento: o antigo deixa de funcionar.
 549|Você receberá o código para dar aos membros e verá os relatórios deles.
 550|Você já mantém um arquivo Excel de despesas? Importe-o nas configurações das finanças.
@@ -1207,3 +1207,179 @@
 1207|# F · sem orçamento
 1208|# F de # F · ultrapassado
 1209|Nada anotado para #.
+1210|Diário de oração
+1211|Pedidos · respostas · intercessão
+1212|Pedidos em andamento
+1213|Respondidos este ano
+1214|Pessoas por quem oro
+1215|Novo pedido de oração
+1216|Pedido
+1217|Ex.: a saúde da mãe
+1218|Versículo (opcional)
+1219|Ex.: Filipenses #
+1220|Escreva o pedido de oração.
+1221|Desde hoje
+1222|Há 1 dia
+1223|Há # dias
+1224|orado 1 vez
+1225|orado # vezes
+1226|Orado hoje
+1227|Orei
+1228|Respondido
+1229|Marcar este pedido como respondido?
+1230|Excluir este pedido de oração?
+1231|Nenhum pedido em andamento. Adicione um acima.
+1232|Orações respondidas
+1233|Respondido em {x}
+1234|depois de 1 dia
+1235|depois de # dias
+1236|Voltar para em andamento
+1237|Os pedidos respondidos aparecerão aqui. Dê graças!
+1238|Pessoas por quem intercedo
+1239|Ninguém por enquanto.
+1240|Adicionar uma pessoa
+1241|Pelo que orar (opcional)
+1242|Escreva o nome da pessoa.
+1243|Remover esta pessoa da lista?
+1244|Almas encontradas · acompanhamentos
+1245|Para acompanhar esta semana
+1246|Almas convertidas
+1247|Almas acompanhadas
+1248|Almas encontradas
+1249|este mês
+1250|Meta do mês
+1251|Nova alma encontrada
+1252|Telefone (opcional)
+1253|Local (opcional)
+1254|Encontrada em
+1255|Acompanhar em
+1256|Atrasado
+1257|Amanhã
+1258|Ligar
+1259|Acompanhada
+1260|Ninguém para acompanhar nos próximos # dias.
+1261|O caminho das almas
+1262|Encontrada
+1263|Revisitada
+1264|Veio ao culto
+1265|Convertida
+1266|Encontrada em {x}
+1267|Etapa
+1268|Próximo acompanhamento
+1269|Excluir esta pessoa da lista?
+1270|Anote aqui as pessoas encontradas para acompanhar o caminho delas.
+1271|Jejum e consagração
+1272|Jejum em andamento · programas
+1273|Jejum seco
+1274|Jejum com água
+1275|restante
+1276|Começou às #
+1277|Termina às #
+1278|Termina em {x} às #
+1279|Já # de jejum
+1280|Terminar agora
+1281|Terminar o jejum agora?
+1282|Começar um jejum agora
+1283|# h
+1284|Tipo de jejum
+1285|Começar
+1286|Jejuns este mês
+1287|Horas de jejum este mês
+1288|Jejuns anotados
+1289|Consagração
+1290|Desde {x}
+1291|# / # dias cumpridos
+1292|Parar e apagar este programa?
+1293|Apagar o programa
+1294|Começar um programa de consagração
+1295|Título
+1296|Ex.: # dias de consagração
+1297|Número de dias
+1298|Primeiro dia
+1299|Últimos jejuns
+1300|Apagar este jejum?
+1301|Seus jejuns concluídos aparecerão aqui.
+1302|Vida da assembleia
+1303|Reuniões · presença · avisos
+1304|Próxima reunião
+1305|Adicione o programa da semana
+1306|Presença este mês
+1307|Reuniões por semana
+1308|Avisos
+1309|Programa da semana
+1310|Estive lá
+1311|Presente?
+1312|Remover esta reunião do programa?
+1313|Adicione as reuniões da sua assembleia (culto, oração, estudo…).
+1314|Adicionar uma reunião
+1315|Reunião
+1316|Ex.: Culto de domingo
+1317|Hora
+1318|Escreva o nome da reunião.
+1319|Minha presença este mês
+1320|Apagar este aviso?
+1321|Nenhum aviso anotado.
+1322|Anotar um aviso
+1323|Aviso
+1324|Data (opcional)
+1325|Escreva o aviso.
+1326|Leitura e formação
+1327|Livros · ensinamentos · notas
+1328|Livro em andamento
+1329|Página # de #
+1330|Página #
+1331|Ensinamentos assistidos
+1332|Notas de estudo
+1333|Meus livros
+1334|Página alcançada
+1335|de #
+1336|Concluído
+1337|Remover este livro?
+1338|Nenhum livro em andamento.
+1339|Adicionar um livro
+1340|Autor (opcional)
+1341|Número de páginas
+1342|Escreva o título do livro.
+1343|1 livro lido
+1344|# livros lidos
+1345|Retomar a leitura
+1346|Ensinamentos para ouvir
+1347|Áudio
+1348|Vídeo
+1349|Escrito
+1350|Abrir o link
+1351|Remover este ensinamento?
+1352|Anote os ensinamentos para ouvir ou ler.
+1353|Adicionar um ensinamento
+1354|Pregador (opcional)
+1355|Tipo
+1356|Link (opcional)
+1357|Escreva o título do ensinamento.
+1358|O link deve começar com https://
+1359|Notas de estudo bíblico
+1360|Nova nota
+1361|Passagem
+1362|Ex.: João #-#
+1363|O que aprendi
+1364|Escreva sua nota.
+1365|Nota
+1366|Apagar esta nota?
+1367|Suas notas de estudo aparecerão aqui.
+1368|1 pedido
+1369|# pedidos
+1370|Formação
+1371|Evangelizar
+1372|Outros espaços
+1373|#. Os outros espaços
+1374|Na página inicial, abaixo de «Relação com Deus» e «Finanças», outros cinco espaços esperam por você. São privados, como as finanças.
+1375|Diário de oração:
+1376|anote seus pedidos de oração, toque «Orei» cada vez que orar por um deles e depois «Respondido» quando Deus responder. Adicione também as pessoas por quem intercede.
+1377|Evangelização:
+1378|anote cada alma encontrada com uma data de acompanhamento. Faça avançar o caminho dela: encontrada, revisitada, veio ao culto, convertida.
+1379|Jejum e consagração:
+1380|escolha a duração e inicie o cronômetro do jejum, ou siga um programa de vários dias marcando cada dia cumprido.
+1381|Vida da assembleia:
+1382|adicione as reuniões da semana, marque «Estive lá» após cada reunião e anote os avisos. A presença do mês é calculada automaticamente.
+1383|Leitura e formação:
+1384|acompanhe seus livros página por página, os ensinamentos para ouvir e suas notas de estudo bíblico.
+1385|no mesmo dia

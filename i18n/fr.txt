@@ -544,7 +544,7 @@ Votre faiseur de disciple
 Votre faiseur de disciple et le dirigeant de l'assemblée voient ces informations.
 Votre faiseur de disciple et le dirigeant de votre assemblée voient vos comptes rendus, ouvrent vos PDF de la semaine et du mois, et peuvent prier pour vous au bon moment.
 Votre faiseur de disciple et votre dirigeant d'assemblée voient aussi vos comptes rendus dans l'application.
-Vous arrivez sur l'accueil, avec deux espaces : « Relation avec Dieu » et « Finances ». Le logo en haut à gauche ramène toujours à cet accueil.
+Vous arrivez sur l'accueil, avec vos espaces : « Relation avec Dieu », « Finances » et cinq autres (prière, évangélisation, jeûne, assemblée, formation). Le logo en haut à gauche ramène toujours à cet accueil.
 Vous pouvez remplacer un code à tout moment : l'ancien ne fonctionne plus.
 Vous recevrez le code à donner aux membres et vous verrez leurs comptes rendus.
 Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis les réglages des finances.
@@ -1207,3 +1207,179 @@ revenus à saisir
 # F · pas de budget
 # F sur # F · dépassé
 Rien de noté pour #.
+Carnet de prière
+Sujets · exaucements · intercession
+Sujets en cours
+Exaucés cette année
+Personnes portées
+Nouveau sujet de prière
+Sujet
+Ex. : la santé de maman
+Verset (facultatif)
+Ex. : Philippiens #
+Écrivez le sujet de prière.
+Depuis aujourd'hui
+Depuis 1 jour
+Depuis # jours
+prié 1 fois
+prié # fois
+Prié aujourd'hui
+J'ai prié
+Exaucé
+Marquer ce sujet comme exaucé ?
+Supprimer ce sujet de prière ?
+Aucun sujet en cours. Ajoutez-en un ci-dessus.
+Exaucements
+Exaucé le {x}
+après 1 jour
+après # jours
+Remettre en cours
+Les sujets exaucés s'afficheront ici. Rendez grâce !
+Personnes que je porte dans l'intercession
+Personne pour l'instant.
+Ajouter une personne
+Pour quoi prier (facultatif)
+Écrivez le nom de la personne.
+Retirer cette personne de la liste ?
+Âmes rencontrées · relances
+À relancer cette semaine
+Âmes converties
+Âmes suivies
+Âmes rencontrées
+ce mois-ci
+Objectif du mois
+Nouvelle âme rencontrée
+Téléphone (facultatif)
+Lieu (facultatif)
+Rencontrée le
+À relancer le
+En retard
+Demain
+Appeler
+Relancée
+Personne à relancer dans les # prochains jours.
+Le chemin des âmes
+Rencontrée
+Revisitée
+Venue au culte
+Convertie
+Rencontrée le {x}
+Étape
+Prochaine relance
+Supprimer cette personne de la liste ?
+Notez ici les personnes rencontrées pour suivre leur chemin.
+Jeûne et consécration
+Jeûne en cours · programmes
+Jeûne sec
+Jeûne avec de l'eau
+restant
+Commencé à #
+Fin prévue à #
+Fin prévue le {x} à #
+Déjà # de jeûne
+Terminer maintenant
+Terminer le jeûne maintenant ?
+Commencer un jeûne maintenant
+# h
+Type de jeûne
+Commencer
+Jeûnes ce mois-ci
+Heures de jeûne ce mois-ci
+Jeûnes notés
+Consécration
+Depuis le {x}
+# / # jours accomplis
+Arrêter et effacer ce programme ?
+Effacer le programme
+Commencer un programme de consécration
+Titre
+Ex. : # jours de consécration
+Nombre de jours
+Premier jour
+Derniers jeûnes
+Effacer ce jeûne ?
+Vos jeûnes terminés s'afficheront ici.
+Vie de l'assemblée
+Réunions · présence · annonces
+Prochaine réunion
+Ajoutez le programme de la semaine
+Présence ce mois-ci
+Réunions par semaine
+Annonces
+Programme de la semaine
+J'y étais
+Présent ?
+Retirer cette réunion du programme ?
+Ajoutez les réunions de votre assemblée (culte, prière, étude…).
+Ajouter une réunion
+Réunion
+Ex. : Culte du dimanche
+Heure
+Écrivez le nom de la réunion.
+Ma présence ce mois-ci
+Effacer cette annonce ?
+Aucune annonce notée.
+Noter une annonce
+Annonce
+Date (facultatif)
+Écrivez l'annonce.
+Lecture et formation
+Livres · enseignements · notes
+Livre en cours
+Page # sur #
+Page #
+Enseignements suivis
+Notes d'étude
+Mes livres
+Page atteinte
+sur #
+Terminé
+Retirer ce livre ?
+Aucun livre en cours.
+Ajouter un livre
+Auteur (facultatif)
+Nombre de pages
+Écrivez le titre du livre.
+1 livre lu
+# livres lus
+Reprendre la lecture
+Enseignements à écouter
+Audio
+Vidéo
+Écrit
+Ouvrir le lien
+Retirer cet enseignement ?
+Notez les enseignements à écouter ou à lire.
+Ajouter un enseignement
+Orateur (facultatif)
+Genre
+Lien (facultatif)
+Écrivez le titre de l'enseignement.
+Le lien doit commencer par https://
+Notes d'étude biblique
+Nouvelle note
+Passage
+Ex. : Jean #-#
+Ce que j'ai appris
+Écrivez votre note.
+Note
+Effacer cette note ?
+Vos notes d'étude s'afficheront ici.
+1 sujet
+# sujets
+Formation
+Évangéliser
+Autres espaces
+#. Les autres espaces
+Sur l'accueil, sous « Relation avec Dieu » et « Finances », cinq autres espaces vous attendent. Ils sont privés, comme les finances.
+Carnet de prière :
+notez vos sujets de prière, touchez « J'ai prié » chaque fois que vous priez pour l'un d'eux, puis « Exaucé » quand Dieu répond. Ajoutez aussi les personnes que vous portez dans l'intercession.
+Évangélisation :
+notez chaque âme rencontrée avec une date de relance. Faites avancer son chemin : rencontrée, revisitée, venue au culte, convertie.
+Jeûne et consécration :
+choisissez la durée et lancez le minuteur du jeûne, ou suivez un programme de plusieurs jours en cochant chaque jour accompli.
+Vie de l'assemblée :
+ajoutez les réunions de la semaine, cochez « J'y étais » après chaque réunion et notez les annonces. La présence du mois se calcule toute seule.
+Lecture et formation :
+suivez vos livres page par page, les enseignements à écouter et vos notes d'étude biblique.
+le jour même
