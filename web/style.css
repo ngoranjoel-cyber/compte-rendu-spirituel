@@ -2147,3 +2147,26 @@ body.espace-finance:not(#zz) .entete-langue{color:#F6E39A;border-color:rgba(212,
 body.espace-finance:not(#zz) .fin-aide-champ{color:#0E7A55!important;font-family:"Lora",serif!important;letter-spacing:0}
 .fin-remplir{grid-column:1/-1;justify-self:start;font-size:.85rem}
 body.espace-finance:not(#zz) .fin-remplir{color:#0E7A55!important;font-family:"Roboto Slab",serif;text-decoration:underline}
+/* Finances : diagrammes dans le style de la synthèse, couleurs mêlées */
+body.espace-finance:not(#zz) .sy-coin b{font-size:1rem;white-space:nowrap;color:#0F3326;font-family:"Roboto Slab",serif}
+body.espace-finance:not(#zz) .sy-coin span{color:#4C7A66}
+body.espace-finance:not(#zz) .sy-coin.hg .ic{color:#2FB866}
+body.espace-finance:not(#zz) .sy-coin.hd .ic{color:#E0A800}
+body.espace-finance:not(#zz) .sy-coin.bg .ic{color:#5A4FCF}
+body.espace-finance:not(#zz) .sy-coin.bd .ic{color:#F2546A}
+@media (max-width:420px){body.espace-finance:not(#zz) .sy-coin b{font-size:.82rem}}
+body.espace-finance:not(#zz) .sy-jauge{background:linear-gradient(180deg,#FFFFFF,#EEF7F2);border:1px solid #CFE6D9;box-shadow:0 6px 14px rgba(15,51,38,.08)}
+body.espace-finance:not(#zz) .sy-jauge b{color:#0F3326;font-family:"Roboto Slab",serif}
+body.espace-finance:not(#zz) .sy-jauge .titre{color:#0F3326}
+body.espace-finance:not(#zz) .sy-jauge small{color:#4C7A66}
+body.espace-finance:not(#zz) .sy-jauge .fond{stroke:#DCEBE3}
+body.espace-finance:not(#zz) .courbe .repere{stroke:#DCEBE3;stroke-dasharray:none}
+body.espace-finance:not(#zz) .courbe text{fill:#4C7A66}
+body.espace-finance:not(#zz) .courbe text.jour.on{fill:#0E7A55;font-weight:800}
+body.espace-finance:not(#zz) .sy-groupe span{color:#4C7A66}
+body.espace-finance:not(#zz) .sy-groupe.actif span{color:#0E7A55}
+body.espace-finance:not(#zz) .sy-groupe-barres i{border-radius:6px 6px 2px 2px;max-width:12px}
+body.espace-finance:not(#zz) .sy-groupe.actif .sy-groupe-barres{background:rgba(47,184,102,.08);border-radius:10px}
+body.espace-finance:not(#zz) .fin-groupes{height:180px}
+body.espace-finance:not(#zz) .fin-cat .fin-jauge{background:#E3F1E8!important;box-shadow:none!important;border:none!important;height:10px;border-radius:6px}
+body.espace-finance:not(#zz) .fin-cat .fin-jauge i{border-radius:6px}

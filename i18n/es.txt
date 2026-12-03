@@ -1194,3 +1194,16 @@
 1194|Ingresos, ofrenda a Dios y ahorro de {x} guardados.
 1195|introduce tu salario y tus otros ingresos del mes, luego, justo debajo, lo que diste a Dios (el objetivo de # % aparece al lado) y lo que ahorraste, luego «Guardar».
 1196|¿Ya llevas un archivo Excel de gastos? Impórtalo desde la página Presupuesto.
+1197|Reparto del año
+1198|Parte de las ofrendas
+1199|Meses seguidos
+1200|Evolución de ingresos y salidas
+1201|Gastos del día
+1202|Promedio por día
+1203|Cómo voy este mes
+1204|Presupuesto de gastos
+1205|ingresos por anotar
+1206|# F · sin objetivo
+1207|# F · sin presupuesto
+1208|# F de # F · superado
+1209|Nada anotado para #.

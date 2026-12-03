@@ -1194,3 +1194,16 @@
 1194|Income, gift to God and savings for {x} saved.
 1195|enter your salary and other income for the month, then, just below, what you gave to God (the # % goal is shown beside it) and what you saved, then “Save”.
 1196|Do you already keep an Excel file of expenses? Import it from the Budget page.
+1197|Breakdown of the year
+1198|Share of giving
+1199|Months tracked
+1200|Income and outflows over time
+1201|Spending of the day
+1202|Daily average
+1203|Where I stand this month
+1204|Spending budget
+1205|income to enter
+1206|# F · no goal
+1207|# F · no budget
+1208|# F of # F · exceeded
+1209|Nothing recorded for #.

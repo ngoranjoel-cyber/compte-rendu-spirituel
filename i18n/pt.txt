@@ -1194,3 +1194,16 @@
 1194|Rendas, oferta a Deus e poupança de {x} salvas.
 1195|digite seu salário e suas outras rendas do mês, depois, logo abaixo, o que você deu a Deus (a meta de # % aparece ao lado) e o que poupou, depois «Salvar».
 1196|Você já mantém um arquivo Excel de despesas? Importe-o na página Orçamento.
+1197|Distribuição do ano
+1198|Parte das ofertas
+1199|Meses acompanhados
+1200|Evolução das rendas e saídas
+1201|Despesas do dia
+1202|Média por dia
+1203|Como estou este mês
+1204|Orçamento de despesas
+1205|rendas a anotar
+1206|# F · sem meta
+1207|# F · sem orçamento
+1208|# F de # F · ultrapassado
+1209|Nada anotado para #.

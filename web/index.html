@@ -967,19 +967,27 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           </div>
           <div class="carte">
             <div class="panneau-titre" style="padding:0"><span class="pic petit orange"><svg class="ic"><use href="#i-target"/></svg></span><h2>Objectifs du mois</h2></div>
-            <div class="fin-objectifs" id="fObjectifs"></div>
+            <div class="sy-jauges fin-jauges" id="fObjectifs"></div>
           </div>
         </div>
         <div class="grille-2">
           <div class="carte">
             <div class="panneau-titre" style="padding:0"><span class="pic petit violet"><svg class="ic"><use href="#i-chart"/></svg></span><h2>Où va l'argent</h2><span class="aide">hors épargne et projets</span></div>
-            <div class="fin-repart"><div class="fin-donut" id="fDonut"></div><div class="fin-legende" id="fLegende"></div></div>
+            <div class="sy-zone">
+              <div class="sy-coin hg"><svg class="ic"><use href="#i-arrow-down"/></svg><b id="fcRevenus">0</b><span>Revenus</span></div>
+              <div class="sy-coin hd"><svg class="ic"><use href="#i-heart"/></svg><b id="fcDons">0</b><span>Dons à Dieu</span></div>
+              <div class="sy-anneau fin-donut" id="fDonut"></div>
+              <div class="sy-coin bg"><svg class="ic"><use href="#i-piggy"/></svg><b id="fcEpargne">0</b><span>Épargne et projets</span></div>
+              <div class="sy-coin bd"><svg class="ic"><use href="#i-receipt"/></svg><b id="fcNb">0</b><span>Dépenses notées</span></div>
+            </div>
+            <div class="sy-legende" id="fLegende"></div>
           </div>
           <div class="carte">
             <div class="panneau-titre" style="padding:0"><span class="pic petit bleu"><svg class="ic"><use href="#i-trend"/></svg></span><h2>Indicateurs</h2></div>
             <div class="fin-indic" id="fIndic"></div>
             <div class="panneau-titre" style="padding:0"><span class="pic petit rose"><svg class="ic"><use href="#i-calendar"/></svg></span><h2>Dépenses par jour</h2></div>
-            <div class="fin-jours" id="fJours"></div>
+            <div class="courbe" id="fJours"></div>
+            <div class="sy-cles"><span><i style="background:#F2546A"></i>Dépenses du jour</span><span><i style="background:#5A4FCF"></i>Moyenne par jour</span></div>
           </div>
         </div>
         <div class="carte">
@@ -1022,6 +1030,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
       <!-- ===== Finances : budgets et objectifs ===== -->
       <main class="vue fin" id="vueBudgets" hidden>
         <div class="fin-nav-mois"><button type="button" class="btn-rond" data-fin-mois="-1" aria-label="Mois précédent"><svg class="ic"><use href="#i-left"/></svg></button><b class="fin-mois-nom">…</b><button type="button" class="btn-rond" data-fin-mois="1" aria-label="Mois suivant"><svg class="ic"><use href="#i-right"/></svg></button></div>
+        <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit bleu"><svg class="ic"><use href="#i-target"/></svg></span><h2>Où j'en suis ce mois-ci</h2></div><div class="sy-jauges fin-jauges" id="bJauges"></div></div>
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit orange"><svg class="ic"><use href="#i-heart"/></svg></span><h2>Dons à Dieu</h2><span class="aide" id="bDonsAide"></span></div><div class="fin-budgets" id="bDons"></div><p class="fin-note" id="bDonsNote"></p></div>
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit violet"><svg class="ic"><use href="#i-piggy"/></svg></span><h2>Épargne et projets</h2></div><div class="fin-budgets" id="bEpargne"></div><p class="fin-note" id="bEpargneNote"></p></div>
         <div class="carte"><div class="panneau-titre" style="padding:0"><span class="pic petit rose"><svg class="ic"><use href="#i-receipt"/></svg></span><h2>Dépenses courantes</h2><span class="aide" id="bCourAide"></span></div><div class="fin-budgets" id="bCourantes"></div></div>
@@ -1034,8 +1043,26 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         <div class="fin-tuiles cinq" id="bTuiles"></div>
         <div class="carte">
           <div class="panneau-titre" style="padding:0"><span class="pic petit vert"><svg class="ic"><use href="#i-chart"/></svg></span><h2>Revenus et sorties par mois</h2></div>
-          <div class="fin-barres" id="bBarres"></div>
+          <div class="sy-groupes fin-groupes" id="bBarres"></div>
           <div class="sy-cles"><span><i style="background:#2FB866"></i>Revenus</span><span><i style="background:#F2546A"></i>Dépenses du mois</span><span><i style="background:#FFC21A"></i>Dons à Dieu</span><span><i style="background:#5A4FCF"></i>Épargne et projets</span></div>
+        </div>
+        <div class="grille-2">
+          <div class="carte">
+            <div class="panneau-titre" style="padding:0"><span class="pic petit violet"><svg class="ic"><use href="#i-clock"/></svg></span><h2>Répartition de l'année</h2></div>
+            <div class="sy-zone">
+              <div class="sy-coin hg"><svg class="ic"><use href="#i-arrow-down"/></svg><b id="bcRevenus">0</b><span>Revenus</span></div>
+              <div class="sy-coin hd"><svg class="ic"><use href="#i-heart"/></svg><b id="bcPct">0 %</b><span>Part des dons</span></div>
+              <div class="sy-anneau fin-donut" id="bDonut"></div>
+              <div class="sy-coin bg"><svg class="ic"><use href="#i-calendar"/></svg><b id="bcMois">0</b><span>Mois suivis</span></div>
+              <div class="sy-coin bd"><svg class="ic"><use href="#i-wallet"/></svg><b id="bcReste">0</b><span>Reste cumulé</span></div>
+            </div>
+            <div class="sy-legende" id="bLegende"></div>
+          </div>
+          <div class="carte">
+            <div class="panneau-titre" style="padding:0"><span class="pic petit bleu"><svg class="ic"><use href="#i-trend"/></svg></span><h2>Évolution des revenus et des sorties</h2></div>
+            <div class="courbe" id="bCourbe"></div>
+            <div class="sy-cles"><span><i style="background:#2FB866"></i>Revenus</span><span><i style="background:#F2546A"></i>Toutes les sorties</span><span><i style="background:#FFC21A"></i>Dons à Dieu</span></div>
+          </div>
         </div>
         <div class="carte">
           <div class="panneau-titre" style="padding:0"><span class="pic petit bleu"><svg class="ic"><use href="#i-grid"/></svg></span><h2>Bilan par mois</h2></div>

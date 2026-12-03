@@ -1194,3 +1194,16 @@ Don à Dieu du mois
 Revenus, don à Dieu et épargne de {x} enregistrés.
 saisissez votre salaire et vos autres revenus du mois, puis, juste en dessous, ce que vous avez donné à Dieu (l'objectif de # % s'affiche à côté) et ce que vous avez épargné, puis « Enregistrer ».
 Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis la page Budget.
+Répartition de l'année
+Part des dons
+Mois suivis
+Évolution des revenus et des sorties
+Dépenses du jour
+Moyenne par jour
+Où j'en suis ce mois-ci
+Budget dépenses
+revenus à saisir
+# F · pas d'objectif
+# F · pas de budget
+# F sur # F · dépassé
+Rien de noté pour #.

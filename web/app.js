@@ -1621,9 +1621,9 @@ function objectifFin(boite,titre,fait,cible,couleur,message,R){
 }
 function donutFin(boite,parts,centre,sous){
   var Rr=74,Cc=2*Math.PI*Rr,somme=parts.reduce(function(x,p){return x+p.v;},0),vis=parts.filter(function(p){return p.v>0;}),off=0;
-  var s='<svg viewBox="0 0 200 200" role="img" aria-label="Répartition des dépenses"><circle cx="100" cy="100" r="'+Rr+'" fill="none" stroke="#e4ecf9" stroke-width="20"/>';
+  var s='<svg viewBox="0 0 200 200" role="img" aria-label="Répartition des dépenses"><circle cx="100" cy="100" r="'+Rr+'" fill="none" stroke="#e4ecf9" stroke-width="18"/>';
   vis.forEach(function(p){var L=Cc*p.v/somme,g=vis.length>1?3:0;
-    s+='<circle cx="100" cy="100" r="'+Rr+'" fill="none" stroke="'+p.c+'" stroke-width="20" stroke-dasharray="'+Math.max(.5,L-g).toFixed(2)+' '+Cc.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 100 100)"/>';off+=L;});
+    s+='<circle cx="100" cy="100" r="'+Rr+'" fill="none" stroke="'+p.c+'" stroke-width="18" stroke-linecap="butt" stroke-dasharray="'+Math.max(.5,L-g).toFixed(2)+' '+Cc.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 100 100)"/>';off+=L;});
   s+='<text x="100" y="98" class="sy-total fin-dt">'+centre+'</text><text x="100" y="122" class="sy-sous">'+sous+'</text></svg>';
   boite.innerHTML=s;
 }
@@ -1638,6 +1638,31 @@ function ligneDepense(dp,R,avecActions){
     var x=el("button",{type:"button","class":"fin-mini rouge","data-supprimer":dp.id,"aria-label":"Supprimer « "+(dp.desc||"dépense")+" »"});x.appendChild(icone("trash"));l.appendChild(x);
   }
   return l;
+}
+/* Jauges en demi-cercle, comme la Régularité de la synthèse : dons, épargne, dépenses courantes. */
+function jaugeFin(titre,fait,cible,detail,couleur){
+  var d=jauge(titre,cible?fait/cible:0,detail,couleur);
+  d.querySelector("b").textContent=cible?Math.round(fait/cible*100)+" %":"–";
+  return d;
+}
+function jaugesFin(boite,r,R){
+  boite.textContent="";
+  var part=String(R.partDons).replace(".",",")+" %";
+  boite.appendChild(jaugeFin("Dons au Seigneur ("+part+")",r.dons,r.objectifDons,
+    r.objectifDons?argent(r.dons,true,R)+" sur "+argent(r.objectifDons,true,R)+(r.resteADonner?" · reste "+argent(r.resteADonner,true,R):" · atteint ✓"):"revenus à saisir","#FFC21A"));
+  boite.appendChild(jaugeFin("Épargne du mois",r.epargne,r.objectifEpargne,
+    r.objectifEpargne?argent(r.epargne,true,R)+" sur "+argent(r.objectifEpargne,true,R):argent(r.epargne,true,R)+" · pas d'objectif","#5A4FCF"));
+  var dc=r.courantes+r.nonClasse,dep=r.budgetCourantes&&dc>r.budgetCourantes;
+  boite.appendChild(jaugeFin("Budget dépenses",dc,r.budgetCourantes,
+    r.budgetCourantes?argent(dc,true,R)+" sur "+argent(r.budgetCourantes,true,R)+(dep?" · dépassé":""):argent(dc,true,R)+" · pas de budget",dep?"#E5484D":"#12A89A"));
+}
+/* Légende en pastilles, deux par ligne, comme la Répartition du temps. */
+function legendeFin(lg,parts,somme,vide){
+  lg.textContent="";
+  if(!parts.length){lg.appendChild(el("p",{"class":"fin-vide"},vide));return;}
+  var vus=parts.slice(0,7);
+  if(parts.length>7)vus.push({v:parts.slice(7).reduce(function(x,p){return x+p.v;},0),lib:"Autres catégories",c:"#D5DAEA"});
+  vus.forEach(function(p){var c=el("div",{"class":"sy-cle"}),i=el("i");i.style.background=p.c;c.appendChild(i);c.appendChild(el("span",{},p.lib));c.appendChild(el("b",{},Math.round(p.v/somme*100)+" %"));lg.appendChild(c);});
 }
 function afficherFinance(){
   var R=finReglages(),M=finMois(finM.a,finM.m),r=FIN.resume(R,M,finM.a,finM.m,auj);
@@ -1659,27 +1684,24 @@ function afficherFinance(){
     var md=montantAuto(M,"dons"),me=montantAuto(M,"epargne");$("fr-dons").value=md?FIN.formater(md,""):"";$("fr-epargne").value=me?FIN.formater(me,""):"";
   }
   majAidesRevenus();
-  var ob=$("fObjectifs");ob.textContent="";
-  objectifFin(ob,"Dons au Seigneur ("+String(R.partDons).replace(".",",")+" %)",r.dons,r.objectifDons,"#FFC21A",r.objectifDons?(r.resteADonner?"reste "+argent(r.resteADonner,true,R):"atteint ✓"):"",R);
-  objectifFin(ob,"Épargne du mois",r.epargne,r.objectifEpargne,"#5A4FCF",r.objectifEpargne?(r.resteAEpargner?"reste "+argent(r.resteAEpargner,true,R):"atteinte ✓"):"",R);
-  objectifFin(ob,"Dépenses courantes",r.courantes+r.nonClasse,r.budgetCourantes,"#F2546A",r.budgetCourantes?(r.courantes+r.nonClasse>r.budgetCourantes?"budget dépassé":"reste "+argent(r.budgetCourantes-r.courantes-r.nonClasse,true,R)):"",R);
+  jaugesFin($("fObjectifs"),r,R);
   var parts=r.lignes.filter(function(l){return l.type!=="epargne"&&l.type!=="projets"&&l.realise>0;}).map(function(l){return {v:l.realise,lib:l.nom,c:FIN.couleurCategorie(R,l.id)};});
   if(r.nonClasse)parts.push({v:r.nonClasse,lib:"Non classé",c:"#B9C0D8"});
   parts.sort(function(x,y){return y.v-x.v;});
   var somme=parts.reduce(function(x,p){return x+p.v;},0);
   donutFin($("fDonut"),parts,nombre(somme),R.devise);
-  var lg=$("fLegende");lg.textContent="";
-  if(!parts.length)lg.appendChild(el("p",{"class":"fin-vide"},"Aucune dépense ce mois-ci."));
-  parts.slice(0,7).forEach(function(p){var c=el("div",{"class":"sy-cle"}),i=el("i");i.style.background=p.c;c.appendChild(i);c.appendChild(el("span",{},p.lib));c.appendChild(el("b",{},Math.round(p.v/somme*100)+" %"));lg.appendChild(c);});
-  if(parts.length>7){var reste=parts.slice(7).reduce(function(x,p){return x+p.v;},0),c=el("div",{"class":"sy-cle"}),i=el("i");i.style.background="#D5DAEA";c.appendChild(i);c.appendChild(el("span",{},"Autres catégories"));c.appendChild(el("b",{},Math.round(reste/somme*100)+" %"));lg.appendChild(c);}
+  $("fcRevenus").textContent=argent(r.revenus,true,R);$("fcDons").textContent=argent(r.donsDieu,true,R);
+  $("fcEpargne").textContent=argent(r.epargne+r.projets,true,R);$("fcNb").textContent=String(r.nb);
+  legendeFin($("fLegende"),parts,somme,"Aucune dépense ce mois-ci.");
   var ind=$("fIndic");ind.textContent="";
   rangeeIndic(ind,"receipt","Dépense moyenne par jour",argent(r.moyenne,true,R));
   rangeeIndic(ind,"trend","Projection fin de mois",r.projection===null?"dès le 5e jour":argent(r.projection,true,R));
   rangeeIndic(ind,"flame","Jour le plus dépensier",r.jourMax?r.jourMax+" "+MOIS_C[finM.m-1]+" · "+argent(r.montantJourMax,true,R):"–");
   rangeeIndic(ind,"coins","Dépenses ÷ revenus",pct(r.ratio));
   rangeeIndic(ind,"check","Dépenses notées",String(r.nb));
-  var mx=Math.max.apply(null,r.parJour.slice(1).concat([1])),fj=$("fJours");fj.textContent="";
-  for(var j=1;j<=r.jours;j++){var b=el("div",{"class":"fin-jour"+(j===r.jourMax?" max":"")+(finM.a===auj.getFullYear()&&finM.m===auj.getMonth()+1&&j===auj.getDate()?" auj":""),title:j+" "+MOIS_C[finM.m-1]+" : "+argent(r.parJour[j],true,R)}),i2=el("i");i2.style.height=(r.parJour[j]/mx*100)+"%";b.appendChild(i2);b.appendChild(el("span",{},j===1||j%5===0?String(j):""));fj.appendChild(b);}
+  var vals=[],labs=[],cour=finM.a===auj.getFullYear()&&finM.m===auj.getMonth()+1;
+  for(var j=1;j<=r.jours;j++){vals.push(r.parJour[j]||0);labs.push(String(j));}
+  graphe($("fJours"),[{valeurs:vals,couleur:"#F2546A"},{valeurs:vals.map(function(){return r.moyenne||0;}),couleur:"#5A4FCF"}],labs,cour?auj.getDate()-1:-1,true);
   var dl=$("fDernieres");dl.textContent="";
   var tri=M.depenses.slice().sort(function(x,y){return y.jour-x.jour;}).slice(0,5);
   if(!tri.length)dl.appendChild(el("p",{"class":"fin-vide"},"Aucune dépense notée. Touchez « + Dépense » pour commencer."));
@@ -1808,6 +1830,7 @@ function afficherBudgets(){
   var R=finReglages(),r=resumeFin();
   titres("Suivi des budgets",nomMoisFin());
   Array.prototype.forEach.call(document.querySelectorAll(".fin-mois-nom"),function(b){b.textContent=nomMoisFin();});
+  jaugesFin($("bJauges"),r,R);
   var bd=$("bDons"),be=$("bEpargne"),bc=$("bCourantes");bd.textContent="";be.textContent="";bc.textContent="";
   r.lignes.filter(function(l){return l.type==="dons";}).concat(r.lignes.filter(function(l){return l.type==="offrandes";})).forEach(function(l){rangeeBudget(bd,l,R);});
   r.lignes.filter(function(l){return l.type==="epargne";}).concat(r.lignes.filter(function(l){return l.type==="projets";})).forEach(function(l){rangeeBudget(be,l,R);});
@@ -1830,14 +1853,21 @@ function afficherBilan(){
   tuileBilan(tu,"jaune","heart","Dons à Dieu",argent(T.donsDieu,true,R),pct(T.pctDons)+" de la base");
   tuileBilan(tu,"indigo","piggy","Épargne",argent(T.epargne,true,R),T.objectifEpargne?"objectif "+argent(T.objectifEpargne,true,R):"");
   tuileBilan(tu,T.reste<0?"corail":"turquoise","wallet","Reste cumulé",argent(T.reste,true,R),"projets : "+argent(T.projets,true,R));
-  var mx=1;b.mois.forEach(function(m){mx=Math.max(mx,m.revenus,m.depenses+m.donsDieu+m.epargne+m.projets);});
-  var bb=$("bBarres");bb.textContent="";
-  b.mois.forEach(function(m){
-    var c=el("div",{"class":"fin-mbar"+(finAn===auj.getFullYear()&&m.mois===auj.getMonth()+1?" actif":""),title:m.nom+" : revenus "+argent(m.revenus,true,R)+", sorties "+argent(m.totalSorties,true,R)}),g=el("div",{"class":"fin-mbar-g"});
-    var rv=el("i",{"class":"rev"});rv.style.height=(m.revenus/mx*100)+"%";g.appendChild(rv);
-    var pile=el("div",{"class":"pile"});[["dep",m.depenses],["don",m.donsDieu],["epa",m.epargne+m.projets]].forEach(function(x){var i=el("i",{"class":x[0]});i.style.height=(x[1]/mx*100)+"%";pile.appendChild(i);});
-    g.appendChild(pile);c.appendChild(g);c.appendChild(el("span",{},MOIS_C[m.mois-1].replace(".","")));bb.appendChild(c);
+  var mx=1;b.mois.forEach(function(m){mx=Math.max(mx,m.revenus,m.depenses,m.donsDieu,m.epargne+m.projets);});
+  var actifM=finAn===auj.getFullYear()?auj.getMonth():-1,bb=$("bBarres");bb.textContent="";
+  b.mois.forEach(function(m,i){
+    var c=el("div",{"class":"sy-groupe"+(i===actifM?" actif":""),title:m.nom+" : revenus "+argent(m.revenus,true,R)+", sorties "+argent(m.totalSorties,true,R)}),g=el("div",{"class":"sy-groupe-barres"});
+    [[m.revenus,"#2FB866"],[m.depenses,"#F2546A"],[m.donsDieu,"#FFC21A"],[m.epargne+m.projets,"#5A4FCF"]].forEach(function(x){var t=el("i");t.style.height=(x[0]/mx*100)+"%";t.style.background=x[1];g.appendChild(t);});
+    c.appendChild(g);c.appendChild(el("span",{},MOIS_C[m.mois-1].replace(".","")));bb.appendChild(c);
   });
+  graphe($("bCourbe"),[{valeurs:b.mois.map(function(m){return m.revenus;}),couleur:"#2FB866"},{valeurs:b.mois.map(function(m){return m.totalSorties;}),couleur:"#F2546A"},{valeurs:b.mois.map(function(m){return m.donsDieu;}),couleur:"#FFC21A"}],
+    b.mois.map(function(m){return MOIS_C[m.mois-1].replace(".","");}),actifM,true);
+  var pa=[{v:T.depenses,lib:"Dépenses",c:"#F2546A"},{v:T.donsDieu,lib:"Dons à Dieu",c:"#FFC21A"},{v:T.epargne,lib:"Épargne",c:"#5A4FCF"},{v:T.projets,lib:"Projets",c:"#12A89A"},{v:Math.max(0,T.reste),lib:"Reste",c:"#9BD3F5"}].filter(function(p){return p.v>0;});
+  var sa=pa.reduce(function(x,p){return x+p.v;},0);
+  donutFin($("bDonut"),pa,nombre(sa),R.devise);
+  $("bcRevenus").textContent=argent(T.revenus,true,R);$("bcPct").textContent=pct(T.pctDons);
+  $("bcMois").textContent=String(b.mois.filter(function(m){return m.rempli;}).length);$("bcReste").textContent=argent(T.reste,true,R);
+  legendeFin($("bLegende"),pa,sa,"Rien de noté pour "+finAn+".");
   var t=$("bTable");t.textContent="";
   var th=el("tr");["Mois","Revenus","Dépenses","Dons à Dieu","% dons","Épargne","Projets","Reste"].forEach(function(x){th.appendChild(el("th",{},x));});var thead=el("thead");thead.appendChild(th);t.appendChild(thead);
   var tb=el("tbody");
