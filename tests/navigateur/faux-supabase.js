@@ -142,7 +142,7 @@ async function traiter(meth, url, corps, entetes) {
     else sql = "select to_json(" + m[1] + "(" + args + "))";
   } else {
     const table = chemin.slice(9);
-    if (!["profils", "entrees", "assemblees", "finances"].includes(table)) return [404, { message: "table" }];
+    if (!["profils", "entrees", "assemblees", "finances", "espaces"].includes(table)) return [404, { message: "table" }];
     const sel = colonnes(p.get("select"));
     if (meth === "GET") {
       sql = "select coalesce(json_agg(t), '[]') from (select " + sel + " from " + table + filtres(p) + ordre(p.get("order")) + (p.get("limit") ? " limit " + Number(p.get("limit")) : "") + (p.get("offset") ? " offset " + Number(p.get("offset")) : "") + ") t";

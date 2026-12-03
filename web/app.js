@@ -1586,6 +1586,7 @@ function afficherChoix(){
   var R=finReglages(),r=FIN.resume(R,finMois(auj.getFullYear(),auj.getMonth()+1),auj.getFullYear(),auj.getMonth()+1,auj);
   chiffres($("chReste"),r.revenus?argent(r.reste,true,R):"À saisir","compteur");
   chiffres($("chDepenses"),argent(r.depensesMois,true,R),"compteur");
+  var rs=ESP.resume();[["cpPriere","priere"],["cpEvangelisation","evangelisation"],["cpJeune","jeune"],["cpAssemblee","assemblee"],["cpFormation","formation"]].forEach(function(x){$(x[0]).textContent=rs[x[1]]||"";});
   clearInterval(minuterieVerset);minuterieVerset=setInterval(function(){if(vueActuelle==="choix")tournerVerset();},9000);
   ajusterChoix();setTimeout(ajusterChoix,350);
 }
@@ -1980,7 +1981,10 @@ function brancherFinances(){
   $("fichierExcel").addEventListener("change",function(){importerExcel(this);});
 }
 
-var VUES={guide:"vueGuide",bible:"vueBible",choix:"vueChoix",finance:"vueFinance",depenses:"vueDepenses",budgets:"vueBudgets",bilan:"vueBilan",finreglages:"vueFinReglages",synthese:"vueSynthese",jour:"vueJour",semaine:"vueSemaine",mois:"vueMois",profil:"vueProfil",suivi:"vueSuivi",
+var VUES_PLUS={priere:1,evangelisation:1,jeune:1,assemblee:1,formation:1};
+var ESP=self.Espaces.creer({$:$,icone:icone,confirmer:confirmer,lire:lire,ecrire:ecrire,titres:titres,MOIS_C:MOIS_C,JOURS_L:JOURS_L,
+  nomAssemblee:function(){return (profil||{}).assemblee||"";},vueActuelle:function(){return vueActuelle;}});
+var VUES={priere:"vuePriere",evangelisation:"vueEvangelisation",jeune:"vueJeune",assemblee:"vueAssemblee",formation:"vueFormation",guide:"vueGuide",bible:"vueBible",choix:"vueChoix",finance:"vueFinance",depenses:"vueDepenses",budgets:"vueBudgets",bilan:"vueBilan",finreglages:"vueFinReglages",synthese:"vueSynthese",jour:"vueJour",semaine:"vueSemaine",mois:"vueMois",profil:"vueProfil",suivi:"vueSuivi",
   connexion:"vueConnexion",mdp:"vueMdp",chargement:"vueChargement",accueil:"vueAccueil",bienvenue:"vueBienvenue"};
 var AUTH={connexion:1,mdp:1,chargement:1,accueil:1,bienvenue:1,inscription:1};
 var vueActuelle="";
@@ -2015,6 +2019,7 @@ function route(){
   document.body.setAttribute("data-vue",h);
   document.body.classList.toggle("espace-finance",!!VUES_FIN[h]);
   document.body.classList.toggle("espace-choix",h==="choix");
+  document.body.classList.toggle("espace-plus",!!VUES_PLUS[h]);
   document.body.classList.toggle("hors-session",h==="guide"&&etape==="connexion");
   Object.keys(VUES).forEach(function(k){$(VUES[k]).hidden=k!==h;});
   Array.prototype.forEach.call(document.querySelectorAll("[data-aller]"),function(b){
@@ -2044,6 +2049,7 @@ function rafraichirVue(){
   else if(h==="budgets")afficherBudgets();
   else if(h==="bilan")afficherBilan();
   else if(h==="finreglages")afficherFinReglages();
+  else if(VUES_PLUS[h])ESP.afficher(h);
 }
 
 /* ---------- Branchements ---------- */

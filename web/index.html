@@ -144,6 +144,13 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
       <button type="button" data-aller="bilan"><span class="pic petit bleu"><svg class="ic"><use href="#i-chart"/></svg></span>Bilan de l'année</button>
       <button type="button" data-aller="finreglages"><span class="pic petit violet"><svg class="ic"><use href="#i-coins"/></svg></span>Budget</button>
     </nav>
+    <nav class="nav-plus" aria-label="Autres espaces">
+      <button type="button" data-aller="priere"><span class="pic petit rose"><svg class="ic"><use href="#i-heart"/></svg></span>Carnet de prière</button>
+      <button type="button" data-aller="evangelisation"><span class="pic petit vert"><svg class="ic"><use href="#i-megaphone"/></svg></span>Évangélisation</button>
+      <button type="button" data-aller="jeune"><span class="pic petit orange"><svg class="ic"><use href="#i-flame"/></svg></span>Jeûne et consécration</button>
+      <button type="button" data-aller="assemblee"><span class="pic petit bleu"><svg class="ic"><use href="#i-users"/></svg></span>Vie de l'assemblée</button>
+      <button type="button" data-aller="formation"><span class="pic petit violet"><svg class="ic"><use href="#i-book"/></svg></span>Lecture et formation</button>
+    </nav>
     <nav class="nav-dieu">
       <button type="button" data-aller="jour"><span class="pic petit vert"><svg class="ic"><use href="#i-sun"/></svg></span>Ma journée</button>
       <button type="button" data-aller="semaine"><span class="pic petit bleu"><svg class="ic"><use href="#i-week"/></svg></span>Ma semaine</button>
@@ -787,7 +794,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <li>Touchez « Commencer mon carnet », puis remplissez nom, prénoms, contact, ville, e-mail et un mot de passe (4 caractères au moins). Vous pouvez aussi utiliser « S'inscrire avec Google ».</li>
             <li>Saisissez le code de 8 caractères donné par votre dirigeant d'assemblée, puis touchez « Rejoindre ».</li>
             <li>Choisissez votre faiseur de disciple dans la liste des membres. S'il est dans une autre assemblée, saisissez son code de faiseur.</li>
-            <li>Vous arrivez sur l'accueil, avec deux espaces : « Relation avec Dieu » et « Finances ». Le logo en haut à gauche ramène toujours à cet accueil.</li>
+            <li>Vous arrivez sur l'accueil, avec vos espaces : « Relation avec Dieu », « Finances » et cinq autres (prière, évangélisation, jeûne, assemblée, formation). Le logo en haut à gauche ramène toujours à cet accueil.</li>
           </ol>
         </details>
         <details class="guide-sec" id="g-journee">
@@ -838,8 +845,19 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <li>Vous tenez déjà un fichier Excel de dépenses ? Importez-le depuis la page Budget.</li>
           </ol>
         </details>
+        <details class="guide-sec" id="g-espaces">
+          <summary><span class="pic rose"><svg class="ic"><use href="#i-heart"/></svg></span>8. Les autres espaces</summary>
+          <ol>
+            <li>Sur l'accueil, sous « Relation avec Dieu » et « Finances », cinq autres espaces vous attendent. Ils sont privés, comme les finances.</li>
+            <li><b>Carnet de prière :</b> notez vos sujets de prière, touchez « J'ai prié » chaque fois que vous priez pour l'un d'eux, puis « Exaucé » quand Dieu répond. Ajoutez aussi les personnes que vous portez dans l'intercession.</li>
+            <li><b>Évangélisation :</b> notez chaque âme rencontrée avec une date de relance. Faites avancer son chemin : rencontrée, revisitée, venue au culte, convertie.</li>
+            <li><b>Jeûne et consécration :</b> choisissez la durée et lancez le minuteur du jeûne, ou suivez un programme de plusieurs jours en cochant chaque jour accompli.</li>
+            <li><b>Vie de l'assemblée :</b> ajoutez les réunions de la semaine, cochez « J'y étais » après chaque réunion et notez les annonces. La présence du mois se calcule toute seule.</li>
+            <li><b>Lecture et formation :</b> suivez vos livres page par page, les enseignements à écouter et vos notes d'étude biblique.</li>
+          </ol>
+        </details>
         <details class="guide-sec" id="g-faiseur">
-          <summary><span class="pic orange"><svg class="ic"><use href="#i-users"/></svg></span>8. Pour les faiseurs de disciples et les dirigeants</summary>
+          <summary><span class="pic orange"><svg class="ic"><use href="#i-users"/></svg></span>9. Pour les faiseurs de disciples et les dirigeants</summary>
           <ol>
             <li><b>Faiseur de disciple :</b> l'onglet « Mes disciples » montre le score de chaque disciple, ses totaux, sa lecture de la Bible et son compte rendu en PDF, par semaine ou par mois (les flèches ‹ › remontent aux périodes passées). Dans « Objectifs », vous pouvez fixer ses objectifs avec lui.</li>
             <li>Dans « Mon profil », donnez votre code de faiseur aux personnes que vous accompagnez, même si elles sont dans une autre assemblée.</li>
@@ -848,7 +866,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           </ol>
         </details>
         <details class="guide-sec" id="g-questions">
-          <summary><span class="pic ardoise"><svg class="ic"><use href="#i-key"/></svg></span>9. Questions fréquentes</summary>
+          <summary><span class="pic ardoise"><svg class="ic"><use href="#i-key"/></svg></span>10. Questions fréquentes</summary>
           <dl>
             <dt>J'ai oublié mon mot de passe.</dt><dd>Sur la page de connexion, touchez « Mot de passe oublié ? » : un lien arrive par e-mail.</dd>
             <dt>Je n'ai pas internet.</dt><dd>Continuez à remplir : tout est gardé sur le téléphone et envoyé dès que la connexion revient.</dd>
@@ -899,6 +917,13 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             </div>
           </article>
         </div>
+        <nav class="choix-plus" aria-label="Autres espaces">
+          <button type="button" class="cp priere" data-aller="priere"><span class="cp-ic"><svg class="ic"><use href="#i-heart"/></svg></span><b>Prière</b><small id="cpPriere"></small></button>
+          <button type="button" class="cp evangelisation" data-aller="evangelisation"><span class="cp-ic"><svg class="ic"><use href="#i-megaphone"/></svg></span><b>Évangélisation</b><small id="cpEvangelisation"></small></button>
+          <button type="button" class="cp jeune" data-aller="jeune"><span class="cp-ic"><svg class="ic"><use href="#i-flame"/></svg></span><b>Jeûne</b><small id="cpJeune"></small></button>
+          <button type="button" class="cp assemblee" data-aller="assemblee"><span class="cp-ic"><svg class="ic"><use href="#i-users"/></svg></span><b>Assemblée</b><small id="cpAssemblee"></small></button>
+          <button type="button" class="cp formation" data-aller="formation"><span class="cp-ic"><svg class="ic"><use href="#i-book"/></svg></span><b>Formation</b><small id="cpFormation"></small></button>
+        </nav>
         <div class="sp-parchemin choix-verset">
           <p class="sp-verset-cite" id="chVerset">« Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus. »</p>
           <p class="sp-verset-ref"><svg class="ic"><use href="#i-book-open"/></svg><b id="chVersetRef">Matthieu 6.33</b></p>
@@ -933,6 +958,13 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         </div>
         </div>
       </main>
+
+      <!-- ===== Autres espaces (contenu construit par espaces.js) ===== -->
+      <main class="vue ep ep-priere" id="vuePriere" hidden><div id="ep-priere"></div></main>
+      <main class="vue ep ep-evangelisation" id="vueEvangelisation" hidden><div id="ep-evangelisation"></div></main>
+      <main class="vue ep ep-jeune" id="vueJeune" hidden><div id="ep-jeune"></div></main>
+      <main class="vue ep ep-assemblee" id="vueAssemblee" hidden><div id="ep-assemblee"></div></main>
+      <main class="vue ep ep-formation" id="vueFormation" hidden><div id="ep-formation"></div></main>
 
       <main class="vue fin" id="vueFinance" hidden>
         <div class="fin-nav-mois"><button type="button" class="btn-rond" data-fin-mois="-1" aria-label="Mois précédent"><svg class="ic"><use href="#i-left"/></svg></button><b class="fin-mois-nom">…</b><button type="button" class="btn-rond" data-fin-mois="1" aria-label="Mois suivant"><svg class="ic"><use href="#i-right"/></svg></button></div>
@@ -1125,6 +1157,13 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
     <button type="button" data-aller="bilan"><span class="rond-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Bilan</button>
     <button type="button" data-aller="finreglages"><span class="rond-ic"><svg class="ic"><use href="#i-coins"/></svg></span>Budget</button>
   </nav>
+  <nav class="onglets-bas nav-plus" aria-label="Autres espaces">
+    <button type="button" data-aller="priere"><span class="rond-ic"><svg class="ic"><use href="#i-heart"/></svg></span>Prière</button>
+    <button type="button" data-aller="evangelisation"><span class="rond-ic"><svg class="ic"><use href="#i-megaphone"/></svg></span>Évangéliser</button>
+    <button type="button" data-aller="jeune"><span class="rond-ic"><svg class="ic"><use href="#i-flame"/></svg></span>Jeûne</button>
+    <button type="button" data-aller="assemblee"><span class="rond-ic"><svg class="ic"><use href="#i-users"/></svg></span>Assemblée</button>
+    <button type="button" data-aller="formation"><span class="rond-ic"><svg class="ic"><use href="#i-book"/></svg></span>Formation</button>
+  </nav>
   <nav class="onglets-bas nav-dieu" aria-label="Navigation">
     <button type="button" data-aller="jour"><span class="rond-ic"><svg class="ic"><use href="#i-sun"/></svg></span>Journée</button>
     <button type="button" data-aller="semaine"><span class="rond-ic"><svg class="ic"><use href="#i-week"/></svg></span>Semaine</button>
@@ -1193,6 +1232,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
 <script src="tableur.js"></script>
 <script src="rapport-finance.js"></script>
 <script src="bible.js"></script>
+<script src="espaces.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

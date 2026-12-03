@@ -25,7 +25,8 @@ Une fois installé, le site s'ouvre en plein écran comme une application, avec 
 
 ## Fonctions
 
-- **Accueil à deux espaces** : après la connexion, on choisit **Relation avec Dieu** (le carnet de compte rendu) ou **Finances**. Le logo en haut à gauche ramène à cet accueil.
+- **Accueil des espaces** : après la connexion, on choisit **Relation avec Dieu** (le carnet de compte rendu), **Finances**, ou l'un des cinq autres espaces. Le logo en haut à gauche ramène à cet accueil.
+- **Autres espaces** (privés) : **Carnet de prière** (sujets, « J'ai prié », exaucements, intercession), **Évangélisation** (âmes rencontrées, relances, chemin jusqu'à la conversion), **Jeûne et consécration** (minuteur, programmes de plusieurs jours), **Vie de l'assemblée** (réunions de la semaine, présence du mois, annonces), **Lecture et formation** (livres, enseignements, notes d'étude). Code : `web/espaces.js`.
 - **Finances** (privées : visibles par la personne seule) : reprend le fichier « Dépenses journalières ».
   - *Tableau* : reste du mois, revenus, dépenses du mois (hors dons au Seigneur, épargne et projets), dons à Dieu et leur pourcentage, épargne, projets, objectifs, répartition par catégorie, moyenne par jour, projection de fin de mois, jour le plus dépensier.
   - *Dépenses* : ajout rapide (montant, description, catégorie, jour, paiement), modification, suppression, filtre par catégorie.
@@ -95,6 +96,8 @@ Les noms des menus de Supabase peuvent légèrement changer ; les réglages rest
 **Mise à jour de la base (novembre 2026)** : lancez une fois `supabase/maj-faiseur-rubriques.sql` dans *SQL Editor* (rubriques et objectifs personnels, photo de profil, faiseur de disciple d'une autre assemblée choisi avec son code). Il remplace `maj-photo-profil.sql`.
 
 **Mise à jour Finances** : lancez ensuite une fois `supabase/maj-finances.sql` (table privée des finances). Tant qu'il n'est pas lancé, les finances restent enregistrées sur l'appareil et partent dès que la table existe.
+
+**Mise à jour Espaces (décembre 2026)** : lancez une fois `supabase/maj-espaces.sql` (table privée des espaces : carnet de prière, évangélisation, jeûne, vie de l'assemblée, lecture et formation). Tant qu'il n'est pas lancé, ces espaces restent enregistrés sur l'appareil et partent dès que la table existe.
 
 **Mise à jour Objectifs (décembre 2026)** : lancez une fois `supabase/maj-objectifs-faiseur.sql`. Il permet au faiseur de disciple (ou au dirigeant de l'assemblée) de fixer les objectifs d'un disciple depuis « Mes disciples ». Le reste (périodes passées, vue Mois, lecture de la Bible en un an) marche sans ce fichier.
 

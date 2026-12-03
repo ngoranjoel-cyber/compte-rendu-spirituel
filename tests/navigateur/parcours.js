@@ -193,6 +193,58 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   await D.p.click('#choixDieu');await D.p.waitForTimeout(300);
   await D.p.click('.onglets-bas [data-aller="jour"]');await D.p.waitForTimeout(400);
 
+  // 3 ter. Les autres espaces de D
+  await D.p.click('.entete .logo-accueil');await D.p.waitForTimeout(400);
+  console.log('accueil, autres espaces :', await D.p.$$eval('.choix-plus .cp b',n=>n.map(x=>x.textContent).join(',')));
+  await D.p.screenshot({path:IMAGES+'/16b-accueil-espaces.png'});
+  await D.p.click('.cp.priere');await D.p.waitForTimeout(400);
+  const ep=(n,sel)=>'#ep-'+n+' '+sel;
+  await D.p.fill(ep('priere','input[name=titre]'),'Admission au Master');await D.p.fill(ep('priere','input[name=verset]'),'Matthieu 7.7');
+  await D.p.click(ep('priere','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('priere','.ep-ajout summary'));await D.p.fill(ep('priere','.ep-ajout input[name=titre]'),'Les âmes de mon quartier');await D.p.click(ep('priere','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('priere','button:has-text("J\'ai prié")'));await D.p.waitForTimeout(300);
+  console.log('prière :', (await texte(D.p,'#ep-priere .ep-stats')).replace(/\s+/g,' '), '|', await D.p.$$eval('#ep-priere .ep-ligne small',n=>n.map(x=>x.textContent).join(' / ')));
+  await D.p.click(ep('priere','.ep-carte .ep-ajout summary'));await D.p.fill(ep('priere','.ep-carte .ep-ajout input[name=nom]'),'Maman');await D.p.fill(ep('priere','.ep-carte .ep-ajout input[name=motif]'),'Santé');await D.p.click(ep('priere','.ep-carte .ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.evaluate(()=>scrollTo(0,0));await D.p.screenshot({path:IMAGES+'/17a-priere.png',fullPage:true});
+  await D.p.click(ep('priere','.ep-ligne:has-text("Les âmes") button:has-text("Exaucé")'));await D.p.waitForTimeout(300);
+  console.log('dialogue exaucé :', await texte(D.p,'#dialogueTitre'));await D.p.click('#dialogueOui');await D.p.waitForTimeout(400);
+  console.log('après exaucement :', (await texte(D.p,'#ep-priere .ep-stats')).replace(/\s+/g,' '), '| barre :', await D.p.isVisible('.onglets-bas.nav-plus'), await D.p.isVisible('.onglets-bas.nav-dieu'));
+  await D.p.click('.onglets-bas [data-aller="evangelisation"]');await D.p.waitForTimeout(400);
+  await D.p.fill(ep('evangelisation','input[name=nom]'),'Yao Serge');await D.p.fill(ep('evangelisation','input[name=tel]'),'07 11 22 33 44');await D.p.fill(ep('evangelisation','input[name=lieu]'),'Marché de Koumassi');
+  await D.p.click(ep('evangelisation','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('evangelisation','.ep-etape:has-text("Venue au culte")'));await D.p.waitForTimeout(300);
+  console.log('évangélisation :', (await texte(D.p,'#ep-evangelisation .ep-anneau')).replace(/\s+/g,' '), '|', (await texte(D.p,'#ep-evangelisation .ep-etapes-resume')).replace(/\s+/g,' '), '| à relancer', await D.p.$$eval('#ep-evangelisation .ep-carte:first-of-type .ep-ligne',n=>n.length));
+  await D.p.evaluate(()=>scrollTo(0,0));await D.p.screenshot({path:IMAGES+'/17b-evangelisation.png',fullPage:true});
+  await D.p.click('.onglets-bas [data-aller="jeune"]');await D.p.waitForTimeout(400);
+  await D.p.click(ep('jeune','.ep-choix button:has-text("24 h")'));await D.p.click(ep('jeune','button:has-text("Commencer")'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('jeune','.ep-ajout summary'));await D.p.fill(ep('jeune','input[name=titre]'),'21 jours de consécration');await D.p.click(ep('jeune','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('jeune','.ep-jour.auj'));await D.p.waitForTimeout(300);
+  console.log('jeûne :', (await texte(D.p,'#ep-jeune .ep-anneau')).replace(/\s+/g,' '), '|', await texte(D.p,'#ep-jeune .ep-prog-tete small'), '| jours désactivés', await D.p.$$eval('#ep-jeune .ep-jour:disabled',n=>n.length));
+  await D.p.evaluate(()=>scrollTo(0,0));await D.p.screenshot({path:IMAGES+'/17c-jeune.png',fullPage:true});
+  await D.p.click('.onglets-bas [data-aller="assemblee"]');await D.p.waitForTimeout(400);
+  await D.p.fill(ep('assemblee','input[name=titre]'),'Culte');await D.p.selectOption(ep('assemblee','select[name=jour]'),String(new Date().getDay()));await D.p.fill(ep('assemblee','input[name=heure]'),'00:00');await D.p.fill(ep('assemblee','input[name=lieu]'),'Salle principale');
+  await D.p.click(ep('assemblee','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('assemblee','.ep-carte .ep-ajout summary'));await D.p.fill(ep('assemblee','.ep-carte .ep-ajout input[name=titre]'),'Étude biblique');await D.p.selectOption(ep('assemblee','.ep-carte .ep-ajout select[name=jour]'),'3');await D.p.fill(ep('assemblee','.ep-carte .ep-ajout input[name=heure]'),'18:30');await D.p.click(ep('assemblee','.ep-carte .ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('assemblee','.ep-ligne:has-text("Culte") button:has-text("Présent")'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('assemblee','.ep-carte:has-text("Annonces") .ep-ajout summary'));await D.p.fill(ep('assemblee','input[name=texte]'),'Retraite de l\'assemblée le mois prochain');await D.p.click(ep('assemblee','.ep-carte:has-text("Annonces") .ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  console.log('assemblée :', (await texte(D.p,'#ep-assemblee .ep-prochaine')).replace(/\s+/g,' '), '|', (await texte(D.p,'#ep-assemblee .ep-stats')).replace(/\s+/g,' '));
+  await D.p.evaluate(()=>scrollTo(0,0));await D.p.screenshot({path:IMAGES+'/17d-assemblee.png',fullPage:true});
+  await D.p.click('.onglets-bas [data-aller="formation"]');await D.p.waitForTimeout(400);
+  await D.p.fill(ep('formation','input[name=titre]'),'La vie de prière');await D.p.fill(ep('formation','input[name=pages]'),'200');await D.p.click(ep('formation','.ep-ajout button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.fill(ep('formation','.ep-page input'),'50');await D.p.press(ep('formation','.ep-page input'),'Tab');await D.p.waitForTimeout(300);
+  await D.p.click(ep('formation','.ep-carte:has-text("Enseignements") .ep-ajout summary'));await D.p.fill(ep('formation','.ep-carte:has-text("Enseignements") input[name=titre]'),'La foi qui agit');await D.p.fill(ep('formation','input[name=lien]'),'javascript:alert(1)');await D.p.click(ep('formation','.ep-carte:has-text("Enseignements") button[type=submit]'));await D.p.waitForTimeout(200);
+  console.log('lien refusé :', await texte(D.p,'#ep-formation .ep-carte:has-text("Enseignements") .ep-msg'));
+  await D.p.fill(ep('formation','input[name=lien]'),'https://exemple.org/enseignement');await D.p.click(ep('formation','.ep-carte:has-text("Enseignements") button[type=submit]'));await D.p.waitForTimeout(300);
+  await D.p.click(ep('formation','.ep-carte:has-text("Notes") .ep-ajout summary'));await D.p.fill(ep('formation','input[name=ref]'),'Jean 15.1-8');await D.p.fill(ep('formation','textarea[name=texte]'),'Demeurer en Christ pour porter du fruit.');await D.p.click(ep('formation','.ep-carte:has-text("Notes") button[type=submit]'));await D.p.waitForTimeout(300);
+  console.log('formation :', (await texte(D.p,'#ep-formation .ep-livre-hero')).replace(/\s+/g,' '), '|', (await texte(D.p,'#ep-formation .ep-stats')).replace(/\s+/g,' '));
+  await D.p.evaluate(()=>scrollTo(0,0));await D.p.screenshot({path:IMAGES+'/17e-formation.png',fullPage:true});
+  await D.p.waitForTimeout(3500);
+  console.log('synchro espaces :', await texte(D.p,'#etatSynchro'));
+  await D.p.click('.entete .logo-accueil');await D.p.waitForTimeout(400);
+  console.log('accueil, chiffres :', await D.p.$$eval('.choix-plus .cp small',n=>n.map(x=>x.textContent).join(' | ')));
+  await D.p.screenshot({path:IMAGES+'/16c-accueil-chiffres.png'});
+  await D.p.click('#choixDieu');await D.p.waitForTimeout(300);
+
   // 4. F voit son disciple
   await F.p.reload();await F.p.waitForTimeout(2000);
   if(await F.p.isVisible('#vueChoix'))await F.p.click('#choixDieu');await F.p.waitForTimeout(300);
@@ -323,9 +375,11 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
 
   /* Grand écran (ordinateur) */
   await D2.p.setViewportSize({width:1366,height:860});
-  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan']]){
+  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan'],['priere','25-ordi-priere'],['assemblee','26-ordi-assemblee']]){
     await D2.p.evaluate(h=>{location.hash='#'+h;},v);await D2.p.waitForTimeout(700);await D2.p.screenshot({path:IMAGES+'/'+n+'.png'});
   }
+  await D2.p.evaluate(()=>{location.hash='#priere';});await D2.p.waitForTimeout(500);
+  console.log('2e appareil, espaces retrouvés :', (await texte(D2.p,'#ep-priere .ep-stats')).replace(/\s+/g,' '), '|', await D2.p.$$eval('#ep-priere .ep-ligne b',n=>n.map(x=>x.textContent).join(', ')));
   console.log('erreurs de page :', JSON.stringify(erreurs));
   await b.close();
 })().catch(e=>{console.error('ÉCHEC', e.message);process.exit(1);});

@@ -186,4 +186,10 @@ select pg_temp.ok(pg_temp.erreur(:X, $q$insert into finances (user_id, cle, donn
 select pg_temp.ok(pg_temp.erreur(:X, $q$update finances set donnees = '{}' where user_id = '00000000-0000-0000-0000-0000000000d1'$q$) is null and pg_temp.voit(:D1, $q$select * from finances where donnees ? 'partDons'$q$) = 1, 'ni ne les modifie');
 select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into finances (cle, donnees) values ('jours/2026-11-01', '{}')$q$) like '%check%', 'seules les clés finance/ sont acceptées');
 select pg_temp.ok(pg_temp.erreur(null, 'select * from finances') like '%permission denied%', 'un visiteur sans compte ne lit rien');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into espaces (cle, donnees) values ('espace/priere', '{"sujets":[]}'), ('espace/jeune', '{}')$q$) is null, 'D1 enregistre ses espaces');
+select pg_temp.ok(pg_temp.voit(:D1, 'select * from espaces') = 2, 'D1 lit ses espaces');
+select pg_temp.ok(pg_temp.voit(:X, 'select * from espaces') = 0, 'le faiseur ne voit pas les espaces de son disciple');
+select pg_temp.ok(pg_temp.voit(:R, 'select * from espaces') = 0, 'le dirigeant ne voit pas les espaces des membres');
+select pg_temp.ok(pg_temp.erreur(:X, $q$insert into espaces (user_id, cle, donnees) values ('00000000-0000-0000-0000-0000000000d1', 'espace/priere', '{}')$q$) is not null, 'personne n''écrit les espaces d''un autre');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into espaces (cle, donnees) values ('finance/reglages', '{}')$q$) like '%check%', 'seules les clés espace/ sont acceptées');
 rollback;

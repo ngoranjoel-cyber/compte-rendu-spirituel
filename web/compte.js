@@ -328,12 +328,15 @@
     var SYNCHRONISABLE = /^(jours\/\d{4}-\d{2}-\d{2}|semaines\/\d{4}-\d{2}-\d{2}|mois\/\d{4}-\d{2}|reglages\/(dons|rubriques|objectifs))$/;
     /* Les finances vont dans une table à part, que seule la personne peut lire. */
     var FINANCE = /^finance\/(reglages|mois\/\d{4}-\d{2})$/;
-    function tableDe(k) { return FINANCE.test(k) ? "finances" : "entrees"; }
+    /* Les espaces personnels (prière, évangélisation, jeûne, assemblée, formation) : table privée elle aussi. */
+    var ESPACE = /^espace\/(priere|evangelisation|jeune|assemblee|formation)$/;
+    function tableDe(k) { return FINANCE.test(k) ? "finances" : ESPACE.test(k) ? "espaces" : "entrees"; }
+    function absente(k) { return (financesAbsentes && FINANCE.test(k)) || (espacesAbsents && ESPACE.test(k)); }
     /* Table absente (le fichier SQL des finances n'a pas encore été lancé) : on garde les saisies en attente. */
     function tableAbsente(e) { return !!e && (e.code === "PGRST205" || e.code === "42P01" || e.statut === 404); }
     /* À appeler après chaque enregistrement local. */
     function noter(k) {
-      if (!utilisateur() || !(SYNCHRONISABLE.test(k) || FINANCE.test(k))) return;
+      if (!utilisateur() || !(SYNCHRONISABLE.test(k) || FINANCE.test(k) || ESPACE.test(k))) return;
       var a = enAttente();
       a[k] = (a[k] || 0) + 1;
       ecrireJson(cleUtilisateur("_attente"), a);
@@ -353,9 +356,9 @@
       return enCours;
     }
     function pousser(u, magasin, bilan) {
-      var a = enAttente(), cles = Object.keys(a).filter(function (k) { return !(financesAbsentes && FINANCE.test(k)); });
+      var a = enAttente(), cles = Object.keys(a).filter(function (k) { return !absente(k); });
       if (!cles.length) return Promise.resolve();
-      var lot = cles.slice(0, 200), versions = {}, parTable = { entrees: [], finances: [] }, envoyees = {};
+      var lot = cles.slice(0, 200), versions = {}, parTable = { entrees: [], finances: [], espaces: [] }, envoyees = {};
       lot.forEach(function (k) {
         versions[k] = a[k];
         var v = magasin.lire(k);
@@ -371,6 +374,8 @@
       return envoyer("entrees").then(function () {
         return envoyer("finances").catch(function (e) { if (tableAbsente(e)) financesAbsentes = true; else throw e; });
       }).then(function () {
+        return envoyer("espaces").catch(function (e) { if (tableAbsente(e)) espacesAbsents = true; else throw e; });
+      }).then(function () {
         var b = enAttente();
         lot.forEach(function (k) { if (envoyees[k] && b[k] === versions[k]) delete b[k]; });   // modifié pendant l'envoi : on le garde
         ecrireJson(cleUtilisateur("_attente"), b);
@@ -378,10 +383,12 @@
         if (cles.length > lot.length) return pousser(u, magasin, bilan);
       });
     }
-    var financesAbsentes = false;
+    var financesAbsentes = false, espacesAbsents = false;
     function tirer(u, magasin, bilan) {
       return tirerTable("entrees", "_curseur", u, magasin, bilan).then(function () {
         return tirerTable("finances", "_curseurFin", u, magasin, bilan).then(function () { financesAbsentes = false; }, function (e) { if (tableAbsente(e)) financesAbsentes = true; else throw e; });
+      }).then(function () {
+        return tirerTable("espaces", "_curseurEsp", u, magasin, bilan).then(function () { espacesAbsents = false; }, function (e) { if (tableAbsente(e)) espacesAbsents = true; else throw e; });
       });
     }
     function tirerTable(table, nomCurseur, u, magasin, bilan) {
@@ -409,7 +416,7 @@
       return api("/rest/v1/entrees?on_conflict=user_id,cle", { methode: "POST", corps: [{ user_id: u.id, cle: k, donnees: donnees }], prefer: "resolution=merge-duplicates,return=minimal" });
     }
     function derniereSynchro() { return lireJson(cleUtilisateur("_derniere")); }
-    function oublierCurseur() { stock.removeItem(cleUtilisateur("_curseur")); stock.removeItem(cleUtilisateur("_curseurFin")); }
+    function oublierCurseur() { stock.removeItem(cleUtilisateur("_curseur")); stock.removeItem(cleUtilisateur("_curseurFin")); stock.removeItem(cleUtilisateur("_curseurEsp")); }
 
     return {
       actif: !!(url && cle),
