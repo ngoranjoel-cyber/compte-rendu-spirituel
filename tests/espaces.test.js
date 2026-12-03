@@ -16,7 +16,10 @@ test("dates", () => {
 test("prière", () => {
   const P = L.priere({ sujets: [{ titre: "a", debut: "2026-01-01" }, { titre: "b", exauce: "2026-11-02" }, { titre: "c", exauce: "2025-05-01" }], personnes: [{ nom: "x" }] });
   assert.deepStrictEqual(L.statsPriere(P, "2026-12-03"), { enCours: 1, exauces: 2, exaucesAn: 1, personnes: 1 });
-  assert.deepStrictEqual(L.priere(null), { sujets: [], personnes: [] });
+  assert.deepStrictEqual(L.priere(null), { sujets: [], personnes: [], journal: {} });
+  const J = L.prieresJours(L.priere({ journal: { "2026-12-03": 2, "2026-12-01": 1 } }), "2026-12-03", 3);
+  assert.deepStrictEqual(J.map(x => x.n), [1, 0, 2]);
+  assert.deepStrictEqual(L.derniersMois("2026-01-15", 3, c => c.length).map(x => x.cle), ["2025-11", "2025-12", "2026-01"]);
 });
 
 test("évangélisation", () => {

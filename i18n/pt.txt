@@ -1383,3 +1383,36 @@
 1383|Leitura e formação:
 1384|acompanhe seus livros página por página, os ensinamentos para ouvir e suas notas de estudo bíblico.
 1385|no mesmo dia
+1386|Meus últimos 7 dias
+1387|1 oração anotada
+1388|# orações anotadas
+1389|Almas encontradas por mês
+1390|Horas de jejum por mês
+1391|Reuniões frequentadas por semana
+1392|Meu percurso
+1393|Para ouvir
+1394|Bom saber
+1395|Cores misturadas
+1396|«Não estejais inquietos por coisa alguma; antes as vossas petições sejam em tudo conhecidas diante de Deus pela oração e súplica, com ação de graças.»
+1397|Filipenses 4.6
+1398|«Ide por todo o mundo, pregai o evangelho a toda criatura.»
+1399|Marcos 16.15
+1400|«Tu, porém, quando jejuares, unge a tua cabeça e lava o teu rosto, para não pareceres aos homens que jejuas, mas a teu Pai, que está em secreto.»
+1401|Mateus 6.17-18
+1402|«Não deixando a nossa congregação, como é costume de alguns, antes admoestando-nos uns aos outros.»
+1403|Hebreus 10.25
+1404|Toque «Orei» cada vez que orar por um pedido: seus últimos sete dias aparecem aqui.
+1405|Anote um versículo para cada pedido e proclame-o em oração.
+1406|Quando Deus responder, toque «Respondido»: o pedido vai para suas orações respondidas.
+1407|Anote cada pessoa no mesmo dia, com o número e o local do encontro.
+1408|Defina uma data de acompanhamento: ela aparece em «Para acompanhar esta semana».
+1409|Faça avançar o caminho de cada alma até a conversão.
+1410|Escolha a duração antes de começar: o cronômetro para sozinho na hora prevista.
+1411|Para uma consagração de vários dias, marque cada dia cumprido.
+1412|Suas horas de jejum dos últimos meses aparecem aqui.
+1413|Adicione todas as reuniões da semana: culto, oração, estudo bíblico.
+1414|Após cada reunião, toque «Estive lá».
+1415|Anote os avisos para não esquecer nada.
+1416|Indique a página alcançada após cada leitura.
+1417|Adicione o link de um ensinamento para abri-lo com um toque.
+1418|Guarde uma nota para cada passagem estudada.

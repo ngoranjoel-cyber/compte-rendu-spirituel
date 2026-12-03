@@ -1383,3 +1383,36 @@ ajoutez les réunions de la semaine, cochez « J'y étais » après chaque réun
 Lecture et formation :
 suivez vos livres page par page, les enseignements à écouter et vos notes d'étude biblique.
 le jour même
+Mes 7 derniers jours
+1 prière notée
+# prières notées
+Âmes rencontrées par mois
+Heures de jeûne par mois
+Réunions suivies par semaine
+Mon parcours
+À écouter
+Bon à savoir
+Couleurs mêlées
+« Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces. »
+Philippiens 4.6
+« Allez par tout le monde, et prêchez la bonne nouvelle à toute la création. »
+Marc 16.15
+« Mais quand tu jeûnes, parfume ta tête et lave ton visage, afin de ne pas montrer aux hommes que tu jeûnes, mais à ton Père qui est là dans le lieu secret. »
+Matthieu 6.17-18
+« N'abandonnons pas notre assemblée, comme c'est la coutume de quelques-uns ; mais exhortons-nous réciproquement. »
+Hébreux 10.25
+Touchez « J'ai prié » chaque fois que vous priez pour un sujet : vos sept derniers jours s'affichent ici.
+Notez un verset pour chaque sujet et proclamez-le dans la prière.
+Quand Dieu répond, touchez « Exaucé » : le sujet rejoint vos exaucements.
+Notez chaque personne le jour même, avec son numéro et le lieu de la rencontre.
+Fixez une date de relance : elle apparaît dans « À relancer cette semaine ».
+Faites avancer le chemin de chaque âme jusqu'à la conversion.
+Choisissez la durée avant de commencer : le minuteur s'arrête tout seul à l'heure prévue.
+Pour une consécration de plusieurs jours, cochez chaque jour accompli.
+Vos heures de jeûne des derniers mois s'affichent ici.
+Ajoutez toutes les réunions de la semaine : culte, prière, étude biblique.
+Après chaque réunion, touchez « J'y étais ».
+Notez les annonces pour ne rien oublier.
+Indiquez la page atteinte après chaque lecture.
+Ajoutez le lien d'un enseignement pour l'ouvrir d'un geste.
+Gardez une note pour chaque passage étudié.

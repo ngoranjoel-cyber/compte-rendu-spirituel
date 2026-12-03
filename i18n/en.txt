@@ -1383,3 +1383,36 @@
 1383|Reading and training:
 1384|follow your books page by page, the teachings to listen to and your Bible study notes.
 1385|the same day
+1386|My last 7 days
+1387|1 prayer recorded
+1388|# prayers recorded
+1389|Souls met per month
+1390|Fasting hours per month
+1391|Meetings attended per week
+1392|My journey
+1393|To listen to
+1394|Good to know
+1395|Mixed colours
+1396|“Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.”
+1397|Philippians 4.6
+1398|“Go ye into all the world, and preach the gospel to every creature.”
+1399|Mark 16.15
+1400|“But thou, when thou fastest, anoint thine head, and wash thy face; that thou appear not unto men to fast, but unto thy Father which is in secret.”
+1401|Matthew 6.17-18
+1402|“Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another.”
+1403|Hebrews 10.25
+1404|Tap “I prayed” each time you pray for a request: your last seven days appear here.
+1405|Write down a verse for each request and declare it in prayer.
+1406|When God answers, tap “Answered”: the request moves to your answered prayers.
+1407|Note each person the same day, with their number and where you met.
+1408|Set a follow-up date: it appears in “To follow up this week”.
+1409|Move each soul's journey forward until conversion.
+1410|Choose the length before you start: the timer stops by itself at the planned time.
+1411|For a consecration of several days, tick each completed day.
+1412|Your fasting hours over the last months appear here.
+1413|Add all the week's meetings: service, prayer, Bible study.
+1414|After each meeting, tap “I was there”.
+1415|Note the announcements so you forget nothing.
+1416|Enter the page reached after each reading.
+1417|Add a teaching's link to open it in one tap.
+1418|Keep a note for each passage you study.

@@ -25,7 +25,19 @@
   /* ---- Prière ---- */
   function priere(o) {
     o = o && typeof o === "object" ? o : {};
-    return { sujets: liste(o.sujets), personnes: liste(o.personnes) };
+    return { sujets: liste(o.sujets), personnes: liste(o.personnes), journal: o.journal && typeof o.journal === "object" ? o.journal : {} };
+  }
+  /* Nombre de prières notées pour chacun des n derniers jours (du plus ancien à aujourd'hui). */
+  function prieresJours(P, k, n) {
+    var r = [];
+    for (var i = n - 1; i >= 0; i--) { var d = ajouterJours(k, -i); r.push({ date: d, n: entier(P.journal[d] || 0, 0, 999) }); }
+    return r;
+  }
+  /* Valeurs des n derniers mois (clé AAAA-MM) : f(cléMois) → nombre. */
+  function derniersMois(k, n, f) {
+    var a = +k.slice(0, 4), m = +k.slice(5, 7), r = [];
+    for (var i = n - 1; i >= 0; i--) { var d = new Date(a, m - 1 - i, 1), c = d.getFullYear() + "-" + pad(d.getMonth() + 1); r.push({ mois: d.getMonth(), cle: c, n: f(c) }); }
+    return r;
   }
   function statsPriere(P, k) {
     var en = P.sujets.filter(function (s) { return !s.exauce; }), ex = P.sujets.filter(function (s) { return s.exauce; });
@@ -137,7 +149,7 @@
   function lienSur(u) { u = texte(u, 500); return /^https?:\/\/[^\s]+$/i.test(u) ? u : ""; }
 
   var logique = {
-    cle: cle, ecart: ecart, ajouterJours: ajouterJours, lundi: lundi, dansLaSemaine: dansLaSemaine,
+    cle: cle, ecart: ecart, prieresJours: prieresJours, derniersMois: derniersMois, ajouterJours: ajouterJours, lundi: lundi, dansLaSemaine: dansLaSemaine,
     priere: priere, statsPriere: statsPriere,
     ETAPES: ETAPES, evangelisation: evangelisation, aRelancer: aRelancer, statsEvang: statsEvang,
     jeune: jeune, clore: clore, statsJeune: statsJeune, avancementProgramme: avancementProgramme,
@@ -155,7 +167,7 @@
   };
 
   function creer(o) {
-    var $ = o.$, MOIS_C = o.MOIS_C, JOURS_L = o.JOURS_L;
+    var $ = o.$, MOIS_C = o.MOIS_C, JOURS_L = o.JOURS_L, JOURS_C = o.JOURS || JOURS_L.map(function (j) { return j.slice(0, 3); });
     var minuterie = null, actuel = "";
 
     function auj() { return cle(new Date()); }
@@ -218,6 +230,42 @@
     function barre(p, couleur) { var i = h("i"); i.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + "%"; if (couleur) i.style.background = couleur; return h("span", { "class": "ep-barre" }, i); }
     /* Demande avant d'effacer : la fenêtre de confirmation de l'application. */
     function demande(t, lib, f) { o.confirmer(t, "", lib).then(function (ok) { if (ok) f(); }); }
+    /* Petit diagramme en barres : [{lib, n, info}] */
+    var TEINTES = ["#F2547A", "#F5B94A", "#22C1DC", "#7C6CF0", "#2FB866", "#5A4FCF", "#E86FA4"];
+    function barres(titre, icone, donnees, total, cls) {
+      var max = Math.max(1, Math.max.apply(null, donnees.map(function (x) { return x.n; })));
+      return carte(titre, icone, [
+        total ? h("p", { "class": "ep-barres-total" }, total) : null,
+        h("div", { "class": "ep-barres" }, donnees.map(function (x, i) {
+          var b = h("i"); b.style.height = Math.max(4, Math.round(x.n / max * 100)) + "%"; b.style.background = x.c || TEINTES[i % TEINTES.length];
+          return h("div", { "class": "ep-barre-col" + (x.actif ? " actif" : "") }, h("b", {}, String(x.n)), h("span", { "class": "ep-barre-fut" }, b), h("small", {}, x.lib));
+        }))], cls);
+    }
+    /* La Parole de l'espace et quelques conseils. */
+    var PAROLES = {
+      priere: ["« Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces. »", "Philippiens 4.6"],
+      evangelisation: ["« Allez par tout le monde, et prêchez la bonne nouvelle à toute la création. »", "Marc 16.15"],
+      jeune: ["« Mais quand tu jeûnes, parfume ta tête et lave ton visage, afin de ne pas montrer aux hommes que tu jeûnes, mais à ton Père qui est là dans le lieu secret. »", "Matthieu 6.17-18"],
+      assemblee: ["« N'abandonnons pas notre assemblée, comme c'est la coutume de quelques-uns ; mais exhortons-nous réciproquement. »", "Hébreux 10.25"],
+      formation: ["« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »", "Psaume 119.105"]
+    };
+    var CONSEILS = {
+      priere: ["Touchez « J'ai prié » chaque fois que vous priez pour un sujet : vos sept derniers jours s'affichent ici.", "Notez un verset pour chaque sujet et proclamez-le dans la prière.", "Quand Dieu répond, touchez « Exaucé » : le sujet rejoint vos exaucements."],
+      evangelisation: ["Notez chaque personne le jour même, avec son numéro et le lieu de la rencontre.", "Fixez une date de relance : elle apparaît dans « À relancer cette semaine ».", "Faites avancer le chemin de chaque âme jusqu'à la conversion."],
+      jeune: ["Choisissez la durée avant de commencer : le minuteur s'arrête tout seul à l'heure prévue.", "Pour une consécration de plusieurs jours, cochez chaque jour accompli.", "Vos heures de jeûne des derniers mois s'affichent ici."],
+      assemblee: ["Ajoutez toutes les réunions de la semaine : culte, prière, étude biblique.", "Après chaque réunion, touchez « J'y étais ».", "Notez les annonces pour ne rien oublier."],
+      formation: ["Indiquez la page atteinte après chaque lecture.", "Ajoutez le lien d'un enseignement pour l'ouvrir d'un geste.", "Gardez une note pour chaque passage étudié."]
+    };
+    function parole(nom) {
+      var P = PAROLES[nom];
+      return h("section", { "class": "ep-parole" }, h("span", { "class": "ep-parole-ic" }, ic("book-open")),
+        h("p", {}, P[0]), h("b", {}, P[1]));
+    }
+    function conseils(nom) {
+      return carte("Bon à savoir", "bell", h("ol", { "class": "ep-conseils" }, CONSEILS[nom].map(function (t, i) {
+        return h("li", {}, h("span", { style: "background:" + TEINTES[i % TEINTES.length] }, String(i + 1)), h("p", {}, t));
+      })), "ep-carte-conseils");
+    }
     function tel(t) { var n = String(t || "").replace(/[^\d+]/g, ""); return n.length >= 6 ? n : ""; }
 
     /* ---------- Carnet de prière ---------- */
@@ -245,7 +293,8 @@
             h("small", {}, j <= 0 ? "Depuis aujourd'hui" : j === 1 ? "Depuis 1 jour" : "Depuis " + j + " jours", " · ", s.fois === 1 ? "prié 1 fois" : "prié " + (s.fois || 0) + " fois"),
             s.verset ? libre("em", "", s.verset) : null),
           h("div", { "class": "ep-ligne-act" },
-            bouton(deja ? "Prié aujourd'hui" : "J'ai prié", deja ? "check" : "heart", function () { maj(function () { s.fois = (s.fois || 0) + 1; s.derniere = k; }); }, deja ? "doux" : "plein"),
+            bouton(deja ? "Prié aujourd'hui" : "J'ai prié", deja ? "check" : "heart", function () { maj(function () { s.fois = (s.fois || 0) + 1; s.derniere = k; P.journal[k] = (P.journal[k] || 0) + 1;
+              Object.keys(P.journal).forEach(function (d) { if (ecart(d, k) > 90) delete P.journal[d]; }); }); }, deja ? "doux" : "plein"),
             bouton("Exaucé", "check", function () { demande("Marquer ce sujet comme exaucé ?", "Exaucé", function () { maj(function () { s.exauce = k; }); }); }, "vert"),
             mini("trash", function () { demande("Supprimer ce sujet de prière ?", "Supprimer", function () { maj(function () { P.sujets.splice(P.sujets.indexOf(s), 1); }); }); }, "Supprimer", "rouge")));
       }) : vide("Aucun sujet en cours. Ajoutez-en un ci-dessus.")));
@@ -273,6 +322,10 @@
           maj(function () { P.personnes.push({ id: id(), nom: n, motif: texte(f.motif.value, 120) }); });
         })
       ]));
+      var J7 = prieresJours(P, k, 7).map(function (x) { return { lib: JOURS_C[date(x.date).getDay()], n: x.n, actif: x.date === k }; });
+      var t7 = J7.reduce(function (a, x) { return a + x.n; }, 0);
+      corps.push(barres("Mes 7 derniers jours", "chart", J7, t7 === 1 ? "1 prière notée" : t7 + " prières notées"));
+      corps.push(parole("priere"), conseils("priere"));
       return corps;
     }
 
@@ -331,6 +384,10 @@
               onchange: function () { var v = this.value; maj(function () { a.relance = valide(v) ? v : ""; }); } })) : null);
         }) : vide("Notez ici les personnes rencontrées pour suivre leur chemin.")
       ]));
+      var M6 = derniersMois(k, 6, function (c) { return E.ames.filter(function (a) { return String(a.rencontre).slice(0, 7) === c; }).length; })
+        .map(function (x) { return { lib: MOIS_C[x.mois], n: x.n, actif: x.cle === k.slice(0, 7) }; });
+      corps.push(barres("Âmes rencontrées par mois", "chart", M6));
+      corps.push(parole("evangelisation"), conseils("evangelisation"));
       return corps;
     }
 
@@ -394,6 +451,11 @@
           h("div", { "class": "ep-ligne-txt" }, h("b", {}, jolieDate(d), " · ", duree(new Date(x.fin) - new Date(x.debut))), x.type ? libre("small", "", x.type) : null),
           mini("trash", function () { demande("Effacer ce jeûne ?", "Effacer", function () { maj(function () { J.historique.splice(J.historique.indexOf(x), 1); }); }); }, "Effacer", "rouge"));
       }) : vide("Vos jeûnes terminés s'afficheront ici.")));
+      var H6 = derniersMois(k, 6, function (c) { return Math.round(J.historique.filter(function (x) { return cle(new Date(x.debut)).slice(0, 7) === c; })
+        .reduce(function (a, x) { return a + Math.max(0, new Date(x.fin) - new Date(x.debut)) / 36e5; }, 0)); })
+        .map(function (x) { return { lib: MOIS_C[x.mois], n: x.n, actif: x.cle === k.slice(0, 7) }; });
+      corps.push(barres("Heures de jeûne par mois", "chart", H6));
+      corps.push(parole("jeune"), conseils("jeune"));
       return corps;
     }
 
@@ -454,6 +516,14 @@
           maj(function () { A.annonces.push({ id: id(), texte: t, date: valide(f.date.value) ? f.date.value : "" }); });
         })
       ]));
+      var S4 = [];
+      for (var w = 3; w >= 0; w--) {
+        var l0 = ajouterJours(lundi(k), -7 * w), venu = 0;
+        for (var dd = 0; dd < 7; dd++) { var dj = ajouterJours(l0, dd); if (dj <= k) venu += liste(A.presences[dj]).length; }
+        S4.push({ lib: jolieDate(l0), n: venu, actif: w === 0 });
+      }
+      corps.push(barres("Réunions suivies par semaine", "chart", S4));
+      corps.push(parole("assemblee"), conseils("assemblee"));
       return corps;
     }
 
@@ -539,6 +609,10 @@
             libre("p", "", n.texte));
         }) : vide("Vos notes d'étude s'afficheront ici.")
       ]));
+      corps.push(barres("Mon parcours", "chart", [
+        { lib: "Livres lus", n: S.lus }, { lib: "En cours", n: S.enCours }, { lib: "Enseignements suivis", n: S.ecoutes },
+        { lib: "À écouter", n: S.aEcouter }, { lib: "Notes d'étude", n: S.notes }]));
+      corps.push(parole("formation"), conseils("formation"));
       return corps;
     }
 

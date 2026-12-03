@@ -1982,7 +1982,7 @@ function brancherFinances(){
 }
 
 var VUES_PLUS={priere:1,evangelisation:1,jeune:1,assemblee:1,formation:1};
-var ESP=self.Espaces.creer({$:$,icone:icone,confirmer:confirmer,lire:lire,ecrire:ecrire,titres:titres,MOIS_C:MOIS_C,JOURS_L:JOURS_L,
+var ESP=self.Espaces.creer({$:$,icone:icone,confirmer:confirmer,lire:lire,ecrire:ecrire,titres:titres,MOIS_C:MOIS_C,JOURS_L:JOURS_L,JOURS:JOURS,
   nomAssemblee:function(){return (profil||{}).assemblee||"";},vueActuelle:function(){return vueActuelle;}});
 var VUES={priere:"vuePriere",evangelisation:"vueEvangelisation",jeune:"vueJeune",assemblee:"vueAssemblee",formation:"vueFormation",guide:"vueGuide",bible:"vueBible",choix:"vueChoix",finance:"vueFinance",depenses:"vueDepenses",budgets:"vueBudgets",bilan:"vueBilan",finreglages:"vueFinReglages",synthese:"vueSynthese",jour:"vueJour",semaine:"vueSemaine",mois:"vueMois",profil:"vueProfil",suivi:"vueSuivi",
   connexion:"vueConnexion",mdp:"vueMdp",chargement:"vueChargement",accueil:"vueAccueil",bienvenue:"vueBienvenue"};
@@ -2237,11 +2237,11 @@ Array.prototype.forEach.call(document.querySelectorAll(".entete-langue"),functio
 /* Style des pages d'accueil (choisi sur l'accueil) : « bois » (par défaut) ou « dieu », gardé sur l'appareil. */
 (function(){
   var boutons=document.querySelectorAll("[data-accueil]");if(!boutons.length)return;
-  function actuel(){try{return localStorage.getItem("crs:accueil")==="dieu"?"dieu":"bois";}catch(e){return "bois";}}
+  function actuel(){var v="aurore";try{v=localStorage.getItem("crs:accueil")||"aurore";}catch(e){}return v==="dieu"||v==="bois"?v:"aurore";}
   function marquer(){var a=actuel();Array.prototype.forEach.call(boutons,function(b){b.setAttribute("aria-checked",b.getAttribute("data-accueil")===a?"true":"false");});}
   Array.prototype.forEach.call(boutons,function(b){b.addEventListener("click",function(){
-    var v=b.getAttribute("data-accueil");try{if(v==="dieu")localStorage.setItem("crs:accueil","dieu");else localStorage.removeItem("crs:accueil");}catch(e){}
-    document.documentElement.classList.toggle("accueil-dieu",v==="dieu");marquer();
+    var v=b.getAttribute("data-accueil");try{if(v==="aurore")localStorage.removeItem("crs:accueil");else localStorage.setItem("crs:accueil",v);}catch(e){}
+    document.documentElement.classList.toggle("accueil-dieu",v==="dieu");document.documentElement.classList.toggle("accueil-aurore",v==="aurore");marquer();
     if(vueActuelle==="choix"&&typeof ajusterChoix==="function"){ajusterChoix();setTimeout(ajusterChoix,350);}});});
   marquer();
 })();

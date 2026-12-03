@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Lexend:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@500;700;800&family=Share+Tech+Mono&family=Roboto+Mono:wght@700&family=Lora:ital,wght@0,500;1,500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>/* Style des pages d'accueil choisi sur l'accueil (gardé sur l'appareil), appliqué avant l'affichage. */
-(function(){try{if(localStorage.getItem("crs:accueil")==="dieu")document.documentElement.classList.add("accueil-dieu");}catch(e){}})();</script>
+(function(){var v="aurore";try{v=localStorage.getItem("crs:accueil")||"aurore";}catch(e){}if(v==="dieu")document.documentElement.classList.add("accueil-dieu");else if(v!=="bois")document.documentElement.classList.add("accueil-aurore");})();</script>
 <style id="formatPage">@page{size:A4 portrait;margin:10mm}</style>
 <style id="styleOuverture">
 /* Écran d'ouverture : affiché tout de suite, avant le reste de la page, puis effacé en fondu. */
@@ -928,7 +928,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
           <p class="sp-verset-cite" id="chVerset">« Cherchez premièrement le royaume et la justice de Dieu ; et toutes ces choses vous seront données par-dessus. »</p>
           <p class="sp-verset-ref"><svg class="ic"><use href="#i-book-open"/></svg><b id="chVersetRef">Matthieu 6.33</b></p>
         </div>
-        <div class="choix-aide"><div class="sp-style" role="radiogroup" aria-label="Style des pages d'accueil"><button type="button" role="radio" data-accueil="bois" title="Bois et cuivre" aria-label="Bois et cuivre"><i></i></button><button type="button" role="radio" data-accueil="dieu" title="Couleurs de « Relation avec Dieu »" aria-label="Couleurs de « Relation avec Dieu »"><i></i></button></div><button type="button" class="sp-guide sp-bible" data-aller="bible"><svg class="ic"><use href="#i-bible"/></svg>La Bible</button><button type="button" class="sp-guide" data-aller="guide"><svg class="ic"><use href="#i-book-open"/></svg>Guide d'utilisation</button><label class="sp-langue"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select class="sel-langue" aria-label="Langue"></select></label></div>
+        <div class="choix-aide"><div class="sp-style" role="radiogroup" aria-label="Style des pages d'accueil"><button type="button" role="radio" data-accueil="aurore" title="Couleurs mêlées" aria-label="Couleurs mêlées"><i></i></button><button type="button" role="radio" data-accueil="bois" title="Bois et cuivre" aria-label="Bois et cuivre"><i></i></button><button type="button" role="radio" data-accueil="dieu" title="Couleurs de « Relation avec Dieu »" aria-label="Couleurs de « Relation avec Dieu »"><i></i></button></div><button type="button" class="sp-guide sp-bible" data-aller="bible"><svg class="ic"><use href="#i-bible"/></svg>La Bible</button><button type="button" class="sp-guide" data-aller="guide"><svg class="ic"><use href="#i-book-open"/></svg>Guide d'utilisation</button><label class="sp-langue"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select class="sel-langue" aria-label="Langue"></select></label></div>
       </main>
 
       <!-- ===== Finances : tableau de bord ===== -->

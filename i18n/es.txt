@@ -1383,3 +1383,36 @@
 1383|Lectura y formación:
 1384|siga sus libros página por página, las enseñanzas por escuchar y sus notas de estudio bíblico.
 1385|el mismo día
+1386|Mis últimos 7 días
+1387|1 oración anotada
+1388|# oraciones anotadas
+1389|Almas encontradas por mes
+1390|Horas de ayuno por mes
+1391|Reuniones asistidas por semana
+1392|Mi recorrido
+1393|Por escuchar
+1394|Bueno saber
+1395|Colores mezclados
+1396|«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.»
+1397|Filipenses 4.6
+1398|«Id por todo el mundo y predicad el evangelio a toda criatura.»
+1399|Marcos 16.15
+1400|«Pero tú, cuando ayunes, unge tu cabeza y lava tu rostro, para no mostrar a los hombres que ayunas, sino a tu Padre que está en secreto.»
+1401|Mateo 6.17-18
+1402|«No dejando de congregarnos, como algunos tienen por costumbre, sino exhortándonos.»
+1403|Hebreos 10.25
+1404|Toque «He orado» cada vez que ore por una petición: sus últimos siete días aparecen aquí.
+1405|Anote un versículo para cada petición y proclámelo en oración.
+1406|Cuando Dios responda, toque «Respondida»: la petición pasa a sus oraciones respondidas.
+1407|Anote a cada persona el mismo día, con su número y el lugar del encuentro.
+1408|Fije una fecha de seguimiento: aparece en «Para seguir esta semana».
+1409|Haga avanzar el camino de cada alma hasta la conversión.
+1410|Elija la duración antes de comenzar: el temporizador se detiene solo a la hora prevista.
+1411|Para una consagración de varios días, marque cada día cumplido.
+1412|Sus horas de ayuno de los últimos meses aparecen aquí.
+1413|Agregue todas las reuniones de la semana: culto, oración, estudio bíblico.
+1414|Después de cada reunión, toque «Asistí».
+1415|Anote los anuncios para no olvidar nada.
+1416|Indique la página alcanzada después de cada lectura.
+1417|Agregue el enlace de una enseñanza para abrirla con un toque.
+1418|Guarde una nota de cada pasaje estudiado.
