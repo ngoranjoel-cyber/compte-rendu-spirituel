@@ -2195,7 +2195,7 @@ body.espace-plus:not(#zz){background-color:#F4F2FF!important;background-image:
 .ep-jeune{--a1:#2A2368;--a2:#120F2E}
 .ep-assemblee{--a1:#22C1DC;--a2:#5A4FCF}
 .ep-formation{--a1:#7C6CF0;--a2:#E86FA4}
-.ep>div{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto}
+.ep>div{display:flex;flex-direction:column;gap:14px}
 .ep-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;color:#fff;background:linear-gradient(150deg,var(--a1),var(--a2));box-shadow:0 14px 30px rgba(34,29,82,.22);display:flex;flex-direction:column;gap:16px}
 .ep-hero::after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
 .ep-jeune .ep-hero{background:radial-gradient(70% 60% at 85% 10%,rgba(242,84,122,.45),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(245,185,74,.35),transparent 70%),linear-gradient(160deg,#2A2368,#120F2E)}
@@ -2362,3 +2362,15 @@ body.espace-plus:not(#zz) .entete{background:rgba(255,255,255,.82)!important;bac
 body.espace-plus:not(#zz) .entete .titre-vue b{color:#221D52!important;text-shadow:none!important}
 body.espace-plus:not(#zz) .entete .titre-vue span{color:#6B6499!important;text-shadow:none!important}
 .ep{padding-bottom:24px}
+
+/* Autres espaces : toute la largeur de l'écran, cartes en colonnes sur grand écran (pas d'espaces vides). */
+body.espace-plus .page{max-width:none}
+.ep>div{gap:0}
+.ep-hero{margin-bottom:14px}
+.ep-corps{column-count:1;column-gap:16px}
+.ep-corps>*{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 14px;width:100%;box-sizing:border-box}
+.ep-corps>.ep-carte{display:flex}
+.ep-corps>.ep-ajout{display:block}
+@media (min-width:900px){.ep-corps{column-count:2}.ep-hero{padding:24px 28px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px 28px}.ep-hero-haut{flex:1 1 260px}.ep-hero>.ep-stats{flex:1 1 420px}.ep-hero>div:not(.ep-hero-haut):not(.ep-stats){flex:1 1 300px}}
+@media (min-width:1500px){.ep-corps{column-count:3}}
+@media (max-width:899px){body.espace-plus .page{padding-left:10px;padding-right:10px}}

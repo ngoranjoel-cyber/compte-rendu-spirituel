@@ -550,7 +550,10 @@
       o.titres(ESPACES[nom].titre, ESPACES[nom].sous);
       var y = window.scrollY;
       boite.textContent = "";
-      ajouter(boite, VUES[nom]());
+      /* L'en-tête sur toute la largeur, puis les cartes en colonnes (une sur téléphone, deux ou trois sur grand écran). */
+      var parties = VUES[nom]();
+      ajouter(boite, parties[0]);
+      ajouter(boite, h("div", { "class": "ep-corps" }, parties.slice(1)));
       if (boite.__deja) window.scrollTo(0, y);
       boite.__deja = true;
       clearInterval(minuterie);
