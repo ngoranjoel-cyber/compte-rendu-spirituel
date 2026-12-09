@@ -373,13 +373,45 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
   await R.p.reload();await R.p.waitForTimeout(2000);await R.p.click('.onglets-bas [data-aller="suivi"]');await R.p.waitForTimeout(2000);
   console.log('R (dirigeant) voit G et son faiseur :', await R.p.$$eval('.personne',n=>n.filter(x=>/BROU/.test(x.textContent)).map(x=>x.querySelector('.sous').textContent).join('')));
 
+  /* Messages, notifications et annonces */
+  await D2.p.reload();await D2.p.waitForTimeout(2000);
+  await D2.p.evaluate(()=>{location.hash='#jour';});await D2.p.waitForTimeout(2000);
+  console.log('D : cloche :', await D2.p.isVisible('.entete .cloche'), '| raccourci messages :', await D2.p.isVisible('#barreMessages'), '| série :', await D2.p.isVisible('#carteSerie'), await texte(D2.p,'#eSerie'), '| pastille :', await D2.p.$eval('.entete .cloche .pastille-notif',e=>e.hidden?'cachée':e.textContent));
+  await D2.p.click('#barreMessages');await D2.p.waitForTimeout(1500);
+  console.log('contacts de D :', await D2.p.$$eval('.ms-contact .ms-c-txt',n=>n.map(x=>x.querySelector('b').textContent+' ('+x.querySelector('small').textContent+')').join(' | ')));
+  await D2.p.click('.ms-contact:has-text("Fred")');await D2.p.waitForTimeout(1200);
+  await D2.p.fill('.ms-saisie textarea','Bonjour Fred, voici ma semaine.');await D2.p.click('.ms-envoyer');await D2.p.waitForTimeout(1500);
+  await D2.p.click('.ms-puce >> nth=2');await D2.p.waitForTimeout(1500);
+  console.log('fil de D :', await D2.p.$$eval('.ms-bulle p',n=>n.map(x=>x.textContent).join(' / ')));
+  await D2.p.screenshot({path:IMAGES+'/27-messages-disciple.png'});
+  await F.p.reload();await F.p.waitForTimeout(3000);
+  console.log('F : pastille de la cloche :', await texte(F.p,'.entete .cloche .pastille-notif'));
+  await F.p.click('.entete .cloche');await F.p.waitForTimeout(800);
+  await F.p.screenshot({path:IMAGES+'/28-notifications.png'});
+  console.log('notifications de F :', await F.p.$$eval('.pn-item .pn-txt > span',n=>n.map(x=>x.textContent).join(' | ')));
+  await F.p.click('.pn-item:has-text("Aya")');await F.p.waitForTimeout(1800);
+  console.log('F lit :', await F.p.$$eval('.ms-bulle.lui p',n=>n.map(x=>x.textContent).join(' / ')), '| puces :', await F.p.$$eval('.ms-puce',n=>n.length));
+  await F.p.click('.ms-puce:has-text("Bravo")');await F.p.waitForTimeout(1500);
+  await F.p.screenshot({path:IMAGES+'/29-messages-faiseur.png'});
+  await D2.p.waitForTimeout(15500);
+  console.log('D reçoit la réponse sans recharger :', await D2.p.$$eval('.ms-bulle.lui p',n=>n.map(x=>x.textContent).join(' / ')), '| « Lu » :', await D2.p.$$eval('.ms-bulle.moi small',n=>n.some(x=>/Lu/.test(x.textContent))));
+  await F.p.evaluate(()=>{location.hash='#suivi';});await F.p.waitForTimeout(2500);
+  console.log('suivi : bouton Écrire :', await F.p.isVisible('.personne .actions button:has-text("Écrire")'));
+  await R.p.evaluate(()=>{location.hash='#assemblee';});await R.p.waitForTimeout(2000);
+  await R.p.fill('.an-form textarea','Veillée de prière vendredi à 21 h');await R.p.click('.an-form button[type=submit]');await R.p.waitForTimeout(2000);
+  console.log('annonces chez R :', await R.p.$$eval('.an-ligne b',n=>n.map(x=>x.textContent).join(' | ')));
+  await R.p.screenshot({path:IMAGES+'/30-annonce-dirigeant.png',fullPage:true});
+  await D2.p.evaluate(()=>{location.hash='#assemblee';});await D2.p.waitForTimeout(500);await D2.p.reload();await D2.p.waitForTimeout(3000);
+  console.log('D voit l\'annonce :', await D2.p.$$eval('.an-ligne b',n=>n.map(x=>x.textContent).join(' | ')), '| formulaire :', await D2.p.isVisible('.an-form'), '| pastille :', await D2.p.$eval('.entete .cloche .pastille-notif',e=>e.hidden?'cachée':e.textContent));
+  await D2.p.screenshot({path:IMAGES+'/31-annonce-membre.png',fullPage:true});
+
   /* Grand écran (ordinateur) */
   await D2.p.setViewportSize({width:1366,height:860});
-  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan'],['priere','25-ordi-priere'],['assemblee','26-ordi-assemblee']]){
+  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan'],['priere','25-ordi-priere'],['assemblee','26-ordi-assemblee'],['messages','27-ordi-messages']]){
     await D2.p.evaluate(h=>{location.hash='#'+h;},v);await D2.p.waitForTimeout(700);await D2.p.screenshot({path:IMAGES+'/'+n+'.png'});
   }
   await D2.p.evaluate(()=>{location.hash='#priere';});await D2.p.waitForTimeout(500);
   console.log('2e appareil, espaces retrouvés :', (await texte(D2.p,'#ep-priere .ep-stats')).replace(/\s+/g,' '), '|', await D2.p.$$eval('#ep-priere .ep-ligne b',n=>n.map(x=>x.textContent).join(', ')));
   console.log('erreurs de page :', JSON.stringify(erreurs));
   await b.close();
-})().catch(e=>{console.error('ÉCHEC', e.message);process.exit(1);});
+})().catch(e=>{console.error('ÉCHEC', e.message.split('\n')[0], JSON.stringify(erreurs));process.exit(1);});

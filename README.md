@@ -41,6 +41,9 @@ Une fois installé, le site s'ouvre en plein écran comme une application, avec 
 - **La semaine** (du lundi au dimanche) : anneau du score, objectifs avec leur jauge, liste des sept jours, « Qu'est-ce que Dieu t'a dit cette semaine ? » et trois sujets de prière. Bouton **Imprimer / PDF de la semaine**.
 - **Le mois** : calendrier coloré (touchez un jour pour l'ouvrir) et chiffres du mois. Avant d'imprimer, on saisit la somme reçue dans le mois et les dons (dîme, FMI, FMN, FE, FG, RTVC… jusqu'à 8 rubriques), chacun avec son pourcentage ou son montant, l'autre étant calculé. Puis les âmes gagnées, les livres lus et les besoins de prière. Bouton **Imprimer / PDF du mois**.
 - **Mes disciples / Mon assemblée** : pour chaque personne suivie, le score de la semaine, les jours remplis, les totaux, et ses PDF de la semaine et du mois. Le responsable voit aussi le code d'invitation, nomme d'autres responsables et retire des membres.
+- **Messages et notifications** : une cloche en haut de l'écran (en bas du menu sur ordinateur) signale les nouveaux messages, les objectifs fixés par le faiseur, les nouveaux disciples et les annonces de l'assemblée. Dans « Messages », le disciple et son faiseur de disciple, le membre et les dirigeants de son assemblée s'écrivent ; des phrases toutes prêtes (« Bravo pour ta semaine ! », « Courage, je prie pour toi. »…) s'envoient d'un geste. Le bouton « Écrire » de chaque carte de « Mes disciples » ouvre la conversation. Code : `web/liens.js`.
+- **Annonces du dirigeant** : dans « Vie de l'assemblée », le dirigeant publie une annonce (avec une date si besoin) ; tous les membres la voient et reçoivent une notification.
+- **Ma série** : « Ma journée » affiche le nombre de jours de prière de suite.
 - **Hors connexion** : on saisit sans internet ; les saisies partent dès que la connexion revient. L'état s'affiche sous le nom (« Synchronisé à 10:42 », « Hors connexion : 2 saisies à envoyer »).
 - **Fichier Excel** : le classeur d'origine rempli (feuille MOIS, Semaine 1 à 6, Tableau de bord), avec ses formules.
 - **Sauvegarde** : export et restauration de toutes ses saisies dans un fichier `.json`.
@@ -100,6 +103,8 @@ Les noms des menus de Supabase peuvent légèrement changer ; les réglages rest
 **Mise à jour Espaces (décembre 2026)** : lancez une fois `supabase/maj-espaces.sql` (table privée des espaces : carnet de prière, évangélisation, jeûne, vie de l'assemblée, lecture et formation). Tant qu'il n'est pas lancé, ces espaces restent enregistrés sur l'appareil et partent dès que la table existe.
 
 **Mise à jour Objectifs (décembre 2026)** : lancez une fois `supabase/maj-objectifs-faiseur.sql`. Il permet au faiseur de disciple (ou au dirigeant de l'assemblée) de fixer les objectifs d'un disciple depuis « Mes disciples ». Le reste (périodes passées, vue Mois, lecture de la Bible en un an) marche sans ce fichier.
+
+**Mise à jour Messages (décembre 2026)** : lancez une fois `supabase/maj-messages.sql` (messages entre disciple et faiseur, entre membre et dirigeant ; notifications ; annonces du dirigeant). Tant qu'il n'est pas lancé, la cloche et les messages restent cachés ; le reste de l'application marche comme avant.
 
 **Police Congenial** (facultatif, police payante d'Adobe Fonts) :
 1. Sur [fonts.adobe.com/fonts/congenial](https://fonts.adobe.com/fonts/congenial), connecté avec un compte Adobe Creative Cloud, cliquez sur *Add to Web Project* (icône </>), créez un projet, cochez les graisses Regular, Medium, Bold et Heavy.
@@ -195,6 +200,7 @@ web/                      Interface commune (site et application)
   langue-xx.js            Dictionnaires générés, un par langue (ne pas modifier : voir i18n/)
   tableur.js              Fabrique des classeurs Excel mis en forme
   rapport-finance.js      Rapports financiers du mois et de l'année (PDF et Excel)
+  liens.js                Messages, notifications (cloche) et annonces du dirigeant
   sw.js, manifest…        Installation et usage hors connexion du site
 i18n/
   fr.txt                  Textes de référence (un par ligne ; # = nombre, {x} = texte)
@@ -223,7 +229,7 @@ Pour voir toutes les pages dans une langue avec des captures : `LANGUE=ar node t
 
 ```bash
 # Fichier Excel, pages imprimables, connexion, synchronisation et calculs des finances
-node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js tests/bible.test.js
+node --test tests/xl.test.js tests/compte.test.js tests/finance.test.js tests/bible.test.js tests/liens.test.js
 
 # Horaires des rappels
 javac -encoding UTF-8 -d /tmp/classes android/app/src/main/java/ci/compterendu/spirituel/Horaires.java tests/HorairesTest.java && java -cp /tmp/classes HorairesTest

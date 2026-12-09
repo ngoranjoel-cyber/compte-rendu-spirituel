@@ -85,8 +85,8 @@ function ordre(o) {
   return " order by " + o.split(",").map((x) => { const [c, s] = x.split("."); if (!/^[a-z_]+$/.test(c)) throw new Error(c); return c + (s === "desc" ? " desc" : " asc"); }).join(",");
 }
 
-const SRF = ["mon_assemblee", "membres_assemblee", "creer_assemblee", "rejoindre_assemblee", "choisir_faiseur", "liens_visibles"];
-const VOID = ["quitter_assemblee", "definir_responsable", "retirer_membre", "supprimer_mon_compte"];
+const SRF = ["mon_assemblee", "membres_assemblee", "creer_assemblee", "rejoindre_assemblee", "choisir_faiseur", "liens_visibles", "mes_conversations", "conversation"];
+const VOID = ["quitter_assemblee", "definir_responsable", "retirer_membre", "supprimer_mon_compte", "messages_lus", "notifications_lues", "supprimer_annonce"];
 
 function session(uid, email) {
   const a = "acc-" + crypto.randomBytes(8).toString("hex"), r = "ref-" + crypto.randomBytes(8).toString("hex");
@@ -142,7 +142,7 @@ async function traiter(meth, url, corps, entetes) {
     else sql = "select to_json(" + m[1] + "(" + args + "))";
   } else {
     const table = chemin.slice(9);
-    if (!["profils", "entrees", "assemblees", "finances", "espaces"].includes(table)) return [404, { message: "table" }];
+    if (!["profils", "entrees", "assemblees", "finances", "espaces", "notifications", "annonces"].includes(table)) return [404, { message: "table" }];
     const sel = colonnes(p.get("select"));
     if (meth === "GET") {
       sql = "select coalesce(json_agg(t), '[]') from (select " + sel + " from " + table + filtres(p) + ordre(p.get("order")) + (p.get("limit") ? " limit " + Number(p.get("limit")) : "") + (p.get("offset") ? " offset " + Number(p.get("offset")) : "") + ") t";

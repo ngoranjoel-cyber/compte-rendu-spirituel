@@ -22,11 +22,11 @@ require('fs').mkdirSync(IMG,{recursive:true});
   await p.evaluate(()=>document.querySelectorAll('#vueAccueil details').forEach(x=>x.open=true));
   await p.fill('#a-nom','Assemblée de Marcory');await p.fill('#a-zone','Marcory');
   await p.click('#formCreerAssemblee button[type=submit]');await p.waitForTimeout(1500);
-  for(const v of ['choix','jour','semaine','mois','synthese','suivi','profil','finreglages','finance','depenses','budgets','bilan','guide']){
+  for(const v of ['choix','jour','semaine','mois','synthese','suivi','profil','finreglages','finance','depenses','budgets','bilan','guide','messages','assemblee']){
     await p.evaluate(h=>location.hash='#'+h,v);await p.waitForTimeout(700);
     if(v==='jour'){await p.evaluate(()=>{const c=document.querySelector('button.chrono');if(c)c.click();});await p.waitForTimeout(1200);}
     if(v==='depenses'){await p.evaluate(()=>{const n=document.querySelector('#fabDepense');if(n)n.click();});await p.waitForTimeout(400);}
-    await cap(String(['choix','jour','semaine','mois','synthese','suivi','profil','finreglages','finance','depenses','budgets','bilan','guide'].indexOf(v)+4).padStart(2,'0')+'-'+v);
+    await cap(String(['choix','jour','semaine','mois','synthese','suivi','profil','finreglages','finance','depenses','budgets','bilan','guide','messages','assemblee'].indexOf(v)+4).padStart(2,'0')+'-'+v);
     await p.keyboard.press('Escape');
   }
   await p.setViewportSize({width:1366,height:860});
