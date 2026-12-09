@@ -192,4 +192,41 @@ select pg_temp.ok(pg_temp.voit(:X, 'select * from espaces') = 0, 'le faiseur ne 
 select pg_temp.ok(pg_temp.voit(:R, 'select * from espaces') = 0, 'le dirigeant ne voit pas les espaces des membres');
 select pg_temp.ok(pg_temp.erreur(:X, $q$insert into espaces (user_id, cle, donnees) values ('00000000-0000-0000-0000-0000000000d1', 'espace/priere', '{}')$q$) is not null, 'personne n''écrit les espaces d''un autre');
 select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into espaces (cle, donnees) values ('finance/reglages', '{}')$q$) like '%check%', 'seules les clés espace/ sont acceptées');
+-- Un nouveau membre M de l'assemblée A pour les messages et les annonces
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-0000000000e1','m@test','{"nom":"MEMBRE","prenoms":"Marie","contact":"0606","zone":"Abidjan"}');
+update profils set assemblee_id = (select assemblee_id from profils where id = :R) where id = '00000000-0000-0000-0000-0000000000e1';
+\set M '\'00000000-0000-0000-0000-0000000000e1\'::uuid'
+-- Messages : faiseur et disciple, dirigeant et membre ; personne d'autre
+select pg_temp.ok(pg_temp.voit(:X, 'select * from notifications where genre = ''disciple''') >= 1, 'le faiseur est prévenu quand un disciple le choisit');
+select pg_temp.ok(pg_temp.voit(:D1, 'select * from notifications where genre = ''objectifs''') >= 1, 'le disciple est prévenu quand ses objectifs sont fixés');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$select envoyer_message('00000000-0000-0000-0000-0000000000b1', 'Bonjour, merci pour les objectifs')$q$) is null, 'le disciple écrit à son faiseur');
+select pg_temp.ok(pg_temp.erreur(:X, $q$select envoyer_message('00000000-0000-0000-0000-0000000000d1', 'Courage !')$q$) is null, 'le faiseur répond');
+select pg_temp.ok(pg_temp.erreur(:M, $q$select envoyer_message('00000000-0000-0000-0000-0000000000a1', 'Bonjour dirigeant')$q$) is null, 'un membre écrit au dirigeant de son assemblée');
+select pg_temp.ok(pg_temp.erreur(:R, $q$select envoyer_message('00000000-0000-0000-0000-0000000000e1', 'Bien reçu')$q$) is null, 'le dirigeant écrit à un membre');
+select pg_temp.ok(pg_temp.erreur(:F, $q$select envoyer_message('00000000-0000-0000-0000-0000000000e1', 'Salut')$q$) like '%seulement%', 'deux simples membres ne peuvent pas s''écrire');
+select pg_temp.ok(pg_temp.erreur(:X, $q$select envoyer_message('00000000-0000-0000-0000-0000000000e1', 'Salut')$q$) like '%seulement%', 'le faiseur n''écrit pas aux autres personnes');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$select envoyer_message('00000000-0000-0000-0000-0000000000b1', '   ')$q$) like '%Écrivez%', 'message vide refusé');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$insert into messages (de, a, texte) values (auth.uid(), '00000000-0000-0000-0000-0000000000e1', 'direct')$q$) like '%permission denied%', 'pas d''écriture directe dans la table');
+select pg_temp.ok(pg_temp.voit(:D1, 'select * from messages') = 2 and pg_temp.voit(:F, 'select * from messages') = 0 and pg_temp.voit(:R, 'select * from messages') = 2, 'chacun ne lit que ses propres messages');
+select pg_temp.ok(pg_temp.voit(:D1, $q$select * from conversation('00000000-0000-0000-0000-0000000000b1')$q$) = 2, 'la conversation montre les deux messages');
+select pg_temp.ok(pg_temp.voit(:F, $q$select * from conversation('00000000-0000-0000-0000-0000000000d1')$q$) = 0, 'la conversation des autres reste vide');
+select pg_temp.ok(pg_temp.voit(:D1, $q$select * from mes_conversations() where relation = 'faiseur' and non_lus = 1 and dernier = 'Courage !'$q$) = 1, 'liste des conversations : faiseur, dernier message, non lu');
+select pg_temp.ok(pg_temp.voit(:R, $q$select * from mes_conversations() where relation = 'membre'$q$) = 2, 'le dirigeant voit les membres de son assemblée');
+select pg_temp.ok(pg_temp.voit(:D1, $q$select * from notifications where genre = 'message' and not lu$q$) = 1, 'notification du message reçu');
+select pg_temp.ok(pg_temp.erreur(:X, $q$select envoyer_message('00000000-0000-0000-0000-0000000000d1', 'Je prie pour toi')$q$) is null
+  and pg_temp.voit(:D1, $q$select * from notifications where genre = 'message' and not lu$q$) = 1, 'deux messages de suite : une seule notification');
+select pg_temp.ok(pg_temp.erreur(:D1, $q$select messages_lus('00000000-0000-0000-0000-0000000000b1')$q$) is null
+  and pg_temp.voit(:D1, $q$select * from mes_conversations() where non_lus = 0 and relation = 'faiseur'$q$) = 1
+  and pg_temp.voit(:D1, $q$select * from notifications where genre = 'message' and not lu$q$) = 0, 'messages et notification marqués lus');
+select pg_temp.ok(pg_temp.erreur(:F, $q$update notifications set lu = true$q$) like '%permission denied%', 'notifications : pas de modification directe');
+-- Annonces de l'assemblée
+select pg_temp.ok(pg_temp.erreur(:M, $q$select publier_annonce('Veillée vendredi', null)$q$) like '%dirigeant%', 'un membre ne publie pas d''annonce');
+select pg_temp.ok(pg_temp.erreur(:R, $q$select publier_annonce('Veillée de prière vendredi à 21 h', '2026-12-11')$q$) is null, 'le dirigeant publie une annonce');
+select pg_temp.ok(pg_temp.voit(:M, 'select * from annonces') = 1 and pg_temp.voit(:D1, 'select * from annonces') = 1, 'les membres de l''assemblée la voient');
+select pg_temp.ok(pg_temp.voit(:X, 'select * from annonces') = 0, 'une autre assemblée ne la voit pas');
+select pg_temp.ok(pg_temp.voit(:M, $q$select * from notifications where genre = 'annonce'$q$) = 1 and pg_temp.voit(:R, $q$select * from notifications where genre = 'annonce'$q$) = 0, 'les membres sont prévenus, pas l''auteur');
+select pg_temp.ok(pg_temp.erreur(:M, $q$select supprimer_annonce((select max(id) from annonces))$q$) like '%dirigeant%', 'un membre ne retire pas l''annonce');
+select pg_temp.ok(pg_temp.erreur(:M, 'select notifications_lues()') is null and pg_temp.voit(:M, 'select * from notifications where not lu') = 0, 'tout marquer comme lu');
+select pg_temp.ok(pg_temp.erreur(:R, $q$select supprimer_annonce((select max(id) from annonces))$q$) is null and pg_temp.voit(:M, 'select * from annonces') = 0, 'le dirigeant retire l''annonce');
+select pg_temp.ok(pg_temp.erreur(null, 'select * from mes_conversations()') like '%permission denied%', 'un visiteur sans compte n''a accès à rien');
 rollback;
