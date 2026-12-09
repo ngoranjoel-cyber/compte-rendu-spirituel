@@ -1479,3 +1479,8 @@
 1479|the bell at the top of the screen shows new messages, goals that were set, new disciples and announcements. A disciple and their disciple-maker, a member and the leader write to each other in “Messages”; the “Write” button on a disciple's card opens the conversation.
 1480|Announcements:
 1481|the leader publishes the assembly's announcements in “Church life”. Every member sees them and receives a notification.
+1482|# % of income · goal # F
+1483|# % of income · budget # F
+1484|Outflows by category
+1485|savings and projects included
+1486|projects: # F (# %)

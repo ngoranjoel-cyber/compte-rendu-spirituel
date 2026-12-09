@@ -1479,3 +1479,8 @@
 1479|o sino no topo do ecrã assinala as novas mensagens, os objetivos definidos, os novos discípulos e os avisos. O discípulo e o seu fazedor, o membro e o dirigente escrevem-se em «Mensagens»; o botão «Escrever» no cartão de um discípulo abre a conversa.
 1480|Avisos:
 1481|o dirigente publica os avisos da assembleia em «Vida da assembleia». Cada membro vê-os e recebe uma notificação.
+1482|# % da renda · objetivo # F
+1483|# % da renda · orçamento # F
+1484|Saídas por categoria
+1485|poupança e projetos incluídos
+1486|projetos: # F (# %)

@@ -60,7 +60,8 @@ test("bilan de l'année", async () => {
   assert.strictEqual(b.total.epargne, 50000);
   assert.strictEqual(b.total.objectifEpargne, 50000, "l'objectif ne compte que les mois remplis");
   assert.strictEqual(b.total.reste, 116000);
-  assert.strictEqual(b.totalCategories, 50000 + 12000 + 3000 + 1000 + 2000);
+  assert.strictEqual(b.totalCategories, 240000 - 116000, "épargne et projets compris : toutes les sorties");
+  assert.ok(b.categories.some(c => c.type === "epargne" && c.total === 50000));
   assert.ok(b.categories.some(c => c.nom === "Non classé" && c.total === 2000));
 });
 

@@ -1479,3 +1479,8 @@ Messages et notifications :
 la cloche en haut de l'écran signale les nouveaux messages, les objectifs fixés, les nouveaux disciples et les annonces. Le disciple et son faiseur, le membre et le dirigeant s'écrivent dans « Messages » ; le bouton « Écrire » sur la carte d'un disciple ouvre la conversation.
 Annonces :
 le dirigeant publie les annonces de l'assemblée dans « Vie de l'assemblée ». Chaque membre les voit et reçoit une notification.
+# % des revenus · objectif # F
+# % des revenus · budget # F
+Sorties par catégorie
+épargne et projets compris
+projets : # F (# %)

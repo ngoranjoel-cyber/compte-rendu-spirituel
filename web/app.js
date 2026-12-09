@@ -1685,16 +1685,16 @@ function afficherFinance(){
   $("fRevenus").textContent=argent(r.revenus,true,R);$("fSorties").textContent=argent(r.totalSorties,true,R);
   $("fDepenses").textContent=argent(r.depensesMois,true,R);$("fDepensesSous").textContent=r.budgetCourantes?"budget "+argent(r.budgetCourantes+(R.categories.filter(function(c){return c.type==="offrandes";})[0]||{budget:0}).budget,true,R):r.nb+" dépense"+(r.nb>1?"s":"");
   $("fDons").textContent=argent(r.donsDieu,true,R);$("fDonsSous").textContent=pct(r.pctDons)+(r.base?" de "+(R.base==="salaire"?"votre salaire":"vos revenus"):"");
-  $("fEpargne").textContent=argent(r.epargne,true,R);$("fEpargneSous").textContent=r.objectifEpargne?"objectif "+argent(r.objectifEpargne,true,R):"pas d'objectif";
+  $("fEpargne").textContent=argent(r.epargne,true,R);$("fEpargneSous").textContent=r.revenus?pct(r.epargne/r.revenus)+" des revenus"+(r.objectifEpargne?" · objectif "+argent(r.objectifEpargne,true,R):""):r.objectifEpargne?"objectif "+argent(r.objectifEpargne,true,R):"pas d'objectif";
   $("fProjets").textContent=argent(r.projets,true,R);
-  var bp=(R.categories.filter(function(c){return c.type==="projets";})[0]||{}).budget;$("fProjetsSous").textContent=bp?"budget "+argent(bp,true,R):"";
+  var bp=(R.categories.filter(function(c){return c.type==="projets";})[0]||{}).budget;$("fProjetsSous").textContent=r.revenus?pct(r.projets/r.revenus)+" des revenus"+(bp?" · budget "+argent(bp,true,R):""):bp?"budget "+argent(bp,true,R):"";
   if(!$("formRevenus").contains(document.activeElement)){
     $("fr-salaire").value=M.salaire?FIN.formater(M.salaire,""):"";$("fr-autres").value=M.autres?FIN.formater(M.autres,""):"";
     var md=montantAuto(M,"dons"),me=montantAuto(M,"epargne");$("fr-dons").value=md?FIN.formater(md,""):"";$("fr-epargne").value=me?FIN.formater(me,""):"";
   }
   majAidesRevenus();
   jaugesFin($("fObjectifs"),r,R);
-  var parts=r.lignes.filter(function(l){return l.type!=="epargne"&&l.type!=="projets"&&l.realise>0;}).map(function(l){return {v:l.realise,lib:l.nom,c:FIN.couleurCategorie(R,l.id)};});
+  var parts=r.lignes.filter(function(l){return l.realise>0;}).map(function(l){return {v:l.realise,lib:l.nom,c:FIN.couleurCategorie(R,l.id)};});
   if(r.nonClasse)parts.push({v:r.nonClasse,lib:"Non classé",c:"#B9C0D8"});
   parts.sort(function(x,y){return y.v-x.v;});
   var somme=parts.reduce(function(x,p){return x+p.v;},0);
@@ -1860,8 +1860,8 @@ function afficherBilan(){
   tuileBilan(tu,"vert","arrow-down","Revenus",argent(T.revenus,true,R),b.mois.filter(function(m){return m.rempli;}).length+" mois suivis");
   tuileBilan(tu,"corail","receipt","Dépenses",argent(T.depenses,true,R),T.revenus?pct(T.depenses/T.revenus)+" des revenus":"");
   tuileBilan(tu,"jaune","heart","Dons à Dieu",argent(T.donsDieu,true,R),pct(T.pctDons)+" de la base");
-  tuileBilan(tu,"indigo","piggy","Épargne",argent(T.epargne,true,R),T.objectifEpargne?"objectif "+argent(T.objectifEpargne,true,R):"");
-  tuileBilan(tu,T.reste<0?"corail":"turquoise","wallet","Reste cumulé",argent(T.reste,true,R),"projets : "+argent(T.projets,true,R));
+  tuileBilan(tu,"indigo","piggy","Épargne",argent(T.epargne,true,R),T.revenus?pct(T.epargne/T.revenus)+" des revenus"+(T.objectifEpargne?" · objectif "+argent(T.objectifEpargne,true,R):""):T.objectifEpargne?"objectif "+argent(T.objectifEpargne,true,R):"");
+  tuileBilan(tu,T.reste<0?"corail":"turquoise","wallet","Reste cumulé",argent(T.reste,true,R),"projets : "+argent(T.projets,true,R)+(T.revenus?" ("+pct(T.projets/T.revenus)+")":""));
   var mx=1;b.mois.forEach(function(m){mx=Math.max(mx,m.revenus,m.depenses,m.donsDieu,m.epargne+m.projets);});
   var actifM=finAn===auj.getFullYear()?auj.getMonth():-1,bb=$("bBarres");bb.textContent="";
   b.mois.forEach(function(m,i){

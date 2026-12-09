@@ -1479,3 +1479,8 @@
 1479|la campana en la parte superior de la pantalla avisa de los nuevos mensajes, los objetivos fijados, los nuevos discípulos y los anuncios. El discípulo y su hacedor, el miembro y el dirigente se escriben en «Mensajes»; el botón «Escribir» en la tarjeta de un discípulo abre la conversación.
 1480|Anuncios:
 1481|el dirigente publica los anuncios de la asamblea en «Vida de la asamblea». Cada miembro los ve y recibe una notificación.
+1482|# % de los ingresos · objetivo # F
+1483|# % de los ingresos · presupuesto # F
+1484|Salidas por categoría
+1485|ahorro y proyectos incluidos
+1486|proyectos: # F (# %)

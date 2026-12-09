@@ -115,7 +115,7 @@
   /* Bilan de l'année : lireMois(cle "AAAA-MM") rend les données du mois (ou null). */
   function bilanAnnee(Rbrut, lireMois, a, aujourdhui) {
     var R = reglages(Rbrut), lignes = [], cats = {};
-    R.categories.forEach(function (c) { if (c.type !== "epargne" && c.type !== "projets") cats[c.id] = { id: c.id, nom: c.nom, type: c.type, parMois: [], total: 0 }; });
+    R.categories.forEach(function (c) { cats[c.id] = { id: c.id, nom: c.nom, type: c.type, parMois: [], total: 0 }; });   // épargne et projets compris
     var nonClasse = { id: "", nom: "Non classé", type: "courante", parMois: [], total: 0 };
     for (var m = 1; m <= 12; m++) {
       var brut = lireMois(cleMois(a, m)), r = resume(R, brut, a, m, aujourdhui), rempli = !!(r.nb || r.revenus);
