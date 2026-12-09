@@ -3,12 +3,12 @@
    - Les polices (Google Fonts, Adobe Fonts) sont gardées après leur premier chargement.
    - Hors connexion, toute page de l'application s'ouvre depuis le cache.
    Les saisies faites hors connexion sont gardées sur l'appareil et envoyées au retour du réseau (voir compte.js). */
-var CACHE = "compte-rendu-v49";
+var CACHE = "compte-rendu-v50";
 var BIBLE = "compte-rendu-bible-v1";
 var POLICES = "compte-rendu-polices-v1";
 var FICHIERS = ["./", "index.html", "style.css", "langues.js", "tableur.js", "rapport-finance.js", "app.js", "xl.js", "rapport.js", "finance.js", "compte.js", "config.js", "modele.js", "jszip.min.js", "confidentialite.html", "conditions.html",
   "manifest.webmanifest", "icone.svg", "logo.png", "pdf-lib.min.js", "icone-192.png", "icone-512.png", "icone-maskable.png", "oiseau-192.png", "oiseau-512.png",
-  "bible.js", "espaces.js", "langue-en.js", "langue-es.js", "langue-pt.js", "langue-zh.js", "langue-ar.js"];
+  "bible.js", "espaces.js", "liens.js", "langue-en.js", "langue-es.js", "langue-pt.js", "langue-zh.js", "langue-ar.js"];
 var HOTES_POLICES = ["fonts.googleapis.com", "fonts.gstatic.com", "use.typekit.net", "p.typekit.net"];
 
 self.addEventListener("install", function (e) {

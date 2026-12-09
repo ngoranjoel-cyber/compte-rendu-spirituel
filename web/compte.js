@@ -322,6 +322,24 @@
     /* Le faiseur de disciple (ou le dirigeant) fixe les objectifs d'un disciple (fonction fixer_objectifs du serveur). */
     function fixerObjectifs(id, objectifs) { return rpc("fixer_objectifs", { disciple: id, objectifs: objectifs }); }
 
+    /* ---------- messages, notifications et annonces (supabase/maj-messages.sql) ---------- */
+    function liste(l) { return Array.isArray(l) ? l : []; }
+    var messages = {
+      conversations: function () { return rpc("mes_conversations", {}).then(liste); },
+      fil: function (avec) { return rpc("conversation", { avec: avec }).then(liste); },
+      envoyer: function (a, texte) { return rpc("envoyer_message", { a: a, texte: texte }); },
+      lus: function (avec) { return rpc("messages_lus", { avec: avec }); }
+    };
+    var notifications = {
+      liste: function () { return api("/rest/v1/notifications?" + q({ select: "id,genre,texte,lien,lu,cree_le", order: "id.desc", limit: "50" })).then(liste); },
+      lues: function (numero) { return rpc("notifications_lues", numero ? { numero: numero } : {}); }
+    };
+    var annonces = {
+      liste: function () { return api("/rest/v1/annonces?" + q({ select: "id,texte,quand,auteur,auteur_nom,cree_le", order: "id.desc", limit: "30" })).then(liste); },
+      publier: function (texte, quand) { var p = { texte: texte }; if (quand) p.quand = quand; return rpc("publier_annonce", p); },
+      supprimer: function (id) { return rpc("supprimer_annonce", { numero: id }); }
+    };
+
     /* ---------- synchronisation de mes saisies ---------- */
     function cleUtilisateur(k) { var u = utilisateur(); return u ? PREFIXE + u.id + ":" + k : null; }
     function enAttente() { return lireJson(cleUtilisateur("_attente")) || {}; }
@@ -429,7 +447,7 @@
       adresseGoogle: adresseGoogle, infosFournisseur: infosFournisseur, changerMotDePasse: changerMotDePasse,
       lireLienEmail: lireLienEmail, supprimerCompte: supprimerCompte,
       monProfil: monProfil, majProfil: majProfil, assemblee: assemblee,
-      profilsVisibles: profilsVisibles, saisiesDe: saisiesDe, chapitresDe: chapitresDe, fixerObjectifs: fixerObjectifs, faiseur: faiseur, liensVisibles: liensVisibles, envoyerEntree: envoyerEntree,
+      profilsVisibles: profilsVisibles, saisiesDe: saisiesDe, chapitresDe: chapitresDe, fixerObjectifs: fixerObjectifs, faiseur: faiseur, messages: messages, notifications: notifications, annonces: annonces, liensVisibles: liensVisibles, envoyerEntree: envoyerEntree,
       noter: noter, synchroniser: synchroniser, enAttente: function () { return Object.keys(enAttente()).length; },
       derniereSynchro: derniereSynchro, oublierCurseur: oublierCurseur, financesEnLigne: function () { return !financesAbsentes; },
       _rafraichir: rafraichir

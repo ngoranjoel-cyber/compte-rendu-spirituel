@@ -199,7 +199,7 @@ function etapeAccueil(){
 function demarrerSession(){
   profil=lire("reglages/profil");
   route();
-  chargerCompte().then(function(){route();},function(e){
+  chargerCompte().then(function(){route();LI.demarrer();},function(e){
     if(!profil||!profil.id){dire("msgChargement",e.message,"err");$("reessayerChargement").hidden=false;}
   }).then(function(){return synchroniser();}).then(function(){majIdentite();if(lire("reglages/photoEnAttente"))return envoyerPhoto().then(function(){},function(){});});
 }
@@ -648,6 +648,11 @@ function majResume(){
   for(var j=1;j<=nb;j++)if(lire("jours/"+cleMois(a,m)+"-"+pad(j)))n++;
   $("eMois").textContent=n+" / "+nb+" jours remplis";
   $("eSemaine").textContent="Score "+Math.round(RP.bilanSemaine(semaineDe(jour).jours.map(donneesJour),lire("reglages/objectifs")).score*100)+" %";
+  /* Jours de prière de suite (aujourd'hui compris s'il est déjà rempli). */
+  var se=self.Liens.serie(function(d){var x=cleJour(d)===cleJour(jour)&&formSale?lireForm():donneesJour(d);return !!(x&&etat(x).prier);},auj);
+  $("carteSerie").hidden=!se;
+  $("eSerie").textContent=se===1?"1 jour de prière":se+" jours de prière de suite";
+  $("barreMessages").hidden=!LI.actif();
   var s=suiviPermis();
   $("barreSuivi").hidden=!s;
   if(s){
@@ -1185,7 +1190,10 @@ function dessinerSuivi(P){
       bs.onclick=function(){apercuSemaineDe(p,P.semaine);};act.appendChild(bs);}
     bm.appendChild(icone("printer"));bm.appendChild(document.createTextNode("PDF "+MOIS[suivi.jour.getMonth()]));
     bm.onclick=function(){occuper(bm,apercuMoisDe(p)).catch(function(e){dire("msgSuivi",e.message,"err");});};
-    act.appendChild(bm);carte.appendChild(act);
+    act.appendChild(bm);
+    if(LI.actif()){var be=el("button",{"class":"btn",type:"button"});be.appendChild(icone("message"));be.appendChild(document.createTextNode("Écrire"));
+      be.onclick=function(){LI.ouvrirConversation(p.id);};act.appendChild(be);}
+    carte.appendChild(act);
     carte.appendChild(objectifsDisciple(p,sa,bi));
     if(r&&p.assemblee_id===(serveur.profil&&serveur.profil.assemblee_id))carte.appendChild(gestionMembre(p));
     liste.appendChild(carte);
@@ -1984,7 +1992,16 @@ function brancherFinances(){
 var VUES_PLUS={priere:1,evangelisation:1,jeune:1,assemblee:1,formation:1};
 var ESP=self.Espaces.creer({$:$,icone:icone,confirmer:confirmer,lire:lire,ecrire:ecrire,titres:titres,MOIS_C:MOIS_C,JOURS_L:JOURS_L,JOURS:JOURS,
   nomAssemblee:function(){return (profil||{}).assemblee||"";},vueActuelle:function(){return vueActuelle;}});
-var VUES={priere:"vuePriere",evangelisation:"vueEvangelisation",jeune:"vueJeune",assemblee:"vueAssemblee",formation:"vueFormation",guide:"vueGuide",bible:"vueBible",choix:"vueChoix",finance:"vueFinance",depenses:"vueDepenses",budgets:"vueBudgets",bilan:"vueBilan",finreglages:"vueFinReglages",synthese:"vueSynthese",jour:"vueJour",semaine:"vueSemaine",mois:"vueMois",profil:"vueProfil",suivi:"vueSuivi",
+/* Messages, notifications (cloche) et annonces du dirigeant : web/liens.js. */
+var LI=self.Liens.creer({C:C,$:$,icone:icone,confirmer:confirmer,titres:titres,MOIS:MOIS,MOIS_C:MOIS_C,couleurDe:couleurDe,dateLongue:dateLongue,
+  enLigne:function(){return enLigne;},vueActuelle:function(){return vueActuelle;},
+  aller:function(v){if(location.hash==="#"+v)route();else location.hash="#"+v;},
+  rafraichir:function(){rafraichirVue();},
+  traduire:function(s){return self.I18N?I18N.t(s):s;},
+  monAssemblee:function(){return !!(serveur.profil&&serveur.profil.assemblee_id);},
+  estDirigeant:function(){return !!(profil&&profil.role==="responsable"&&serveur.profil&&serveur.profil.assemblee_id);}});
+Array.prototype.forEach.call(document.querySelectorAll(".cloche"),function(b){b.addEventListener("click",function(e){e.stopPropagation();LI.basculer();});});
+var VUES={messages:"vueMessages",priere:"vuePriere",evangelisation:"vueEvangelisation",jeune:"vueJeune",assemblee:"vueAssemblee",formation:"vueFormation",guide:"vueGuide",bible:"vueBible",choix:"vueChoix",finance:"vueFinance",depenses:"vueDepenses",budgets:"vueBudgets",bilan:"vueBilan",finreglages:"vueFinReglages",synthese:"vueSynthese",jour:"vueJour",semaine:"vueSemaine",mois:"vueMois",profil:"vueProfil",suivi:"vueSuivi",
   connexion:"vueConnexion",mdp:"vueMdp",chargement:"vueChargement",accueil:"vueAccueil",bienvenue:"vueBienvenue"};
 var AUTH={connexion:1,mdp:1,chargement:1,accueil:1,bienvenue:1,inscription:1};
 var vueActuelle="";
@@ -2049,7 +2066,8 @@ function rafraichirVue(){
   else if(h==="budgets")afficherBudgets();
   else if(h==="bilan")afficherBilan();
   else if(h==="finreglages")afficherFinReglages();
-  else if(VUES_PLUS[h])ESP.afficher(h);
+  else if(h==="messages")LI.afficher();
+  else if(VUES_PLUS[h]){ESP.afficher(h);if(h==="assemblee")LI.carteAnnonces($("ep-assemblee"));}
 }
 
 /* ---------- Branchements ---------- */
@@ -2388,7 +2406,7 @@ if(enLigne){
   /* « Rester connecté » décoché : la session se ferme quand l'application ou le navigateur est fermé. */
   try{if(C.session()&&localStorage.getItem("crs:sessionTemporaire")&&!sessionStorage.getItem("crs:ouvert"))C.deconnecter();}catch(e){}
   C.ecouter(function(evt){
-    if(evt==="deconnecte"){profil=null;serveur={profil:null,assemblee:null,membres:[],charge:false};
+    if(evt==="deconnecte"){LI.arreter();profil=null;serveur={profil:null,assemblee:null,membres:[],charge:false};
       montrerFormConnexion("connexion");dire("msgConnexion","Vous êtes déconnecté.");location.hash="#connexion";route();}
     else if(evt==="attente")majEtatSynchro();
   });

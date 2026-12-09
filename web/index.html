@@ -66,6 +66,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
   <linearGradient id="deg-aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4FCF" stop-opacity=".28"/><stop offset="1" stop-color="#5A4FCF" stop-opacity="0"/></linearGradient></defs>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19L4 20Z"/><path d="M9 10.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 1.8.8"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <symbol id="logo-crs" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#ffffff"/><image x="16" y="16" width="480" height="480" href="logo.png"/></symbol>
   <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 6.5h5.5A3.5 3.5 0 0 1 12 10v10a3 3 0 0 0-3-3H3z"/><path d="M21 6.5h-5.5A3.5 3.5 0 0 0 12 10v10a3 3 0 0 1 3-3h6z"/><path d="M12 1.5v5M9.5 3.5h5"/></symbol>
@@ -157,12 +158,14 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
       <button type="button" data-aller="mois"><span class="pic petit violet"><svg class="ic"><use href="#i-grid"/></svg></span>Mon mois</button>
       <button type="button" data-aller="bible"><span class="pic petit orange"><svg class="ic"><use href="#i-bible"/></svg></span>La Bible</button>
       <button type="button" data-aller="suivi" class="nav-suivi" hidden><span class="pic petit orange"><svg class="ic"><use href="#i-users"/></svg></span><span class="nom-suivi">Mes disciples</span></button>
+      <button type="button" data-aller="messages" class="nav-messages" hidden><span class="pic petit violet"><svg class="ic"><use href="#i-message"/></svg></span>Messages<span class="nb-messages" hidden></span></button>
       <button type="button" data-aller="profil"><span class="pic petit ardoise"><svg class="ic"><use href="#i-user"/></svg></span>Mon profil</button>
       <button type="button" data-aller="synthese"><span class="pic petit rose"><svg class="ic"><use href="#i-chart"/></svg></span>Synthèse</button>
     </nav>
     <button type="button" class="lat-guide" data-aller="guide"><span class="pic petit vert"><svg class="ic"><use href="#i-book-open"/></svg></span>Guide d'utilisation</button>
     <div class="pied-lateral">
       <span class="synchro" id="etatSynchroLateral" hidden></span>
+      <div class="lat-cloche" hidden><button type="button" class="cloche" aria-label="Notifications" hidden><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="pastille-notif" hidden></span></button><span>Notifications</span></div>
       <label class="lat-langue"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select class="sel-langue" aria-label="Langue"></select></label>
       <button type="button" class="moi" data-aller="profil"><span class="avatar petit" id="avatarLateral">?</span><div><b id="nomLateral"></b><span id="assembleeLaterale"></span></div></button>
     </div>
@@ -174,6 +177,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
       <button type="button" class="logo-accueil" data-aller="choix" aria-label="Accueil : choisir un espace"><svg class="logo" aria-hidden="true"><use href="#logo-crs"/></svg><span class="logo-maison" aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></span></button>
       <div class="titre-vue"><b id="titreVue">Compte rendu</b><span id="pastille"></span></div>
       <label class="entete-langue" title="Langue"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><select class="sel-langue" aria-label="Langue"></select></label>
+      <button type="button" class="cloche" aria-label="Notifications" hidden><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="pastille-notif" hidden></span></button>
       <button type="button" class="avatar" id="avatarEntete" data-aller="profil" aria-label="Mon profil">?</button>
     </header>
 
@@ -464,6 +468,8 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
         <div class="raccourcis">
           <button type="button" class="raccourci" data-aller="semaine"><span class="pic bleu"><svg class="ic"><use href="#i-week"/></svg></span><div><b>Ma semaine</b><span id="eSemaine">0 %</span></div><svg class="ic fleche"><use href="#i-right"/></svg></button>
           <button type="button" class="raccourci" data-aller="mois"><span class="pic violet"><svg class="ic"><use href="#i-grid"/></svg></span><div><b>Mon mois</b><span id="eMois">0 / 30</span></div><svg class="ic fleche"><use href="#i-right"/></svg></button>
+          <div class="raccourci serie" id="carteSerie" hidden><span class="pic orange"><svg class="ic"><use href="#i-flame"/></svg></span><div><b>Ma série</b><span id="eSerie"></span></div></div>
+          <button type="button" class="raccourci" data-aller="messages" id="barreMessages" hidden><span class="pic violet"><svg class="ic"><use href="#i-message"/></svg></span><div><b>Messages</b><span id="eMessages">Faiseur, disciples, dirigeant</span></div><svg class="ic fleche"><use href="#i-right"/></svg></button>
           <button type="button" class="raccourci" data-aller="suivi" id="barreSuivi" hidden><span class="pic orange"><svg class="ic"><use href="#i-users"/></svg></span><div><b id="titreBarreSuivi">Mes disciples</b><span id="eSuivi"></span></div><svg class="ic fleche"><use href="#i-right"/></svg></button>
         </div>
       </main>
@@ -863,6 +869,8 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
             <li>Dans « Mon profil », donnez votre code de faiseur aux personnes que vous accompagnez, même si elles sont dans une autre assemblée.</li>
             <li><b>Dirigeant d'assemblée :</b> créez l'assemblée à l'inscription, puis partagez son code d'invitation. Vous voyez toute l'assemblée et qui a rempli aujourd'hui.</li>
             <li>Vous pouvez remplacer un code à tout moment : l'ancien ne fonctionne plus.</li>
+            <li><b>Messages et notifications :</b> la cloche en haut de l'écran signale les nouveaux messages, les objectifs fixés, les nouveaux disciples et les annonces. Le disciple et son faiseur, le membre et le dirigeant s'écrivent dans « Messages » ; le bouton « Écrire » sur la carte d'un disciple ouvre la conversation.</li>
+            <li><b>Annonces :</b> le dirigeant publie les annonces de l'assemblée dans « Vie de l'assemblée ». Chaque membre les voit et reçoit une notification.</li>
           </ol>
         </details>
         <details class="guide-sec" id="g-questions">
@@ -965,6 +973,8 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
       <main class="vue ep ep-jeune" id="vueJeune" hidden><div id="ep-jeune"></div></main>
       <main class="vue ep ep-assemblee" id="vueAssemblee" hidden><div id="ep-assemblee"></div></main>
       <main class="vue ep ep-formation" id="vueFormation" hidden><div id="ep-formation"></div></main>
+
+      <main class="vue ms-vue" id="vueMessages" hidden><div id="ms" class="ms"></div></main>
 
       <main class="vue fin" id="vueFinance" hidden>
         <div class="fin-nav-mois"><button type="button" class="btn-rond" data-fin-mois="-1" aria-label="Mois précédent"><svg class="ic"><use href="#i-left"/></svg></button><b class="fin-mois-nom">…</b><button type="button" class="btn-rond" data-fin-mois="1" aria-label="Mois suivant"><svg class="ic"><use href="#i-right"/></svg></button></div>
@@ -1233,6 +1243,7 @@ window.addEventListener("load",fin);setTimeout(fin,6000);})();
 <script src="rapport-finance.js"></script>
 <script src="bible.js"></script>
 <script src="espaces.js"></script>
+<script src="liens.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
