@@ -407,7 +407,11 @@ async function texte(p,sel){return (await p.textContent(sel)).trim();}
 
   /* Grand écran (ordinateur) */
   await D2.p.setViewportSize({width:1366,height:860});
-  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan'],['priere','25-ordi-priere'],['assemblee','26-ordi-assemblee'],['messages','27-ordi-messages']]){
+  for(const [v,n] of [['choix','20-ordi-accueil'],['finance','21-ordi-finances'],['synthese','22-ordi-synthese'],['jour','23-ordi-journee'],['bilan','24-ordi-bilan'],['priere','25-ordi-priere'],['assemblee','26-ordi-assemblee'],['messages','27-ordi-messages'],['semaine','32-ordi-semaine'],['mois','33-ordi-mois'],['suivi','34-ordi-suivi'],['profil','35-ordi-profil'],['guide','36-ordi-guide'],['bible','37-ordi-bible'],['depenses','38-ordi-depenses'],['budgets','39-ordi-budgets']]){
+    await D2.p.evaluate(h=>{location.hash='#'+h;},v);await D2.p.waitForTimeout(700);await D2.p.screenshot({path:IMAGES+'/'+n+'.png'});
+  }
+  await D2.p.setViewportSize({width:1920,height:1000});
+  for(const [v,n] of [['choix','40-large-accueil'],['jour','41-large-journee'],['synthese','42-large-synthese'],['finance','43-large-finances']]){
     await D2.p.evaluate(h=>{location.hash='#'+h;},v);await D2.p.waitForTimeout(700);await D2.p.screenshot({path:IMAGES+'/'+n+'.png'});
   }
   await D2.p.evaluate(()=>{location.hash='#priere';});await D2.p.waitForTimeout(500);

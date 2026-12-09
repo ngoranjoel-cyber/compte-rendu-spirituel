@@ -2610,3 +2610,28 @@ body[data-vue="messages"] .entete{background:var(--m-indigo,#5A4FCF)}
 @media (max-width:420px){.ms-saisie .ms-envoyer span{display:none}}
 .an-carte{border:2px solid #FFD3DA}
 .an-form textarea{width:100%;resize:vertical}
+
+/* ---------- Toutes les pages : le contenu occupe l'écran comme l'espace Finances ---------- */
+@media (min-width:960px){
+  body:not(.auth):not(.bienvenue):not(.espace-plus) .page{max-width:1320px}
+  body.espace-choix #vueChoix{max-width:1240px}
+}
+@media (min-width:1800px){
+  body:not(.auth):not(.bienvenue):not(.espace-plus) .page{max-width:1560px}
+  body.espace-choix #vueChoix{max-width:1440px}
+}
+/* Ma journée sur grand écran : le cercle et les trois tuiles côte à côte (plus de grand vide autour du cercle) */
+@media (min-width:1200px){
+  #vueJour:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+  #vueJour>*{grid-column:1/-1}
+  #vueJour>.hero-jour{grid-column:1;justify-content:center}
+  #vueJour>.trio{grid-column:2;grid-template-columns:1fr;gap:12px}
+  #vueJour>.trio .trio-item{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 20px;text-align:left}
+  #vueJour>.trio .trio-item b{font-size:1.05rem;flex:1}
+  #vueJour>.trio .trio-item>span:not(.pic){font-size:.9rem}
+}
+/* Rubriques de la journée en colonnes « maçonnées » : chaque carte se place sous la précédente, sans trou */
+@media (min-width:1100px){#sectionsJour{display:block;column-count:2;column-gap:16px}#sectionsJour>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 16px;width:100%;box-sizing:border-box}}
+@media (min-width:1500px){#sectionsJour{column-count:3}}
+/* Téléphone : mêmes marges étroites que l'espace Finances, le contenu va presque d'un bord à l'autre */
+@media (max-width:959px){body:not(.auth):not(.bienvenue) .page{padding-left:10px;padding-right:10px}}
