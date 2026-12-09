@@ -1416,3 +1416,66 @@
 1416|Indique a página alcançada após cada leitura.
 1417|Adicione o link de um ensinamento para abri-lo com um toque.
 1418|Guarde uma nota para cada passagem estudada.
+1419|Meu discípulo
+1420|Conversa
+1421|Obrigado pelo seu acompanhamento.
+1422|Enviei-lhe o meu relatório.
+1423|Pode orar por mim?
+1424|Parabéns pela tua semana!
+1425|Coragem, estou orando por ti.
+1426|Não esqueças a tua RDQD hoje.
+1427|Como vai a tua caminhada com Deus?
+1428|agora mesmo
+1429|há # min
+1430|ontem
+1431|Notificações: # não lidas
+1432|Notificações
+1433|Marcar tudo como lido
+1434|Minhas mensagens
+1435|1 mensagem não lida
+1436|# mensagens não lidas
+1437|Escrever ao meu fazedor de discípulos, aos meus discípulos, ao meu dirigente
+1438|Nenhuma notificação por enquanto.
+1439|{x} escolheu você como fazedor de discípulos.
+1440|{x} definiu os seus objetivos.
+1441|Aviso da assembleia: {x}
+1442|Mensagens
+1443|1 não lida
+1444|# não lidas
+1445|As mensagens exigem uma conta online e uma ligação à internet.
+1446|As mensagens ainda não estão instaladas no servidor: execute o ficheiro supabase/maj-messages.sql.
+1447|Escolha uma pessoa para ler as suas conversas e escrever-lhe.
+1448|Meus contactos
+1449|Você:
+1450|Poderá escrever ao seu fazedor de discípulos, aos seus discípulos e aos dirigentes da sua assembleia assim que os tiver.
+1451|Escrever uma mensagem…
+1452|Mensagem
+1453|Enviar
+1454|Voltar aos contactos
+1455|Nenhuma mensagem por enquanto. Escreva a primeira!
+1456|Avisos do dirigente
+1457|Publique um aviso: todos os membros o verão e serão notificados.
+1458|Nenhum aviso do seu dirigente por enquanto.
+1459|Retirar este aviso?
+1460|Desaparecerá para todos os membros.
+1461|Ex.: Vigília de oração na sexta às 21 h
+1462|Aviso para toda a assembleia
+1463|Data do evento (opcional)
+1464|Publicar
+1465|Publicar um aviso
+1466|Fazedor, discípulos, dirigente
+1467|A minha sequência
+1468|1 dia de oração
+1469|# dias de oração seguidos
+1470|Escrever
+1471|Escreva uma mensagem.
+1472|Só pode escrever ao seu fazedor de discípulos, aos seus discípulos e aos dirigentes da sua assembleia.
+1473|Mensagem demasiado longa (1000 caracteres no máximo).
+1474|Demasiadas mensagens enviadas: tente novamente daqui a pouco.
+1475|Só um dirigente de assembleia pode publicar um aviso.
+1476|Aviso demasiado longo (500 caracteres no máximo).
+1477|Só um dirigente desta assembleia pode retirar este aviso.
+1478|Mensagens e notificações:
+1479|o sino no topo do ecrã assinala as novas mensagens, os objetivos definidos, os novos discípulos e os avisos. O discípulo e o seu fazedor, o membro e o dirigente escrevem-se em «Mensagens»; o botão «Escrever» no cartão de um discípulo abre a conversa.
+1480|Avisos:
+1481|o dirigente publica os avisos da assembleia em «Vida da assembleia». Cada membro vê-os e recebe uma notificação.

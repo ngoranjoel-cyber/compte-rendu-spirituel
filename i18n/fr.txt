@@ -1416,3 +1416,66 @@ Notez les annonces pour ne rien oublier.
 Indiquez la page atteinte après chaque lecture.
 Ajoutez le lien d'un enseignement pour l'ouvrir d'un geste.
 Gardez une note pour chaque passage étudié.
+Mon disciple
+Conversation
+Merci pour votre suivi.
+Je vous ai envoyé mon compte rendu.
+Pouvez-vous prier pour moi ?
+Bravo pour ta semaine !
+Courage, je prie pour toi.
+N'oublie pas ta RDQD aujourd'hui.
+Comment se passe ta marche avec Dieu ?
+à l'instant
+il y a # min
+hier
+Notifications : # non lues
+Notifications
+Tout marquer comme lu
+Mes messages
+1 message non lu
+# messages non lus
+Écrire à mon faiseur, mes disciples, mon dirigeant
+Aucune notification pour le moment.
+{x} vous a choisi comme faiseur de disciple.
+{x} a fixé vos objectifs.
+Annonce de l'assemblée : {x}
+Messages
+1 non lu
+# non lus
+Les messages demandent un compte en ligne et une connexion à internet.
+La messagerie n'est pas encore installée sur le serveur : lancez le fichier supabase/maj-messages.sql.
+Choisissez une personne pour lire vos échanges et lui écrire.
+Mes contacts
+Vous :
+Vous pourrez écrire à votre faiseur de disciple, à vos disciples et aux dirigeants de votre assemblée dès que vous en aurez.
+Écrire un message…
+Message
+Envoyer
+Retour aux contacts
+Aucun message pour le moment. Écrivez le premier !
+Annonces du dirigeant
+Publiez une annonce : tous les membres la verront et seront prévenus.
+Aucune annonce de votre dirigeant pour le moment.
+Retirer cette annonce ?
+Elle disparaîtra pour tous les membres.
+Ex. : Veillée de prière vendredi à 21 h
+Annonce pour toute l'assemblée
+Date de l'évènement (facultatif)
+Publier
+Publier une annonce
+Faiseur, disciples, dirigeant
+Ma série
+1 jour de prière
+# jours de prière de suite
+Écrire
+Écrivez un message.
+Vous pouvez écrire seulement à votre faiseur de disciple, à vos disciples et aux dirigeants de votre assemblée.
+Message trop long (1 000 caractères au plus).
+Trop de messages envoyés : réessayez dans un moment.
+Seul un dirigeant d'assemblée peut publier une annonce.
+Annonce trop longue (500 caractères au plus).
+Seul un dirigeant de cette assemblée peut retirer cette annonce.
+Messages et notifications :
+la cloche en haut de l'écran signale les nouveaux messages, les objectifs fixés, les nouveaux disciples et les annonces. Le disciple et son faiseur, le membre et le dirigeant s'écrivent dans « Messages » ; le bouton « Écrire » sur la carte d'un disciple ouvre la conversation.
+Annonces :
+le dirigeant publie les annonces de l'assemblée dans « Vie de l'assemblée ». Chaque membre les voit et reçoit une notification.

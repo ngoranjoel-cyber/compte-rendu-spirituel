@@ -1416,3 +1416,66 @@
 1416|Enter the page reached after each reading.
 1417|Add a teaching's link to open it in one tap.
 1418|Keep a note for each passage you study.
+1419|My disciple
+1420|Conversation
+1421|Thank you for following up with me.
+1422|I have sent you my report.
+1423|Could you pray for me?
+1424|Well done on your week!
+1425|Courage, I am praying for you.
+1426|Don't forget your RDQD today.
+1427|How is your walk with God going?
+1428|just now
+1429|# min ago
+1430|yesterday
+1431|Notifications: # unread
+1432|Notifications
+1433|Mark all as read
+1434|My messages
+1435|1 unread message
+1436|# unread messages
+1437|Write to my disciple-maker, my disciples, my leader
+1438|No notifications yet.
+1439|{x} chose you as their disciple-maker.
+1440|{x} set your goals.
+1441|Assembly announcement: {x}
+1442|Messages
+1443|1 unread
+1444|# unread
+1445|Messages require an online account and an internet connection.
+1446|Messaging is not installed on the server yet: run the file supabase/maj-messages.sql.
+1447|Choose a person to read your conversation and write to them.
+1448|My contacts
+1449|You:
+1450|You will be able to write to your disciple-maker, your disciples and the leaders of your assembly as soon as you have them.
+1451|Write a message…
+1452|Message
+1453|Send
+1454|Back to contacts
+1455|No messages yet. Write the first one!
+1456|Announcements from the leader
+1457|Publish an announcement: all members will see it and be notified.
+1458|No announcements from your leader yet.
+1459|Remove this announcement?
+1460|It will disappear for all members.
+1461|E.g.: Prayer vigil on Friday at 9 pm
+1462|Announcement for the whole assembly
+1463|Date of the event (optional)
+1464|Publish
+1465|Publish an announcement
+1466|Disciple-maker, disciples, leader
+1467|My streak
+1468|1 day of prayer
+1469|# days of prayer in a row
+1470|Write
+1471|Write a message.
+1472|You can only write to your disciple-maker, your disciples and the leaders of your assembly.
+1473|Message too long (1,000 characters at most).
+1474|Too many messages sent: try again in a moment.
+1475|Only an assembly leader can publish an announcement.
+1476|Announcement too long (500 characters at most).
+1477|Only a leader of this assembly can remove this announcement.
+1478|Messages and notifications:
+1479|the bell at the top of the screen shows new messages, goals that were set, new disciples and announcements. A disciple and their disciple-maker, a member and the leader write to each other in “Messages”; the “Write” button on a disciple's card opens the conversation.
+1480|Announcements:
+1481|the leader publishes the assembly's announcements in “Church life”. Every member sees them and receives a notification.

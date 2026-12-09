@@ -1416,3 +1416,66 @@
 1416|Indique la página alcanzada después de cada lectura.
 1417|Agregue el enlace de una enseñanza para abrirla con un toque.
 1418|Guarde una nota de cada pasaje estudiado.
+1419|Mi discípulo
+1420|Conversación
+1421|Gracias por tu seguimiento.
+1422|Te he enviado mi informe.
+1423|¿Puedes orar por mí?
+1424|¡Bravo por tu semana!
+1425|Ánimo, oro por ti.
+1426|No olvides tu RDQD hoy.
+1427|¿Cómo va tu caminar con Dios?
+1428|ahora mismo
+1429|hace # min
+1430|ayer
+1431|Notificaciones: # sin leer
+1432|Notificaciones
+1433|Marcar todo como leído
+1434|Mis mensajes
+1435|1 mensaje sin leer
+1436|# mensajes sin leer
+1437|Escribir a mi hacedor de discípulos, mis discípulos, mi dirigente
+1438|Aún no hay notificaciones.
+1439|{x} te eligió como hacedor de discípulos.
+1440|{x} fijó tus objetivos.
+1441|Anuncio de la asamblea: {x}
+1442|Mensajes
+1443|1 sin leer
+1444|# sin leer
+1445|Los mensajes requieren una cuenta en línea y conexión a internet.
+1446|La mensajería aún no está instalada en el servidor: ejecute el archivo supabase/maj-messages.sql.
+1447|Elige una persona para leer sus mensajes y escribirle.
+1448|Mis contactos
+1449|Tú:
+1450|Podrás escribir a tu hacedor de discípulos, a tus discípulos y a los dirigentes de tu asamblea en cuanto los tengas.
+1451|Escribir un mensaje…
+1452|Mensaje
+1453|Enviar
+1454|Volver a los contactos
+1455|Aún no hay mensajes. ¡Escribe el primero!
+1456|Anuncios del dirigente
+1457|Publica un anuncio: todos los miembros lo verán y recibirán un aviso.
+1458|Aún no hay anuncios de tu dirigente.
+1459|¿Retirar este anuncio?
+1460|Desaparecerá para todos los miembros.
+1461|Ej.: Vigilia de oración el viernes a las 21 h
+1462|Anuncio para toda la asamblea
+1463|Fecha del evento (opcional)
+1464|Publicar
+1465|Publicar un anuncio
+1466|Hacedor, discípulos, dirigente
+1467|Mi racha
+1468|1 día de oración
+1469|# días de oración seguidos
+1470|Escribir
+1471|Escribe un mensaje.
+1472|Solo puedes escribir a tu hacedor de discípulos, a tus discípulos y a los dirigentes de tu asamblea.
+1473|Mensaje demasiado largo (1000 caracteres como máximo).
+1474|Demasiados mensajes enviados: inténtalo de nuevo en un momento.
+1475|Solo un dirigente de asamblea puede publicar un anuncio.
+1476|Anuncio demasiado largo (500 caracteres como máximo).
+1477|Solo un dirigente de esta asamblea puede retirar este anuncio.
+1478|Mensajes y notificaciones:
+1479|la campana en la parte superior de la pantalla avisa de los nuevos mensajes, los objetivos fijados, los nuevos discípulos y los anuncios. El discípulo y su hacedor, el miembro y el dirigente se escriben en «Mensajes»; el botón «Escribir» en la tarjeta de un discípulo abre la conversación.
+1480|Anuncios:
+1481|el dirigente publica los anuncios de la asamblea en «Vida de la asamblea». Cada miembro los ve y recibe una notificación.
